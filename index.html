@@ -3,947 +3,820 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICAB Private University Wing | icabprivate.org</title>
+  <title>icabprivate.org | Taking Bangladesh Forward</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            midnight: '#0f172a',
-            indigoDeep: '#1e1b4b',
-            royal: '#4338ca',
-            amberGlow: '#f59e0b',
-            amberDeep: '#d97706',
-            canvas: '#f8fafc'
+            ink: '#12132b',
+            indigoCraft: '#23266b',
+            terracotta: '#b84a27',
+            alta: '#c83e2b',
+            marigold: '#e59a1c',
+            parchment: '#f6efe4',
+            clay: '#efe3d0'
           },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
-            bn: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif']
+            display: ['"Syne"', '"Hind Siliguri"', 'sans-serif'],
+            sans: ['"Space Grotesk"', '"Hind Siliguri"', 'sans-serif'],
+            bn: ['"Hind Siliguri"', '"Space Grotesk"', 'sans-serif']
           }
         }
       }
     };
   </script>
   <style>
-    /* Subtle Islamic geometric eight-pointed star SVG background in Midnight Indigo */
-    .islamic-pattern {
-      background-color: #f8fafc;
-      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%234338ca' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M40 0 L51.7 28.3 L80 40 L51.7 51.7 L40 80 L28.3 51.7 L0 40 L28.3 28.3 Z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E");
+    /* Nakshi stitch & geometric alpona background (zero green, JSON-backed data) */
+    .craft-bg {
+      background-color: #f6efe4;
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(184, 74, 39, 0.12) 2px, transparent 0),
+        radial-gradient(circle at 60px 60px, rgba(35, 38, 107, 0.11) 2px, transparent 0),
+        url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2323266b' stroke-opacity='0.11' stroke-width='1.2'%3E%3Cpath d='M48 6 L60 36 L90 48 L60 60 L48 90 L36 60 L6 48 L36 36 Z'/%3E%3Ccircle cx='48' cy='48' r='14' stroke='%23b84a27' stroke-opacity='0.14'/%3E%3Cpath d='M0 0 L16 16 M96 0 L80 16 M0 96 L16 80 M96 96 L80 80'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px, 80px 80px, 96px 96px;
     }
-    .islamic-pattern-dark {
-      background-color: #0f172a;
-      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M40 0 L51.7 28.3 L80 40 L51.7 51.7 L40 80 L28.3 51.7 L0 40 L28.3 28.3 Z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+
+    .poster-card {
+      background: #fffdf9;
+      border: 2px solid #12132b;
+      box-shadow: 6px 6px 0px #b84a27;
     }
+
+    .poster-card-indigo {
+      background: #fffdf9;
+      border: 2px solid #12132b;
+      box-shadow: 6px 6px 0px #23266b;
+    }
+
+    .kantha-divider {
+      height: 10px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #12132b 0 12px,
+        transparent 12px 18px,
+        #b84a27 18px 30px,
+        transparent 30px 36px,
+        #e59a1c 36px 48px,
+        transparent 48px 54px
+      );
+    }
+
     body.lang-bn {
-      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Hind Siliguri', 'Space Grotesk', sans-serif;
     }
   </style>
 </head>
-<body class="islamic-pattern text-slate-900 antialiased selection:bg-amber-200 selection:text-slate-900">
+<body class="craft-bg text-ink antialiased selection:bg-marigold selection:text-ink">
 
-  <!-- Top Utility Bar (Always-visible Donate & Join + Language Switcher + Member Login) -->
-  <div class="bg-midnight text-white border-b border-slate-800 sticky top-0 z-50">
+  <!-- Top Campaign Utility Bar (Donate & Join always visible) -->
+  <div class="bg-ink text-parchment border-b-2 border-terracotta sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex items-center gap-3">
-        <span class="hidden md:inline-block font-semibold tracking-wide text-amber-400">icabprivate.org</span>
-        <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-amber-300 transition">
+        <span class="font-display font-extrabold tracking-wider text-marigold uppercase">icabprivate.org</span>
+        <button id="langBtn" onclick="toggleLang()" class="px-2.5 py-1 border border-parchment/40 text-parchment hover:bg-parchment hover:text-ink font-bold transition">
           বাংলা
         </button>
       </div>
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a href="#donate" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition shadow-sm" data-i18n="topDonate">Donate</a>
-        <a href="#join" class="px-3 py-1.5 rounded-lg bg-royal hover:bg-indigo-500 text-white font-bold transition shadow-sm" data-i18n="topJoin">Join Us</a>
-        <button onclick="openLoginModal()" id="topAuthBtn" class="px-3 py-1.5 rounded-lg border border-slate-600 hover:border-amber-400 text-slate-100 font-semibold transition" data-i18n="topLogin">Member Login</button>
+      <div class="flex items-center gap-2">
+        <a href="#donate" class="px-3 py-1.5 bg-marigold text-ink font-extrabold uppercase tracking-wide hover:bg-amber-400 transition" data-i18n="topDonate">Donate</a>
+        <a href="#join" class="px-3 py-1.5 bg-alta text-white font-extrabold uppercase tracking-wide hover:bg-terracotta transition" data-i18n="topJoin">Join Our Movement</a>
+        <button onclick="openModal('loginModal')" class="px-3 py-1.5 border border-parchment/60 text-parchment hover:border-marigold hover:text-marigold font-bold transition" data-i18n="topLogin">Member Login</button>
       </div>
     </div>
   </div>
 
-  <!-- Main Navigation Bar -->
-  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-12 z-40">
+  <!-- Campaign Header -->
+  <header class="bg-parchment/95 backdrop-blur border-b-2 border-ink sticky top-12 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-royal to-indigoDeep flex items-center justify-center text-amber-400 font-extrabold text-lg shadow-md">
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-alta text-white border-2 border-ink flex items-center justify-center font-display font-extrabold text-base shadow-[3px_3px_0_#12132b]">
           IC
         </div>
-        <div class="leading-tight">
-          <div class="font-extrabold text-midnight text-sm sm:text-base tracking-tight group-hover:text-royal transition" data-i18n="brandTitle">Private University Wing</div>
-          <div class="text-[11px] font-medium text-slate-500" data-i18n="brandSub">Islami Chhatra Andolan Bangladesh</div>
+        <div class="leading-none">
+          <div class="font-display font-extrabold text-sm sm:text-base uppercase tracking-tight text-ink" data-i18n="brandTitle">Private University Wing</div>
+          <div class="text-[11px] font-bold text-terracotta mt-0.5" data-i18n="brandSub">Islami Chhatra Andolan Bangladesh</div>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-700">
-        <a href="#about" class="hover:text-royal transition" data-i18n="navAbout">About</a>
-        <a href="#committee" class="hover:text-royal transition" data-i18n="navCommittee">Committee</a>
-        <a href="#alumni" class="hover:text-royal transition" data-i18n="navAlumni">Alumni</a>
-        <a href="#upcoming" class="hover:text-royal transition" data-i18n="navUpcoming">Upcoming Events</a>
-        <a href="#past" class="hover:text-royal transition" data-i18n="navPast">Past Events</a>
-        <a href="#learn" class="hover:text-royal transition" data-i18n="navLearn">Learn With Us</a>
-        <a href="#library" class="hover:text-royal transition" data-i18n="navLibrary">Library</a>
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-extrabold uppercase tracking-wider text-ink">
+        <a href="#about" class="hover:text-alta transition" data-i18n="navAbout">Manifesto</a>
+        <a href="#committee" class="hover:text-alta transition" data-i18n="navCommittee">Committee</a>
+        <a href="#alumni" class="hover:text-alta transition" data-i18n="navAlumni">Alumni</a>
+        <a href="#upcoming" class="hover:text-alta transition" data-i18n="navUpcoming">Calendar</a>
+        <a href="#past" class="hover:text-alta transition" data-i18n="navPast">Dispatches</a>
+        <a href="#learn" class="hover:text-alta transition" data-i18n="navLearn">Learn With Us</a>
+        <a href="#library" class="hover:text-alta transition" data-i18n="navLibrary">Library</a>
       </nav>
 
-      <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Toggle Menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <button onclick="document.getElementById('mobileNav').classList.toggle('hidden')" class="lg:hidden px-3 py-1.5 border-2 border-ink font-extrabold text-xs uppercase">
+        Menu
       </button>
     </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-2 text-sm font-semibold text-slate-700">
-      <a href="#about" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-royal" data-i18n="navAbout">About</a>
-      <a href="#committee" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-royal" data-i18n="navCommittee">Committee</a>
-      <a href="#alumni" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-royal" data-i18n="navAlumni">Alumni</a>
-      <a href="#upcoming" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-royal" data-i18n="navUpcoming">Upcoming Events</a>
-      <a href="#past" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-royal" data-i18n="navPast">Past Events</a>
-      <a href="#learn" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-royal" data-i18n="navLearn">Learn With Us</a>
-      <a href="#library" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-royal" data-i18n="navLibrary">Library</a>
+    <div id="mobileNav" class="hidden lg:hidden bg-parchment border-t-2 border-ink px-4 py-3 space-y-2 text-xs font-extrabold uppercase">
+      <a href="#about" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navAbout">Manifesto</a>
+      <a href="#committee" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navCommittee">Committee</a>
+      <a href="#alumni" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navAlumni">Alumni</a>
+      <a href="#upcoming" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navUpcoming">Calendar</a>
+      <a href="#past" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navPast">Dispatches</a>
+      <a href="#learn" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navLearn">Learn With Us</a>
+      <a href="#library" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navLibrary">Library</a>
     </div>
   </header>
 
-  <!-- Hero Section: One-by-One Scrolling Outlook Slider -->
-  <section id="home" class="islamic-pattern-dark text-white relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-      <div id="heroSlider" class="relative min-h-[340px] sm:min-h-[390px] flex items-center"></div>
-      <div class="flex items-center justify-between mt-6">
-        <div id="heroDots" class="flex items-center gap-2"></div>
-        <div class="flex items-center gap-2">
-          <button onclick="prevSlide()" class="w-10 h-10 rounded-full bg-slate-800/90 hover:bg-royal border border-slate-700 flex items-center justify-center transition" aria-label="Previous slide">
-            &#8592;
-          </button>
-          <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-slate-800/90 hover:bg-royal border border-slate-700 flex items-center justify-center transition" aria-label="Next slide">
-            &#8594;
-          </button>
+  <!-- Hero Campaign Poster Slider -->
+  <section id="home" class="bg-indigoCraft text-parchment border-b-4 border-ink relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-marigold text-ink border-2 border-ink font-extrabold text-xs uppercase tracking-widest mb-5 shadow-[3px_3px_0_#12132b]">
+        <span data-i18n="mottoPill">Movement Motto: We Are Taking Bangladesh Forward</span>
+      </div>
+      <div id="heroStage" class="min-h-[340px] flex items-center"></div>
+      <div class="flex items-center justify-between mt-6 pt-4 border-t border-parchment/20">
+        <div id="heroDots" class="flex gap-2"></div>
+        <div class="flex gap-2">
+          <button onclick="prevSlide()" class="px-4 py-2 bg-parchment text-ink border-2 border-ink font-extrabold text-sm hover:bg-marigold transition">&#8592;</button>
+          <button onclick="nextSlide()" class="px-4 py-2 bg-parchment text-ink border-2 border-ink font-extrabold text-sm hover:bg-marigold transition">&#8594;</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8 sm:p-12 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-5">
-        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-royal text-xs font-bold uppercase tracking-wider" data-i18n="aboutBadge">Who We Are</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-midnight leading-tight" data-i18n="aboutTitle">Building Principled Leaders Across Private Universities</h2>
-        <p class="text-slate-600 text-base leading-relaxed" data-i18n="aboutText1">
-          The Private University Wing of Islami Chhatra Andolan Bangladesh connects students, young visionaries, and alumni across private universities. Our mission focuses on ethical leadership, academic excellence, social welfare, and constructive dialogue.
+  <div class="kantha-divider"></div>
+
+  <!-- Manifesto / About -->
+  <section id="about" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="poster-card p-7 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-block px-3 py-1 bg-terracotta text-white font-extrabold text-xs uppercase tracking-widest" data-i18n="aboutBadge">Campus Manifesto</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-ink leading-tight" data-i18n="aboutTitle">We Are Taking Bangladesh Forward</h2>
+        <p class="text-slate-800 text-base leading-relaxed" data-i18n="aboutBody1">
+          From lecture halls to public squares, private university students are shaping the conscience of Bangladesh. We organize for justice, academic dignity, civic courage, and moral leadership.
         </p>
-        <p class="text-slate-600 text-base leading-relaxed" data-i18n="aboutText2">
-          Through mentorship, structured learning programs, campus libraries, and community initiatives, we empower youth to contribute meaningfully to Bangladesh and the wider world.
+        <p class="text-slate-800 text-base leading-relaxed" data-i18n="aboutBody2">
+          No passive spectatorship: every campus chapter builds study circles, solidarity funds, debate fronts, and student-led libraries.
         </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="#join" class="px-5 py-3 bg-alta text-white border-2 border-ink font-extrabold uppercase text-xs tracking-wider shadow-[4px_4px_0_#12132b] hover:translate-x-[1px] hover:translate-y-[1px] transition" data-i18n="ctaJoin">Join Our Movement</a>
+          <a href="#donate" class="px-5 py-3 bg-marigold text-ink border-2 border-ink font-extrabold uppercase text-xs tracking-wider shadow-[4px_4px_0_#12132b] hover:translate-x-[1px] hover:translate-y-[1px] transition" data-i18n="ctaFund">Fund the Front</a>
+        </div>
       </div>
       <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-midnight text-white p-6">
-          <div class="text-3xl font-extrabold text-amber-400">40+</div>
-          <div class="text-sm text-slate-300 mt-1" data-i18n="statUnis">Active Campuses</div>
+        <div class="bg-ink text-parchment border-2 border-ink p-5">
+          <div class="font-display text-3xl font-extrabold text-marigold">40+</div>
+          <div class="text-xs uppercase font-bold mt-1" data-i18n="statCampuses">Campus Fronts</div>
         </div>
-        <div class="rounded-2xl bg-royal text-white p-6">
-          <div class="text-3xl font-extrabold text-amber-300">120+</div>
-          <div class="text-sm text-indigo-100 mt-1" data-i18n="statEvents">Annual Programs</div>
+        <div class="bg-alta text-white border-2 border-ink p-5">
+          <div class="font-display text-3xl font-extrabold">120+</div>
+          <div class="text-xs uppercase font-bold mt-1" data-i18n="statRallies">Assemblies & Talks</div>
         </div>
-        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-6">
-          <div class="text-3xl font-extrabold text-amberDeep">15+</div>
-          <div class="text-sm text-slate-700 mt-1" data-i18n="statCourses">Learning Tracks</div>
+        <div class="bg-clay border-2 border-ink p-5">
+          <div class="font-display text-3xl font-extrabold text-indigoCraft">15+</div>
+          <div class="text-xs uppercase font-bold mt-1" data-i18n="statCircles">Study Circles</div>
         </div>
-        <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-6">
-          <div class="text-3xl font-extrabold text-royal">500+</div>
-          <div class="text-sm text-slate-700 mt-1" data-i18n="statBooks">Library Volumes</div>
+        <div class="bg-parchment border-2 border-ink p-5">
+          <div class="font-display text-3xl font-extrabold text-terracotta">500+</div>
+          <div class="text-xs uppercase font-bold mt-1" data-i18n="statBooks">Movement Books</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Present Committee Section -->
-  <section id="committee" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amberDeep text-xs font-bold uppercase tracking-wider" data-i18n="committeeBadge">Leadership</span>
-      <h2 class="text-3xl font-extrabold text-midnight mt-3" data-i18n="committeeTitle">Present Committee</h2>
-      <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="committeeSub">Dedicated student representatives serving the current session.</p>
+  <!-- Present Committee -->
+  <section id="committee" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-7 border-b-2 border-ink pb-3">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta" data-i18n="committeeTag">Active Organizers</span>
+        <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="committeeTitle">Present Committee</h2>
+      </div>
     </div>
     <div id="committeeGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </section>
 
-  <!-- Alumni Section -->
-  <section id="alumni" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-royal text-xs font-bold uppercase tracking-wider" data-i18n="alumniBadge">Network</span>
-      <h2 class="text-3xl font-extrabold text-midnight mt-3" data-i18n="alumniTitle">Distinguished Alumni</h2>
-      <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="alumniSub">Former leaders and graduates guiding the next generation.</p>
+  <!-- Alumni -->
+  <section id="alumni" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-7 border-b-2 border-ink pb-3">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-indigoCraft" data-i18n="alumniTag">Veterans & Mentors</span>
+        <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="alumniTitle">Alumni Vanguard</h2>
+      </div>
     </div>
     <div id="alumniGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Upcoming Events & Interactive Calendar -->
-  <section id="upcoming" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amberDeep text-xs font-bold uppercase tracking-wider" data-i18n="upcomingBadge">Schedule</span>
-      <h2 class="text-3xl font-extrabold text-midnight mt-3" data-i18n="upcomingTitle">Upcoming Events Calendar</h2>
+  <!-- Upcoming Events Calendar -->
+  <section id="upcoming" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="border-b-2 border-ink pb-3 mb-7">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-alta" data-i18n="calTag">Mobilization Schedule</span>
+      <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="calTitle">Upcoming Events Calendar</h2>
     </div>
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
-        <div class="flex items-center justify-between mb-5">
-          <button onclick="changeMonth(-1)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-sm">&#8592;</button>
-          <h3 id="calendarMonthLabel" class="text-lg font-extrabold text-midnight">December 2026</h3>
-          <button onclick="changeMonth(1)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-sm">&#8594;</button>
+    <div class="grid lg:grid-cols-12 gap-7 items-start">
+      <div class="lg:col-span-7 poster-card-indigo p-6">
+        <div class="flex items-center justify-between mb-4">
+          <button onclick="changeMonth(-1)" class="px-3 py-1 border-2 border-ink bg-parchment font-extrabold">&#8592;</button>
+          <h3 id="calLabel" class="font-display text-lg font-extrabold uppercase">December 2026</h3>
+          <button onclick="changeMonth(1)" class="px-3 py-1 border-2 border-ink bg-parchment font-extrabold">&#8594;</button>
         </div>
-        <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-500 mb-2">
+        <div class="grid grid-cols-7 gap-2 text-center text-xs font-extrabold uppercase text-slate-600 mb-2">
           <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
         </div>
-        <div id="calendarDays" class="grid grid-cols-7 gap-2 text-sm"></div>
+        <div id="calGrid" class="grid grid-cols-7 gap-2 text-sm"></div>
       </div>
-      <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
-        <h3 class="text-lg font-extrabold text-midnight mb-4" data-i18n="eventListTitle">Scheduled Highlights</h3>
-        <div id="upcomingEventsList" class="space-y-4"></div>
+      <div class="lg:col-span-5 poster-card p-6 space-y-4">
+        <h3 class="font-display text-lg font-extrabold uppercase border-b border-ink/20 pb-2" data-i18n="calListTitle">Confirmed Fronts</h3>
+        <div id="upcomingList" class="space-y-3"></div>
       </div>
     </div>
   </section>
 
-  <!-- Past Events Section -->
-  <section id="past" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-royal text-xs font-bold uppercase tracking-wider" data-i18n="pastBadge">Archive</span>
-      <h2 class="text-3xl font-extrabold text-midnight mt-3" data-i18n="pastTitle">Past Events & Activities</h2>
+  <!-- Past Events -->
+  <section id="past" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="border-b-2 border-ink pb-3 mb-7">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta" data-i18n="pastTag">Field Record</span>
+      <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="pastTitle">Past Campaigns & Dispatches</h2>
     </div>
-    <div id="pastEventsGrid" class="grid md:grid-cols-3 gap-6"></div>
+    <div id="pastGrid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Learn With Us Section -->
-  <section id="learn" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amberDeep text-xs font-bold uppercase tracking-wider" data-i18n="learnBadge">Skill & Knowledge</span>
-      <h2 class="text-3xl font-extrabold text-midnight mt-3" data-i18n="learnTitle">Learn With Us</h2>
-      <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="learnSub">Structured learning programs and courses curated for private university students.</p>
+  <!-- Learn With Us -->
+  <section id="learn" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="border-b-2 border-ink pb-3 mb-7">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-indigoCraft" data-i18n="learnTag">Cadre Training</span>
+      <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="learnTitle">Learn With Us</h2>
     </div>
     <div id="coursesGrid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Library Section (Order Online + Read Free) -->
-  <section id="library" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-royal text-xs font-bold uppercase tracking-wider" data-i18n="libraryBadge">Knowledge Hub</span>
-      <h2 class="text-3xl font-extrabold text-midnight mt-3" data-i18n="libraryTitle">Digital & Print Library</h2>
-      <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="librarySub">Read selected titles free online or order printed copies to your campus.</p>
+  <!-- Library -->
+  <section id="library" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="border-b-2 border-ink pb-3 mb-7">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-alta" data-i18n="libTag">Print & Free Reader</span>
+      <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="libTitle">Movement Library</h2>
     </div>
     <div id="libraryGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </section>
 
-  <!-- Donate Section (With JSON Ledger & Optional/Anonymous Toggle — NO Download JSON button) -->
-  <section id="donate" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 grid lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-6 space-y-5">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amberDeep text-xs font-bold uppercase tracking-wider" data-i18n="donateBadge">Support Our Mission</span>
-        <h2 class="text-3xl font-extrabold text-midnight" data-i18n="donateTitle">Make a Contribution</h2>
-        <p class="text-slate-600 text-sm sm:text-base" data-i18n="donateSub">Support student welfare, library expansion, and leadership workshops. Choose to share your details or donate anonymously.</p>
-
-        <form id="donationForm" onsubmit="submitDonation(event)" class="space-y-4">
-          <div class="grid sm:grid-cols-2 gap-4">
+  <!-- Donation Ledger (Optional Identity / Anonymous, NO Download JSON Button) -->
+  <section id="donate" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="poster-card p-6 sm:p-10 grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-6 space-y-4">
+        <span class="inline-block px-3 py-1 bg-marigold text-ink border-2 border-ink font-extrabold text-xs uppercase" data-i18n="donBadge">People's Fund</span>
+        <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="donTitle">Donate to the Campaign</h2>
+        <p class="text-sm text-slate-700" data-i18n="donSub">Fuel campus drives, student defense, and books. Share your name or record anonymously.</p>
+        <form onsubmit="submitDonation(event)" class="space-y-3.5">
+          <div class="grid sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblAmount">Amount (BDT)</label>
-              <input type="number" id="donAmount" min="10" required placeholder="500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal outline-none text-sm" />
+              <label class="block text-xs font-extrabold uppercase mb-1" data-i18n="lblAmt">Amount (BDT)</label>
+              <input id="donAmt" type="number" min="10" required placeholder="500" class="w-full px-3.5 py-2.5 border-2 border-ink bg-parchment text-sm font-bold outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblMethod">Payment Method</label>
-              <select id="donMethod" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal outline-none text-sm bg-white">
-                <option value="bKash">bKash (01700-000000)</option>
-                <option value="Nagad">Nagad (01700-000000)</option>
-                <option value="Bank Transfer">Bank Transfer</option>
+              <label class="block text-xs font-extrabold uppercase mb-1" data-i18n="lblMethod">Channel</label>
+              <select id="donMethod" class="w-full px-3.5 py-2.5 border-2 border-ink bg-parchment text-sm font-bold outline-none">
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+                <option value="Bank">Bank</option>
               </select>
             </div>
           </div>
-
-          <label class="flex items-center gap-2.5 cursor-pointer select-none">
-            <input type="checkbox" id="donAnon" onchange="toggleAnonFields()" class="w-4 h-4 accent-royal rounded" />
-            <span class="text-sm font-semibold text-slate-700" data-i18n="lblAnon">Donate Anonymously (hide my name & contact)</span>
+          <label class="flex items-center gap-2 cursor-pointer text-sm font-bold">
+            <input id="donAnon" type="checkbox" onchange="toggleAnon()" class="w-4 h-4 accent-alta" />
+            <span data-i18n="lblAnon">Donate Anonymously</span>
           </label>
-
-          <div id="donorIdentityFields" class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblName">Full Name</label>
-              <input type="text" id="donName" placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal outline-none text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPhone">Phone / Email</label>
-              <input type="text" id="donContact" placeholder="01XXX or email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal outline-none text-sm" />
-            </div>
+          <div id="donIdentity" class="grid sm:grid-cols-2 gap-3">
+            <input id="donName" type="text" placeholder="Full Name" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
+            <input id="donPhone" type="text" placeholder="Phone / Email" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
           </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblTrx">Transaction ID (Optional)</label>
-            <input type="text" id="donTrx" placeholder="TrxID / Reference" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal outline-none text-sm" />
-          </div>
-
-          <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-sm" data-i18n="btnRecordDonation">
-            Submit Donation Record
+          <button type="submit" class="w-full py-3 bg-alta text-white border-2 border-ink font-extrabold uppercase tracking-wider shadow-[4px_4px_0_#12132b] hover:bg-terracotta transition" data-i18n="btnDonate">
+            Record Contribution
           </button>
-          <p id="donSuccess" class="hidden text-sm font-semibold text-royal bg-indigo-50 p-3 rounded-xl"></p>
+          <p id="donMsg" class="hidden text-xs font-extrabold text-indigoCraft bg-clay border-2 border-ink p-3"></p>
         </form>
       </div>
-
       <div class="lg:col-span-6">
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-extrabold text-midnight" data-i18n="ledgerTitle">Recent Contributions Ledger</h3>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600" id="donationCountBadge">0 records</span>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-lg font-extrabold uppercase" data-i18n="ledgerTitle">Contribution Ledger</h3>
+          <span id="donCount" class="text-xs font-extrabold px-2.5 py-1 bg-ink text-marigold">0</span>
         </div>
-        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <div class="overflow-x-auto border-2 border-ink bg-white">
           <table class="w-full text-left text-sm">
-            <thead class="bg-midnight text-white text-xs uppercase">
+            <thead class="bg-ink text-parchment text-xs uppercase">
               <tr>
-                <th class="px-4 py-3" data-i18n="colDonor">Donor</th>
-                <th class="px-4 py-3" data-i18n="colAmount">Amount</th>
-                <th class="px-4 py-3" data-i18n="colMethod">Method</th>
-                <th class="px-4 py-3" data-i18n="colDate">Date</th>
+                <th class="px-3 py-2.5">Donor</th>
+                <th class="px-3 py-2.5">BDT</th>
+                <th class="px-3 py-2.5">Channel</th>
+                <th class="px-3 py-2.5">Date</th>
               </tr>
             </thead>
-            <tbody id="donationTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            <tbody id="donBody" class="divide-y divide-slate-200"></tbody>
           </table>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Join Us Section (Student-Only 3 Categories, Formspree to icabprivate@gmail.com) -->
-  <section id="join" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
-      <div class="text-center mb-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-royal text-xs font-bold uppercase tracking-wider" data-i18n="joinBadge">Students Only</span>
-        <h2 class="text-3xl font-extrabold text-midnight mt-3" data-i18n="joinTitle">Join icabprivate.org</h2>
-        <p class="text-slate-600 text-sm sm:text-base mt-2" data-i18n="joinSub">Applications are sent directly to icabprivate@gmail.com. Select your student category below.</p>
-      </div>
-
-      <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="space-y-5">
-        <input type="hidden" name="_subject" value="New Student Membership Application - icabprivate.org" />
-        <input type="hidden" name="destination_email" value="icabprivate@gmail.com" />
+  <!-- Join Our Movement (Student-Only 3 Categories, Formspree -> icabprivate@gmail.com) -->
+  <section id="join" class="py-14 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="poster-card-indigo p-6 sm:p-10">
+      <span class="inline-block px-3 py-1 bg-alta text-white border-2 border-ink font-extrabold text-xs uppercase" data-i18n="joinTag">Students Only</span>
+      <h2 class="font-display text-3xl font-extrabold uppercase text-ink mt-3" data-i18n="joinTitle">Join Our Movement</h2>
+      <p class="text-sm text-slate-700 mt-1 mb-6" data-i18n="joinSub">Dispatched directly to icabprivate@gmail.com. Choose your student category.</p>
+      <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="space-y-4">
+        <input type="hidden" name="_subject" value="Movement Enrollment - icabprivate.org" />
+        <input type="hidden" name="target_inbox" value="icabprivate@gmail.com" />
 
         <div class="grid sm:grid-cols-3 gap-3">
-          <label class="cursor-pointer border border-slate-200 rounded-2xl p-4 hover:border-royal transition has-[:checked]:border-royal has-[:checked]:bg-indigo-50">
-            <input type="radio" name="student_category" value="Young Visionary" checked class="accent-royal mr-2" />
-            <span class="font-bold text-sm text-midnight block mt-1" data-i18n="cat1Title">Young Visionary</span>
-            <span class="text-xs text-slate-500" data-i18n="cat1Sub">Aspiring to join a university</span>
+          <label class="cursor-pointer border-2 border-ink bg-parchment p-3.5 has-[:checked]:bg-marigold transition">
+            <input type="radio" name="category" value="Young Visionary" checked class="accent-ink mr-1.5" />
+            <span class="font-extrabold text-sm block mt-1" data-i18n="cat1">Young Visionary</span>
+            <span class="text-xs text-slate-700" data-i18n="cat1d">Dreaming of university</span>
           </label>
-          <label class="cursor-pointer border border-slate-200 rounded-2xl p-4 hover:border-royal transition has-[:checked]:border-royal has-[:checked]:bg-indigo-50">
-            <input type="radio" name="student_category" value="Running University Student" class="accent-royal mr-2" />
-            <span class="font-bold text-sm text-midnight block mt-1" data-i18n="cat2Title">Current Student</span>
-            <span class="text-xs text-slate-500" data-i18n="cat2Sub">Currently enrolled in university</span>
+          <label class="cursor-pointer border-2 border-ink bg-parchment p-3.5 has-[:checked]:bg-marigold transition">
+            <input type="radio" name="category" value="Running University Student" class="accent-ink mr-1.5" />
+            <span class="font-extrabold text-sm block mt-1" data-i18n="cat2">University Student</span>
+            <span class="text-xs text-slate-700" data-i18n="cat2d">Currently enrolled</span>
           </label>
-          <label class="cursor-pointer border border-slate-200 rounded-2xl p-4 hover:border-royal transition has-[:checked]:border-royal has-[:checked]:bg-indigo-50">
-            <input type="radio" name="student_category" value="Alumni Student" class="accent-royal mr-2" />
-            <span class="font-bold text-sm text-midnight block mt-1" data-i18n="cat3Title">Alumni Student</span>
-            <span class="text-xs text-slate-500" data-i18n="cat3Sub">Graduated, staying connected</span>
+          <label class="cursor-pointer border-2 border-ink bg-parchment p-3.5 has-[:checked]:bg-marigold transition">
+            <input type="radio" name="category" value="Alumni Student" class="accent-ink mr-1.5" />
+            <span class="font-extrabold text-sm block mt-1" data-i18n="cat3">Alumni Student</span>
+            <span class="text-xs text-slate-700" data-i18n="cat3d">Graduated, still active</span>
           </label>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblFullName">Full Name *</label>
-            <input type="text" name="full_name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal outline-none text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblEmail">Email Address *</label>
-            <input type="email" name="email" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal outline-none text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblMobile">Phone Number *</label>
-            <input type="tel" name="phone" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal outline-none text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblInstitution">Institution / University *</label>
-            <input type="text" name="institution" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal outline-none text-sm" />
-          </div>
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <input type="text" name="full_name" required placeholder="Full Name *" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
+          <input type="email" name="email" required placeholder="Email Address *" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
+          <input type="tel" name="phone" required placeholder="Phone Number *" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
+          <input type="text" name="institution" required placeholder="College / Private University *" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
         </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblMessage">Why do you want to join? (Optional)</label>
-          <textarea name="message" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-royal outline-none text-sm"></textarea>
-        </div>
-
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-royal hover:bg-indigo-600 text-white font-extrabold text-sm transition shadow-md" data-i18n="btnSubmitJoin">
-          Submit Student Application
+        <textarea name="pledge" rows="3" placeholder="Your campus issue or pledge (optional)" class="w-full px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none"></textarea>
+        <button type="submit" class="w-full py-3.5 bg-indigoCraft text-white border-2 border-ink font-extrabold uppercase tracking-wider shadow-[4px_4px_0_#e59a1c] hover:bg-ink transition" data-i18n="btnJoin">
+          Join Our Movement
         </button>
       </form>
     </div>
   </section>
 
+  <div class="kantha-divider"></div>
+
   <!-- Footer -->
-  <footer class="islamic-pattern-dark text-slate-300 pt-14 pb-8 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+  <footer class="bg-ink text-parchment py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-3 gap-8 text-sm">
       <div>
-        <div class="font-extrabold text-white text-lg">icabprivate.org</div>
-        <p class="text-sm text-slate-400 mt-2" data-i18n="footerDesc">Private University Wing, Islami Chhatra Andolan Bangladesh. Empowering principled youth leaders.</p>
+        <div class="font-display text-xl font-extrabold text-marigold uppercase">icabprivate.org</div>
+        <p class="text-parchment/80 mt-2" data-i18n="footerMotto">We are taking Bangladesh forward. Join our movement.</p>
       </div>
       <div>
-        <h4 class="font-bold text-amber-400 text-sm mb-3" data-i18n="footerLinks">Quick Links</h4>
-        <ul class="space-y-2 text-sm">
-          <li><a href="#about" class="hover:text-white transition" data-i18n="navAbout">About</a></li>
-          <li><a href="#committee" class="hover:text-white transition" data-i18n="navCommittee">Committee</a></li>
-          <li><a href="#library" class="hover:text-white transition" data-i18n="navLibrary">Library</a></li>
-          <li><a href="#learn" class="hover:text-white transition" data-i18n="navLearn">Learn With Us</a></li>
-        </ul>
+        <div class="font-extrabold uppercase text-marigold mb-2">Fronts</div>
+        <div class="space-y-1">
+          <a href="#committee" class="block hover:text-marigold">Present Committee</a>
+          <a href="#upcoming" class="block hover:text-marigold">Events Calendar</a>
+          <a href="#library" class="block hover:text-marigold">Library</a>
+        </div>
       </div>
       <div>
-        <h4 class="font-bold text-amber-400 text-sm mb-3" data-i18n="footerAction">Get Involved</h4>
-        <ul class="space-y-2 text-sm">
-          <li><a href="#donate" class="hover:text-white transition" data-i18n="topDonate">Donate</a></li>
-          <li><a href="#join" class="hover:text-white transition" data-i18n="topJoin">Join Us</a></li>
-          <li><button onclick="openLoginModal()" class="hover:text-white transition" data-i18n="topLogin">Member Login</button></li>
-        </ul>
+        <div class="font-extrabold uppercase text-marigold mb-2">Dispatch</div>
+        <p>icabprivate@gmail.com</p>
+        <p class="text-parchment/70 mt-1">Dhaka, Bangladesh</p>
       </div>
-      <div>
-        <h4 class="font-bold text-amber-400 text-sm mb-3" data-i18n="footerContact">Contact</h4>
-        <p class="text-sm text-slate-400">icabprivate@gmail.com</p>
-        <p class="text-sm text-slate-400 mt-1">Dhaka, Bangladesh</p>
-      </div>
-    </div>
-    <div class="text-center text-xs text-slate-500 pt-6">
-      &copy; 2026 Private University Wing, Islami Chhatra Andolan Bangladesh. All rights reserved.
     </div>
   </footer>
 
-  <!-- Member Login Modal (No Sign Up Allowed) -->
-  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
-      <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
-      <h3 class="text-2xl font-extrabold text-midnight" data-i18n="loginModalTitle">Authorized Member Login</h3>
-      <p class="text-xs text-slate-500 mt-1" data-i18n="loginModalSub">Access is restricted to verified members with an issued ID and password. Demo: ICAB-2026-001 / icab1234</p>
-      <form onsubmit="handleMemberLogin(event)" class="mt-5 space-y-4">
-        <input type="text" id="loginId" required placeholder="Member ID (e.g. ICAB-2026-001)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-royal" />
-        <input type="password" id="loginPass" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-royal" />
-        <p id="loginError" class="hidden text-xs font-semibold text-rose-600"></p>
-        <button type="submit" class="w-full py-3 rounded-xl bg-royal hover:bg-indigo-600 text-white font-bold text-sm transition" data-i18n="btnSignIn">Sign In</button>
+  <!-- Member Login Modal (No Sign Up) -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-ink/80 flex items-center justify-center p-4">
+    <div class="poster-card max-w-md w-full p-6 relative">
+      <button onclick="closeModal('loginModal')" class="absolute top-3 right-4 text-2xl font-extrabold">&times;</button>
+      <h3 class="font-display text-2xl font-extrabold uppercase">Member Login</h3>
+      <p class="text-xs text-slate-600 mt-1">Issued credentials only. Demo: ICAB-2026-001 / icab1234</p>
+      <form onsubmit="loginMember(event)" class="mt-4 space-y-3">
+        <input id="memId" type="text" required placeholder="Member ID" class="w-full px-3.5 py-2.5 border-2 border-ink text-sm outline-none" />
+        <input id="memPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 border-2 border-ink text-sm outline-none" />
+        <p id="memErr" class="hidden text-xs font-extrabold text-alta"></p>
+        <button type="submit" class="w-full py-2.5 bg-alta text-white border-2 border-ink font-extrabold uppercase text-sm">Enter Dashboard</button>
       </form>
     </div>
   </div>
 
   <!-- Member Dashboard Modal -->
-  <div id="dashboardModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+  <div id="dashModal" class="hidden fixed inset-0 z-50 bg-ink/85 flex items-center justify-center p-4">
+    <div class="poster-card-indigo max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 relative">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-3 mb-5">
         <div>
-          <h3 class="text-xl sm:text-2xl font-extrabold text-midnight" id="dashMemberName">Member Dashboard</h3>
-          <p class="text-xs text-slate-500" id="dashMemberRole"></p>
+          <h3 id="dName" class="font-display text-xl font-extrabold uppercase"></h3>
+          <p id="dRole" class="text-xs text-slate-600"></p>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="logoutMember()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Logout</button>
-          <button onclick="closeModal('dashboardModal')" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none">&times;</button>
+        <button onclick="closeModal('dashModal')" class="px-3 py-1 bg-ink text-parchment font-extrabold text-xs uppercase">Close</button>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4 mb-5">
+        <div class="bg-ink text-marigold p-4 border-2 border-ink">
+          <div class="text-xs uppercase text-parchment">Wallet</div>
+          <div id="dWallet" class="font-display text-2xl font-extrabold mt-1"></div>
+        </div>
+        <div class="bg-clay p-4 border-2 border-ink">
+          <div class="text-xs uppercase">Active Fronts</div>
+          <div id="dFronts" class="font-display text-2xl font-extrabold text-indigoCraft mt-1"></div>
         </div>
       </div>
-      <div class="grid sm:grid-cols-3 gap-4 mb-6">
-        <div class="rounded-2xl bg-midnight text-white p-5">
-          <div class="text-xs text-slate-300">Member Wallet Balance</div>
-          <div class="text-2xl font-extrabold text-amber-400 mt-1" id="dashWallet">BDT 0</div>
-        </div>
-        <div class="rounded-2xl bg-royal text-white p-5">
-          <div class="text-xs text-indigo-100">Active Programs</div>
-          <div class="text-2xl font-extrabold mt-1" id="dashPrograms">0</div>
-        </div>
-        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-5">
-          <div class="text-xs text-slate-600">Status</div>
-          <div class="text-lg font-extrabold text-amberDeep mt-1">Verified Active</div>
-        </div>
-      </div>
-      <h4 class="font-bold text-midnight text-sm mb-3">Recent Member Activities</h4>
-      <div id="dashActivities" class="space-y-2.5 text-sm"></div>
+      <div id="dActs" class="space-y-2 text-sm"></div>
     </div>
   </div>
 
-  <!-- Free Book Reader Modal -->
-  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
-      <button onclick="closeModal('readerModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-2xl font-bold">&times;</button>
-      <span class="text-xs font-bold uppercase text-royal">Free Preview Reader</span>
-      <h3 id="readerTitle" class="text-2xl font-extrabold text-midnight mt-1"></h3>
-      <p id="readerAuthor" class="text-sm text-slate-500 mb-4"></p>
-      <div id="readerContent" class="prose prose-slate text-sm leading-relaxed whitespace-pre-line text-slate-700 border-t border-slate-200 pt-4"></div>
+  <!-- Reader Modal -->
+  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-ink/80 flex items-center justify-center p-4">
+    <div class="poster-card max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 relative">
+      <button onclick="closeModal('readerModal')" class="absolute top-3 right-4 text-2xl font-extrabold">&times;</button>
+      <h3 id="rTitle" class="font-display text-2xl font-extrabold uppercase"></h3>
+      <p id="rAuthor" class="text-xs font-bold text-terracotta mb-4"></p>
+      <div id="rBody" class="whitespace-pre-line text-sm leading-relaxed border-t-2 border-ink pt-4"></div>
     </div>
   </div>
 
-  <!-- Book Order Modal -->
-  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
-      <button onclick="closeModal('orderModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-2xl font-bold">&times;</button>
-      <h3 class="text-xl font-extrabold text-midnight">Order Book Online</h3>
-      <p id="orderBookTitle" class="text-sm font-semibold text-royal mt-1"></p>
-      <form onsubmit="submitOrder(event)" class="mt-4 space-y-3">
-        <input type="text" required placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-royal" />
-        <input type="tel" required placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-royal" />
-        <input type="text" required placeholder="Campus / Delivery Address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-royal" />
-        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">Confirm Order</button>
+  <!-- Order Modal -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-ink/80 flex items-center justify-center p-4">
+    <div class="poster-card max-w-md w-full p-6 relative">
+      <button onclick="closeModal('orderModal')" class="absolute top-3 right-4 text-2xl font-extrabold">&times;</button>
+      <h3 class="font-display text-xl font-extrabold uppercase">Order Book</h3>
+      <p id="oBook" class="text-sm font-bold text-indigoCraft mt-1"></p>
+      <form onsubmit="placeOrder(event)" class="mt-4 space-y-3">
+        <input type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 border-2 border-ink text-sm outline-none" />
+        <input type="tel" required placeholder="Phone Number" class="w-full px-3.5 py-2.5 border-2 border-ink text-sm outline-none" />
+        <input type="text" required placeholder="Campus / Delivery Address" class="w-full px-3.5 py-2.5 border-2 border-ink text-sm outline-none" />
+        <button type="submit" class="w-full py-2.5 bg-marigold text-ink border-2 border-ink font-extrabold uppercase text-sm">Confirm Order</button>
       </form>
-      <p id="orderSuccess" class="hidden text-xs font-semibold text-royal bg-indigo-50 p-3 rounded-xl mt-3">Order recorded! Our library team will contact you shortly.</p>
+      <p id="oMsg" class="hidden text-xs font-extrabold text-indigoCraft bg-clay border-2 border-ink p-2.5 mt-3">Order logged for campus dispatch.</p>
     </div>
   </div>
 
-  <!-- Centralized JSON Data Store (Zero Download JSON Button) -->
+  <!-- JSON Background Data (No Download JSON Button) -->
   <script>
-    const siteData = {
+    const campaignJSON = {
       i18n: {
         en: {
           topDonate: "Donate",
-          topJoin: "Join Us",
+          topJoin: "Join Our Movement",
           topLogin: "Member Login",
           brandTitle: "Private University Wing",
           brandSub: "Islami Chhatra Andolan Bangladesh",
-          navAbout: "About",
+          navAbout: "Manifesto",
           navCommittee: "Committee",
           navAlumni: "Alumni",
-          navUpcoming: "Upcoming Events",
-          navPast: "Past Events",
+          navUpcoming: "Calendar",
+          navPast: "Dispatches",
           navLearn: "Learn With Us",
           navLibrary: "Library",
-          aboutBadge: "Who We Are",
-          aboutTitle: "Building Principled Leaders Across Private Universities",
-          aboutText1: "The Private University Wing of Islami Chhatra Andolan Bangladesh connects students, young visionaries, and alumni across private universities. Our mission focuses on ethical leadership, academic excellence, social welfare, and constructive dialogue.",
-          aboutText2: "Through mentorship, structured learning programs, campus libraries, and community initiatives, we empower youth to contribute meaningfully to Bangladesh and the wider world.",
-          statUnis: "Active Campuses",
-          statEvents: "Annual Programs",
-          statCourses: "Learning Tracks",
-          statBooks: "Library Volumes",
-          committeeBadge: "Leadership",
+          mottoPill: "Movement Motto: We Are Taking Bangladesh Forward",
+          aboutBadge: "Campus Manifesto",
+          aboutTitle: "We Are Taking Bangladesh Forward",
+          aboutBody1: "From lecture halls to public squares, private university students are shaping the conscience of Bangladesh. We organize for justice, academic dignity, civic courage, and moral leadership.",
+          aboutBody2: "No passive spectatorship: every campus chapter builds study circles, solidarity funds, debate fronts, and student-led libraries.",
+          ctaJoin: "Join Our Movement",
+          ctaFund: "Fund the Front",
+          statCampuses: "Campus Fronts",
+          statRallies: "Assemblies & Talks",
+          statCircles: "Study Circles",
+          statBooks: "Movement Books",
+          committeeTag: "Active Organizers",
           committeeTitle: "Present Committee",
-          committeeSub: "Dedicated student representatives serving the current session.",
-          alumniBadge: "Network",
-          alumniTitle: "Distinguished Alumni",
-          alumniSub: "Former leaders and graduates guiding the next generation.",
-          upcomingBadge: "Schedule",
-          upcomingTitle: "Upcoming Events Calendar",
-          eventListTitle: "Scheduled Highlights",
-          pastBadge: "Archive",
-          pastTitle: "Past Events & Activities",
-          learnBadge: "Skill & Knowledge",
+          alumniTag: "Veterans & Mentors",
+          alumniTitle: "Alumni Vanguard",
+          calTag: "Mobilization Schedule",
+          calTitle: "Upcoming Events Calendar",
+          calListTitle: "Confirmed Fronts",
+          pastTag: "Field Record",
+          pastTitle: "Past Campaigns & Dispatches",
+          learnTag: "Cadre Training",
           learnTitle: "Learn With Us",
-          learnSub: "Structured learning programs and courses curated for private university students.",
-          libraryBadge: "Knowledge Hub",
-          libraryTitle: "Digital & Print Library",
-          librarySub: "Read selected titles free online or order printed copies to your campus.",
-          donateBadge: "Support Our Mission",
-          donateTitle: "Make a Contribution",
-          donateSub: "Support student welfare, library expansion, and leadership workshops. Choose to share your details or donate anonymously.",
-          lblAmount: "Amount (BDT)",
-          lblMethod: "Payment Method",
-          lblAnon: "Donate Anonymously (hide my name & contact)",
-          lblName: "Full Name",
-          lblPhone: "Phone / Email",
-          lblTrx: "Transaction ID (Optional)",
-          btnRecordDonation: "Submit Donation Record",
-          ledgerTitle: "Recent Contributions Ledger",
-          colDonor: "Donor",
-          colAmount: "Amount",
-          colMethod: "Method",
-          colDate: "Date",
-          joinBadge: "Students Only",
-          joinTitle: "Join icabprivate.org",
-          joinSub: "Applications are sent directly to icabprivate@gmail.com. Select your student category below.",
-          cat1Title: "Young Visionary",
-          cat1Sub: "Aspiring to join a university",
-          cat2Title: "Current Student",
-          cat2Sub: "Currently enrolled in university",
-          cat3Title: "Alumni Student",
-          cat3Sub: "Graduated, staying connected",
-          lblFullName: "Full Name *",
-          lblEmail: "Email Address *",
-          lblMobile: "Phone Number *",
-          lblInstitution: "Institution / University *",
-          lblMessage: "Why do you want to join? (Optional)",
-          btnSubmitJoin: "Submit Student Application",
-          footerDesc: "Private University Wing, Islami Chhatra Andolan Bangladesh. Empowering principled youth leaders.",
-          footerLinks: "Quick Links",
-          footerAction: "Get Involved",
-          footerContact: "Contact",
-          loginModalTitle: "Authorized Member Login",
-          loginModalSub: "Access is restricted to verified members with an issued ID and password. Demo: ICAB-2026-001 / icab1234",
-          btnSignIn: "Sign In"
+          libTag: "Print & Free Reader",
+          libTitle: "Movement Library",
+          donBadge: "People's Fund",
+          donTitle: "Donate to the Campaign",
+          donSub: "Fuel campus drives, student defense, and books. Share your name or record anonymously.",
+          lblAmt: "Amount (BDT)",
+          lblMethod: "Channel",
+          lblAnon: "Donate Anonymously",
+          btnDonate: "Record Contribution",
+          ledgerTitle: "Contribution Ledger",
+          joinTag: "Students Only",
+          joinTitle: "Join Our Movement",
+          joinSub: "Dispatched directly to icabprivate@gmail.com. Choose your student category.",
+          cat1: "Young Visionary",
+          cat1d: "Dreaming of university",
+          cat2: "University Student",
+          cat2d: "Currently enrolled",
+          cat3: "Alumni Student",
+          cat3d: "Graduated, still active",
+          btnJoin: "Join Our Movement",
+          footerMotto: "We are taking Bangladesh forward. Join our movement."
         },
         bn: {
           topDonate: "ডোনেশন",
-          topJoin: "যোগ দিন",
+          topJoin: "আন্দোলনে যোগ দিন",
           topLogin: "মেম্বার লগইন",
           brandTitle: "প্রাইভেট ইউনিভার্সিটি উইং",
           brandSub: "ইসলামী ছাত্র আন্দোলন বাংলাদেশ",
-          navAbout: "আমাদের সম্পর্কে",
-          navCommittee: "বর্তমান কমিটি",
+          navAbout: "ইশতেহার",
+          navCommittee: "কমিটি",
           navAlumni: "অ্যালামনাই",
-          navUpcoming: "আসন্ন ইভেন্ট",
-          navPast: "বিগত কার্যক্রম",
-          navLearn: "আমাদের সাথে শিখুন",
+          navUpcoming: "ক্যালেন্ডার",
+          navPast: "কর্মসূচি",
+          navLearn: "শিখুন",
           navLibrary: "লাইব্রেরি",
-          aboutBadge: "আমরা কারা",
-          aboutTitle: "বেসরকারি বিশ্ববিদ্যালয়ে নৈতিক ও আদর্শ নেতৃত্ব গঠন",
-          aboutText1: "ইসলামী ছাত্র আন্দোলন বাংলাদেশের প্রাইভেট ইউনিভার্সিটি উইং দেশের বেসরকারি বিশ্ববিদ্যালয়সমূহের শিক্ষার্থী, তরুণ স্বপ্নদ্রষ্টা ও অ্যালামনাইদের একটি সমন্বিত প্ল্যাটফর্ম।",
-          aboutText2: "শিক্ষা, গবেষণা, দক্ষতা উন্নয়ন, লাইব্রেরি সেবা এবং সামাজিক কল্যাণমূলক কার্যক্রমের মাধ্যমে আমরা তরুণদের দেশ ও জাতির কল্যাণে প্রস্তুত করছি।",
-          statUnis: "সক্রিয় ক্যাম্পাস",
-          statEvents: "বার্ষিক প্রোগ্রাম",
-          statCourses: "লার্নিং কোর্স",
+          mottoPill: "অঙ্গীকার: আমরা বাংলাদেশকে এগিয়ে নিচ্ছি",
+          aboutBadge: "ক্যাম্পাস ইশতেহার",
+          aboutTitle: "আমরা বাংলাদেশকে এগিয়ে নিচ্ছি",
+          aboutBody1: "ক্লাসরুম থেকে রাজপথ—বেসরকারি বিশ্ববিদ্যালয়ের শিক্ষার্থীরা বাংলাদেশের বিবেক জাগ্রত করছে। ন্যায়বিচার, শিক্ষার মর্যাদা ও নৈতিক নেতৃত্বের পক্ষে আমাদের সংগ্রাম।",
+          aboutBody2: "প্রতিটি ক্যাম্পাসে গড়ে উঠছে পাঠচক্র, সংহতি তহবিল, বিতর্ক মঞ্চ ও শিক্ষার্থী লাইব্রেরি।",
+          ctaJoin: "আন্দোলনে যোগ দিন",
+          ctaFund: "তহবিলে যুক্ত হোন",
+          statCampuses: "ক্যাম্পাস ইউনিট",
+          statRallies: "সমাবেশ ও সভা",
+          statCircles: "পাঠচক্র",
           statBooks: "লাইব্রেরি বই",
-          committeeBadge: "নেতৃত্ব",
+          committeeTag: "দায়িত্বশীল নেতৃত্ব",
           committeeTitle: "বর্তমান কমিটি",
-          committeeSub: "চলতি সেশনে দায়িত্ব পালনরত নিবেদিতপ্রাণ ছাত্র প্রতিনিধিবৃন্দ।",
-          alumniBadge: "নেটওয়ার্ক",
-          alumniTitle: "অ্যালামনাই বৃন্দ",
-          alumniSub: "প্রাক্তন নেতৃবৃন্দ ও গ্র্যাজুয়েটগণ যারা নতুন প্রজন্মকে দিকনির্দেশনা দিচ্ছেন।",
-          upcomingBadge: "সময়সূচি",
-          upcomingTitle: "আসন্ন ইভেন্ট ক্যালেন্ডার",
-          eventListTitle: "নির্ধারিত প্রোগ্রামসমূহ",
-          pastBadge: "আর্কাইভ",
-          pastTitle: "বিগত ইভেন্ট ও কার্যক্রম",
-          learnBadge: "দক্ষতা ও জ্ঞান",
+          alumniTag: "সাবেক ও দিকনির্দেশক",
+          alumniTitle: "অ্যালামনাই ফ্রন্ট",
+          calTag: "কর্মসূচি সময়সূচি",
+          calTitle: "আসন্ন ইভেন্ট ক্যালেন্ডার",
+          calListTitle: "নির্ধারিত কর্মসূচি",
+          pastTag: "মাঠের ইতিহাস",
+          pastTitle: "বিগত আন্দোলন ও কর্মসূচি",
+          learnTag: "প্রশিক্ষণ ফ্রন্ট",
           learnTitle: "আমাদের সাথে শিখুন",
-          learnSub: "বেসরকারি বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য বিশেষভাবে সাজানো প্রশিক্ষণ ও কোর্সসমূহ।",
-          libraryBadge: "জ্ঞানভান্ডার",
-          libraryTitle: "ডিজিটাল ও প্রিন্ট লাইব্রেরি",
-          librarySub: "নির্বাচিত বইগুলো বিনামূল্যে অনলাইনে পড়ুন অথবা প্রিন্ট কপি অর্ডার করুন।",
-          donateBadge: "সহযোগিতা করুন",
-          donateTitle: "অনুদান প্রদান করুন",
-          donateSub: "শিক্ষার্থী কল্যাণ, লাইব্রেরি সমৃদ্ধকরণ ও লিডারশিপ কর্মশালায় অংশ নিন। আপনি চাইলে নিজের পরিচয় দিয়ে বা গোপনে (Anonymous) ডোনেট করতে পারেন।",
-          lblAmount: "পরিমাণ (টাকা)",
-          lblMethod: "পেমেন্ট মাধ্যম",
-          lblAnon: "গোপনে ডোনেট করুন (নাম ও তথ্য প্রকাশ হবে না)",
-          lblName: "পূর্ণ নাম",
-          lblPhone: "ফোন / ইমেইল",
-          lblTrx: "ট্রানজেকশন আইডি (ঐচ্ছিক)",
-          btnRecordDonation: "ডোনেশন তথ্য জমা দিন",
-          ledgerTitle: "সাম্প্রতিক অনুদান তালিকা",
-          colDonor: "দাতা",
-          colAmount: "পরিমাণ",
-          colMethod: "মাধ্যম",
-          colDate: "তারিখ",
-          joinBadge: "শুধুমাত্র শিক্ষার্থীদের জন্য",
-          joinTitle: "icabprivate.org-এ যুক্ত হোন",
-          joinSub: "আপনার আবেদন সরাসরি icabprivate@gmail.com-এ পৌঁছে যাবে। নিচের তিনটি ক্যাটাগরি থেকে নির্বাচন করুন।",
-          cat1Title: "তরুণ স্বপ্নদ্রষ্টা",
-          cat1Sub: "বিশ্ববিদ্যালয়ে পড়ার স্বপ্ন দেখছেন",
-          cat2Title: "বর্তমান শিক্ষার্থী",
-          cat2Sub: "বিশ্ববিদ্যালয়ে অধ্যয়নরত",
-          cat3Title: "অ্যালামনাই শিক্ষার্থী",
-          cat3Sub: "পড়াশোনা শেষ করেছেন",
-          lblFullName: "পূর্ণ নাম *",
-          lblEmail: "ইমেইল ঠিকানা *",
-          lblMobile: "মোবাইল নম্বর *",
-          lblInstitution: "প্রতিষ্ঠান / বিশ্ববিদ্যালয় *",
-          lblMessage: "কেন যুক্ত হতে চান? (ঐচ্ছিক)",
-          btnSubmitJoin: "আবেদন জমা দিন",
-          footerDesc: "প্রাইভেট ইউনিভার্সিটি উইং, ইসলামী ছাত্র আন্দোলন বাংলাদেশ। নৈতিক ও দক্ষ তরুণ নেতৃত্ব গড়ে তোলার অঙ্গীকার।",
-          footerLinks: "প্রয়োজনীয় লিংক",
-          footerAction: "অংশগ্রহণ করুন",
-          footerContact: "যোগাযোগ",
-          loginModalTitle: "অনুমোদিত মেম্বার লগইন",
-          loginModalSub: "শুধুমাত্র প্রদানকৃত আইডি ও পাসওয়ার্ডধারী সদস্যরা লগইন করতে পারবেন। ডেমো: ICAB-2026-001 / icab1234",
-          btnSignIn: "লগইন করুন"
+          libTag: "প্রিন্ট ও ফ্রি রিডার",
+          libTitle: "আন্দোলন লাইব্রেরি",
+          donBadge: "গণতহবিল",
+          donTitle: "অভিযানে অনুদান দিন",
+          donSub: "ক্যাম্পাস কর্মসূচি, শিক্ষার্থী সহায়তা ও বইয়ের জন্য অনুদান দিন। চাইলে পরিচয় গোপন রাখুন।",
+          lblAmt: "পরিমাণ (টাকা)",
+          lblMethod: "মাধ্যম",
+          lblAnon: "গোপনে ডোনেট করুন",
+          btnDonate: "অনুদান যুক্ত করুন",
+          ledgerTitle: "অনুদান তালিকা",
+          joinTag: "শুধুমাত্র শিক্ষার্থীদের জন্য",
+          joinTitle: "আমাদের আন্দোলনে যোগ দিন",
+          joinSub: "আবেদন সরাসরি icabprivate@gmail.com-এ যাবে। আপনার ক্যাটাগরি বেছে নিন।",
+          cat1: "তরুণ স্বপ্নদ্রষ্টা",
+          cat1d: "বিশ্ববিদ্যালয়ে পড়ার স্বপ্ন",
+          cat2: "বিশ্ববিদ্যালয় শিক্ষার্থী",
+          cat2d: "বর্তমানে অধ্যয়নরত",
+          cat3: "অ্যালামনাই শিক্ষার্থী",
+          cat3d: "স্নাতক, তবুও যুক্ত",
+          btnJoin: "আন্দোলনে যোগ দিন",
+          footerMotto: "আমরা বাংলাদেশকে এগিয়ে নিচ্ছি। আমাদের আন্দোলনে যোগ দিন।"
         }
       },
       slides: [
         {
-          badge: "Private University Wing",
-          titleEn: "Inspiring Ethical Leadership for a Brighter Bangladesh",
-          titleBn: "উজ্জ্বল বাংলাদেশের জন্য নৈতিক ও আদর্শ নেতৃত্বের বিকাশ",
-          descEn: "Connecting students across 40+ private universities through knowledge, service, and purposeful community action.",
-          descBn: "জ্ঞান, সেবা ও গঠনমূলক সামাজিক উদ্যোগের মাধ্যমে ৪০টিরও বেশি বেসরকারি বিশ্ববিদ্যালয়ের শিক্ষার্থীদের একত্রিত করছি।",
-          image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+          tag: "CAMPUS FRONT • DHAKA",
+          en: "We Are Taking Bangladesh Forward.",
+          bn: "আমরা বাংলাদেশকে এগিয়ে নিচ্ছি।",
+          subEn: "Student-led conscience, street solidarity, and ethical intellect across private universities.",
+          subBn: "বেসরকারি বিশ্ববিদ্যালয়জুড়ে শিক্ষার্থী বিবেক, সংহতি ও নৈতিক নেতৃত্ব।",
+          img: "https://static.vecteezy.com/system/resources/thumbnails/005/610/758/small/crowd-of-protesters-people-silhouettes-of-people-with-banners-and-with-raised-up-hands-concept-of-revolution-and-political-or-social-protest-flat-style-cartoon-illustration-free-vector.jpg"
         },
         {
-          badge: "Learn With Us",
-          titleEn: "Skill-Building Workshops & Intellectual Discourse",
-          titleBn: "দক্ষতা উন্নয়ন কর্মশালা ও বুদ্ধিবৃত্তিক আলোচনা",
-          descEn: "Practical sessions on public speaking, research writing, ethical tech, and career readiness.",
-          descBn: "পাবলিক স্পিকিং, গবেষণা লেখা, নৈতিক প্রযুক্তি ও ক্যারিয়ার প্রস্তুতির ওপর বাস্তবভিত্তিক সেশন।",
-          image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80"
+          tag: "NAKSHI & ALPONA SPIRIT",
+          en: "Rooted in Bengal Craft, Built for Tomorrow.",
+          bn: "বাংলার কারুশিল্পে শিকড়, আগামীর নির্মাণে অবিচল।",
+          subEn: "Indigenous cultural pride meets modern student organizing.",
+          subBn: "দেশজ সংস্কৃতির গর্ব ও আধুনিক ছাত্রসংগঠনের সমন্বয়।",
+          img: "https://dialogue.earth/content/uploads/2022/11/20220730_Bangladesh-modern-nakshi-kantha-mimics-old-art_NazmunNaherShishir_TheThirdPole.jpg"
         },
         {
-          badge: "Community & Library",
-          titleEn: "Read Free Online or Order Curated Books",
-          titleBn: "বিনামূল্যে অনলাইনে পড়ুন অথবা নির্বাচিত বই অর্ডার করুন",
-          descEn: "Access thoughtful literature on leadership, history, ethics, and personal growth.",
-          descBn: "নেতৃত্ব, ইতিহাস, নৈতিকতা ও আত্মউন্নয়ন বিষয়ক নির্বাচিত বইগুলোর সমৃদ্ধ সংগ্রহ।",
-          image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80"
+          tag: "TSC & CAMPUS CULTURE",
+          en: "Tea, Debate, and Fearless Civic Action.",
+          bn: "চায়ের আড্ডা, বিতর্ক ও নির্ভীক নাগরিক সংগ্রাম।",
+          subEn: "Join our movement and turn campus voices into national reform.",
+          subBn: "আমাদের আন্দোলনে যোগ দিন এবং ক্যাম্পাসের কণ্ঠকে জাতীয় সংস্কারে রূপ দিন।",
+          img: "https://www.tbsnews.net/sites/default/files/styles/infograph/public/images/2022/02/12/rickshaw_art.png"
         }
       ],
       committee: [
-        { name: "Tariqul Islam", role: "President", uni: "North South University", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
-        { name: "Mahmudul Hasan", role: "General Secretary", uni: "United International University", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
-        { name: "Nafis Rahman", role: "Organizing Secretary", uni: "BRAC University", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
-        { name: "Sadia Afrin", role: "Education & Library", uni: "East West University", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" }
+        { name: "Tariqul Islam", role: "Convener / President", uni: "NSU Front", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
+        { name: "Mahmudul Hasan", role: "Member Secretary", uni: "UIU Front", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+        { name: "Nafis Rahman", role: "Mobilization Lead", uni: "BRAC Front", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
+        { name: "Sadia Afrin", role: "Literature & Front", uni: "EWU Front", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" }
       ],
       alumni: [
-        { name: "Engr. Ashraful Alam", batch: "Class of 2019", role: "Senior Software Architect", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" },
-        { name: "Dr. Farhana Yasmin", batch: "Class of 2018", role: "Public Policy Researcher", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" },
-        { name: "Kamrul Chowdhury", batch: "Class of 2020", role: "Founder, EduSpark BD", img: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=400&q=80" }
+        { name: "Engr. Ashraful Alam", batch: "2019 Cohort", role: "Policy & Tech Advisor", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" },
+        { name: "Dr. Farhana Yasmin", batch: "2018 Cohort", role: "Civic Researcher", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" },
+        { name: "Kamrul Chowdhury", batch: "2020 Cohort", role: "Legal Aid Organizer", img: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=400&q=80" }
       ],
-      upcomingEvents: [
-        { date: "2026-12-25", title: "Winter Youth Leadership Summit", venue: "Dhaka Central Auditorium" },
-        { date: "2026-12-29", title: "Ethical AI & Research Colloquium", venue: "UIU Campus Seminar Hall" },
-        { date: "2027-01-08", title: "Campus Book Fair & Debate Fest", venue: "Dhanmondi Cultural Center" }
+      events: [
+        { date: "2026-12-26", title: "March for Academic Justice", venue: "Shahbagh to Central Shaheed Minar" },
+        { date: "2026-12-30", title: "Private Campus Townhall", venue: "Dhanmondi Open Stage" },
+        { date: "2027-01-10", title: "Poster & Debate Assembly", venue: "Farmgate Student Plaza" }
       ],
-      pastEvents: [
-        { title: "Autumn Blood Donation Drive", date: "November 2026", desc: "Collected 180+ bags of blood across 12 private university campuses." },
-        { title: "Career & CV Clinic", date: "October 2026", desc: "Over 300 graduating students mentored by alumni industry leaders." },
-        { title: "Flood Relief Distribution", date: "September 2026", desc: "Essential food and medical packs delivered to affected families." }
+      past: [
+        { title: "Tuition Fee Solidarity March", date: "Nov 2026", desc: "Joint student delegation across 14 private universities." },
+        { title: "Flood Relief Volunteer Corps", date: "Sep 2026", desc: "Student-run boat and medical relief dispatch." },
+        { title: "Free Speech Symposium", date: "Aug 2026", desc: "Open-mic essays, wall magazines, and legal clinics." }
       ],
       courses: [
-        { title: "Foundations of Ethical Leadership", duration: "6 Weeks", level: "Beginner", desc: "Principles of integrity, team stewardship, and effective decision making." },
-        { title: "Public Speaking & Critical Debate", duration: "4 Weeks", level: "All Levels", desc: "Master persuasive communication, logical structuring, and stage confidence." },
-        { title: "Academic Research & Writing", duration: "8 Weeks", level: "Intermediate", desc: "Learn literature review, citation standards, and publishing pathways." }
+        { title: "Civic Rhetoric & Street Speech", duration: "5 Weeks", level: "Cadre Track", desc: "Clear arguments, crowd communication, and press briefings." },
+        { title: "Constitutional Rights & Campus Law", duration: "6 Weeks", level: "Core Track", desc: "Practical literacy on student rights and governance." },
+        { title: "Investigative Writing & Wall Zines", duration: "4 Weeks", level: "Media Track", desc: "Fact-checking, layout craft, and rapid publishing." }
       ],
       books: [
-        { id: 1, title: "Purposeful Youth", author: "Editorial Board", price: 250, freeRead: true, preview: "Chapter 1: Defining Your Core Values\n\nTrue leadership begins with self-discipline and clarity of purpose. When young people align their daily habits with enduring ethical principles, they build resilient communities capable of navigating modern challenges." },
-        { id: 2, title: "Campus Leadership Handbook", author: "ICAB Research Cell", price: 320, freeRead: true, preview: "Introduction\n\nOrganizing meaningful student initiatives requires empathy, transparent financial stewardship, and collaborative planning. This handbook outlines practical frameworks for campus leaders." },
-        { id: 3, title: "History of Student Movements", author: "Prof. M. Rahman", price: 400, freeRead: false, preview: "" },
-        { id: 4, title: "Ethics in the Digital Age", author: "A. Karim", price: 290, freeRead: true, preview: "Chapter 1: Responsibility Online\n\nAs digital platforms shape public discourse, responsible citizenship demands fact-checking, respectful dialogue, and constructive contribution." }
+        { id: 1, title: "Letters from the Campus Front", author: "ICAB Press", price: 220, free: true, text: "Dispatch I\n\nA movement begins when students refuse to be mere consumers of noise and choose to become authors of justice." },
+        { id: 2, title: "Nakshi Politics & Ethics", author: "R. Karim", price: 300, free: true, text: "Chapter 1\n\nCraft teaches patience and symmetry; politics demands both courage and accountability." },
+        { id: 3, title: "Student Charters of Bengal", author: "Archive Cell", price: 380, free: false, text: "" },
+        { id: 4, title: "Handbook of Study Circles", author: "Editorial Wing", price: 180, free: true, text: "Opening Note\n\nRead together, question together, and stand together when any student is silenced." }
       ],
       members: [
-        {
-          id: "ICAB-2026-001",
-          pass: "icab1234",
-          name: "Rayhan Ahmed",
-          role: "Authorized Member | United International University",
-          wallet: "BDT 2,500",
-          programs: 4,
-          activities: [
-            "Attended Winter Leadership Prep Session (Dec 12, 2026)",
-            "Contributed to Library Expansion Fund (Nov 28, 2026)",
-            "Completed Public Speaking Workshop (Oct 15, 2026)"
-          ]
-        }
+        { id: "ICAB-2026-001", pass: "icab1234", name: "Rayhan Ahmed", role: "Cadre Member • UIU Front", wallet: "BDT 2,500", fronts: 4, acts: ["Joined Shahbagh Briefing", "Funded Library Print Run", "Completed Rhetoric Track"] }
       ],
       defaultDonations: [
-        { name: "Anonymous Donor", amount: 1500, method: "bKash", date: "2026-12-18" },
-        { name: "Md. Tanvir Hossain", amount: 1000, method: "Nagad", date: "2026-12-15" },
-        { name: "Anonymous Donor", amount: 500, method: "Bank Transfer", date: "2026-12-10" }
+        { name: "Anonymous", amount: 1500, method: "bKash", date: "2026-12-19" },
+        { name: "Sajibur Rahman", amount: 800, method: "Nagad", date: "2026-12-17" },
+        { name: "Anonymous", amount: 500, method: "Bank", date: "2026-12-14" }
       ]
     };
 
-    let currentLang = 'en';
-    let currentSlide = 0;
-    let calYear = 2026;
-    let calMonth = 11; // December (0-indexed)
-    let donations = JSON.parse(localStorage.getItem('icab_donations_v2')) || siteData.defaultDonations;
+    let lang = 'en', slideIdx = 0, calY = 2026, calM = 11;
+    let donations = JSON.parse(localStorage.getItem('icab_campaign_don')) || campaignJSON.defaultDonations;
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'bn' : 'en';
-      document.body.classList.toggle('lang-bn', currentLang === 'bn');
-      document.getElementById('langToggleBtn').textContent = currentLang === 'en' ? 'বাংলা' : 'EN';
+    function toggleLang() {
+      lang = lang === 'en' ? 'bn' : 'en';
+      document.body.classList.toggle('lang-bn', lang === 'bn');
+      document.getElementById('langBtn').textContent = lang === 'en' ? 'বাংলা' : 'EN';
       document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (siteData.i18n[currentLang][key]) {
-          el.textContent = siteData.i18n[currentLang][key];
-        }
+        const k = el.getAttribute('data-i18n');
+        if (campaignJSON.i18n[lang][k]) el.textContent = campaignJSON.i18n[lang][k];
       });
       renderHero();
     }
 
     function renderHero() {
-      const s = siteData.slides[currentSlide];
-      const title = currentLang === 'en' ? s.titleEn : s.titleBn;
-      const desc = currentLang === 'en' ? s.descEn : s.descBn;
-      document.getElementById('heroSlider').innerHTML = `
+      const s = campaignJSON.slides[slideIdx];
+      document.getElementById('heroStage').innerHTML = `
         <div class="grid lg:grid-cols-12 gap-8 items-center w-full">
-          <div class="lg:col-span-7 space-y-5">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">${s.badge}</span>
-            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">${title}</h1>
-            <p class="text-slate-300 text-base sm:text-lg max-w-2xl">${desc}</p>
+          <div class="lg:col-span-7 space-y-4">
+            <div class="text-xs font-extrabold tracking-widest text-marigold uppercase">${s.tag}</div>
+            <h1 class="font-display text-4xl sm:text-6xl font-extrabold uppercase leading-[1.03]">${lang === 'en' ? s.en : s.bn}</h1>
+            <p class="text-parchment/85 text-base sm:text-lg max-w-xl">${lang === 'en' ? s.subEn : s.subBn}</p>
             <div class="flex flex-wrap gap-3 pt-2">
-              <a href="#join" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">${siteData.i18n[currentLang].topJoin}</a>
-              <a href="#donate" class="px-6 py-3 rounded-xl bg-royal hover:bg-indigo-500 text-white font-bold text-sm transition">${siteData.i18n[currentLang].topDonate}</a>
+              <a href="#join" class="px-6 py-3 bg-alta text-white border-2 border-ink font-extrabold uppercase text-sm shadow-[4px_4px_0_#e59a1c]">${campaignJSON.i18n[lang].topJoin}</a>
+              <a href="#donate" class="px-6 py-3 bg-marigold text-ink border-2 border-ink font-extrabold uppercase text-sm shadow-[4px_4px_0_#12132b]">${campaignJSON.i18n[lang].topDonate}</a>
             </div>
           </div>
           <div class="lg:col-span-5">
-            <img src="${s.image}" alt="${title}" class="w-full h-64 sm:h-80 object-cover rounded-3xl border-2 border-amber-400/30 shadow-2xl" />
+            <img src="${s.img}" alt="${s.tag}" class="w-full h-64 sm:h-80 object-cover border-4 border-ink shadow-[8px_8px_0_#e59a1c]" />
           </div>
         </div>
       `;
-      document.getElementById('heroDots').innerHTML = siteData.slides.map((_, i) => `
-        <button onclick="goToSlide(${i})" class="h-2.5 rounded-full transition-all ${i === currentSlide ? 'w-8 bg-amber-400' : 'w-2.5 bg-slate-600'}" aria-label="Slide ${i+1}"></button>
-      `).join('');
+      document.getElementById('heroDots').innerHTML = campaignJSON.slides.map((_, i) =>
+        `<button onclick="slideIdx=${i};renderHero()" class="h-3 ${i===slideIdx?'w-9 bg-marigold':'w-3 bg-parchment/40'} border border-ink transition"></button>`
+      ).join('');
     }
+    function nextSlide(){ slideIdx=(slideIdx+1)%campaignJSON.slides.length; renderHero(); }
+    function prevSlide(){ slideIdx=(slideIdx-1+campaignJSON.slides.length)%campaignJSON.slides.length; renderHero(); }
+    setInterval(nextSlide, 6500);
 
-    function nextSlide() { currentSlide = (currentSlide + 1) % siteData.slides.length; renderHero(); }
-    function prevSlide() { currentSlide = (currentSlide - 1 + siteData.slides.length) % siteData.slides.length; renderHero(); }
-    function goToSlide(i) { currentSlide = i; renderHero(); }
-    setInterval(nextSlide, 6000);
-
-    function renderPeople() {
-      document.getElementById('committeeGrid').innerHTML = siteData.committee.map(m => `
-        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
-          <img src="${m.img}" alt="${m.name}" class="w-full h-56 object-cover" />
-          <div class="p-5">
-            <div class="text-xs font-bold uppercase text-royal">${m.role}</div>
-            <h3 class="text-lg font-extrabold text-midnight mt-1">${m.name}</h3>
-            <p class="text-xs text-slate-500 mt-1">${m.uni}</p>
+    function renderSections() {
+      document.getElementById('committeeGrid').innerHTML = campaignJSON.committee.map(m => `
+        <div class="poster-card overflow-hidden">
+          <img src="${m.img}" alt="${m.name}" class="w-full h-56 object-cover border-b-2 border-ink" />
+          <div class="p-4">
+            <div class="text-[11px] font-extrabold uppercase text-alta">${m.role}</div>
+            <div class="font-display text-lg font-extrabold mt-0.5">${m.name}</div>
+            <div class="text-xs text-slate-600">${m.uni}</div>
           </div>
         </div>
       `).join('');
 
-      document.getElementById('alumniGrid').innerHTML = siteData.alumni.map(a => `
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition">
-          <img src="${a.img}" alt="${a.name}" class="w-20 h-20 rounded-2xl object-cover shrink-0 border border-slate-200" />
+      document.getElementById('alumniGrid').innerHTML = campaignJSON.alumni.map(a => `
+        <div class="poster-card-indigo p-4 flex items-center gap-4">
+          <img src="${a.img}" alt="${a.name}" class="w-20 h-20 object-cover border-2 border-ink shrink-0" />
           <div>
-            <div class="text-xs font-bold text-amberDeep">${a.batch}</div>
-            <h3 class="text-base font-extrabold text-midnight">${a.name}</h3>
-            <p class="text-xs text-slate-600 mt-0.5">${a.role}</p>
+            <div class="text-xs font-extrabold uppercase text-terracotta">${a.batch}</div>
+            <div class="font-display text-base font-extrabold">${a.name}</div>
+            <div class="text-xs text-slate-700">${a.role}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('pastGrid').innerHTML = campaignJSON.past.map(p => `
+        <div class="poster-card p-5">
+          <div class="text-xs font-extrabold uppercase text-alta">${p.date}</div>
+          <h3 class="font-display text-lg font-extrabold mt-1">${p.title}</h3>
+          <p class="text-sm text-slate-700 mt-2">${p.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('coursesGrid').innerHTML = campaignJSON.courses.map(c => `
+        <div class="poster-card-indigo p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between text-xs font-extrabold uppercase text-indigoCraft mb-2">
+              <span>${c.level}</span><span>${c.duration}</span>
+            </div>
+            <h3 class="font-display text-lg font-extrabold">${c.title}</h3>
+            <p class="text-sm text-slate-700 mt-2">${c.desc}</p>
+          </div>
+          <a href="#join" class="mt-4 inline-block text-center py-2 bg-ink text-marigold font-extrabold text-xs uppercase">Enroll in Track</a>
+        </div>
+      `).join('');
+
+      document.getElementById('libraryGrid').innerHTML = campaignJSON.books.map(b => `
+        <div class="poster-card p-4 flex flex-col justify-between">
+          <div>
+            <div class="bg-indigoCraft text-parchment border-2 border-ink p-4 mb-3">
+              <div class="text-xs font-extrabold text-marigold">BDT ${b.price}</div>
+              <div class="font-display text-base font-extrabold mt-1">${b.title}</div>
+            </div>
+            <div class="text-xs font-bold text-slate-600">${b.author}</div>
+          </div>
+          <div class="flex gap-2 mt-4">
+            ${b.free ? `<button onclick="openReader(${b.id})" class="flex-1 py-2 border-2 border-ink bg-clay font-extrabold text-xs uppercase">Read Free</button>` : ''}
+            <button onclick="openOrder(${b.id})" class="flex-1 py-2 border-2 border-ink bg-marigold font-extrabold text-xs uppercase">Order</button>
           </div>
         </div>
       `).join('');
     }
 
-    function renderCalendar() {
-      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-      document.getElementById('calendarMonthLabel').textContent = `${monthNames[calMonth]} ${calYear}`;
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      let html = '';
-      for (let i = 0; i < firstDay; i++) html += '<div></div>';
-      for (let d = 1; d <= daysInMonth; d++) {
-        const iso = `${calYear}-${String(calMonth + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-        const hasEvent = siteData.upcomingEvents.some(e => e.date === iso);
-        html += `<div class="h-10 rounded-xl flex items-center justify-center font-semibold text-xs sm:text-sm ${hasEvent ? 'bg-amber-500 text-slate-950 font-extrabold shadow-sm' : 'bg-slate-50 text-slate-700'}">${d}</div>`;
+    function renderCal() {
+      const names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      document.getElementById('calLabel').textContent = `${names[calM]} ${calY}`;
+      const first = new Date(calY, calM, 1).getDay();
+      const total = new Date(calY, calM + 1, 0).getDate();
+      let out = '';
+      for (let i = 0; i < first; i++) out += '<div></div>';
+      for (let d = 1; d <= total; d++) {
+        const iso = `${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const hit = campaignJSON.events.some(e => e.date === iso);
+        out += `<div class="h-10 flex items-center justify-center border font-bold ${hit ? 'bg-alta text-white border-ink font-extrabold' : 'bg-white border-slate-200'}">${d}</div>`;
       }
-      document.getElementById('calendarDays').innerHTML = html;
-      document.getElementById('upcomingEventsList').innerHTML = siteData.upcomingEvents.map(e => `
-        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
-          <div class="text-xs font-bold text-royal">${e.date}</div>
-          <div class="font-extrabold text-midnight mt-0.5">${e.title}</div>
-          <div class="text-xs text-slate-600 mt-1">${e.venue}</div>
+      document.getElementById('calGrid').innerHTML = out;
+      document.getElementById('upcomingList').innerHTML = campaignJSON.events.map(e => `
+        <div class="p-3.5 bg-parchment border-2 border-ink">
+          <div class="text-xs font-extrabold text-alta">${e.date}</div>
+          <div class="font-display font-extrabold text-sm">${e.title}</div>
+          <div class="text-xs text-slate-600">${e.venue}</div>
         </div>
       `).join('');
     }
-
-    function changeMonth(delta) {
-      calMonth += delta;
-      if (calMonth > 11) { calMonth = 0; calYear++; }
-      if (calMonth < 0) { calMonth = 11; calYear--; }
-      renderCalendar();
-    }
-
-    function renderContent() {
-      document.getElementById('pastEventsGrid').innerHTML = siteData.pastEvents.map(p => `
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-          <span class="text-xs font-bold text-amberDeep">${p.date}</span>
-          <h3 class="text-lg font-extrabold text-midnight mt-2">${p.title}</h3>
-          <p class="text-sm text-slate-600 mt-2">${p.desc}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('coursesGrid').innerHTML = siteData.courses.map(c => `
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold mb-3">
-              <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-royal">${c.level}</span>
-              <span class="text-slate-500">${c.duration}</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-midnight">${c.title}</h3>
-            <p class="text-sm text-slate-600 mt-2">${c.desc}</p>
-          </div>
-          <a href="#join" class="mt-5 inline-block text-center py-2.5 rounded-xl bg-midnight hover:bg-royal text-white font-bold text-xs transition">Enroll via Join Form</a>
-        </div>
-      `).join('');
-
-      document.getElementById('libraryGrid').innerHTML = siteData.books.map(b => `
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="h-36 rounded-2xl bg-gradient-to-br from-indigoDeep to-royal text-white p-4 flex flex-col justify-end mb-4">
-              <div class="text-xs text-amber-300 font-bold">BDT ${b.price}</div>
-              <div class="font-extrabold text-sm leading-snug mt-1">${b.title}</div>
-            </div>
-            <div class="text-xs text-slate-500">${b.author}</div>
-          </div>
-          <div class="mt-4 flex gap-2">
-            ${b.freeRead ? `<button onclick="openReader(${b.id})" class="flex-1 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-royal font-bold text-xs transition">Read Free</button>` : ''}
-            <button onclick="openOrder(${b.id})" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">Order</button>
-          </div>
-        </div>
-      `).join('');
-    }
+    function changeMonth(d){ calM+=d; if(calM>11){calM=0;calY++;} if(calM<0){calM=11;calY--;} renderCal(); }
 
     function renderDonations() {
-      document.getElementById('donationCountBadge').textContent = `${donations.length} records`;
-      document.getElementById('donationTableBody').innerHTML = donations.map(d => `
-        <tr class="hover:bg-slate-50">
-          <td class="px-4 py-3 font-semibold text-midnight">${d.name}</td>
-          <td class="px-4 py-3 font-bold text-royal">BDT ${d.amount}</td>
-          <td class="px-4 py-3 text-slate-600">${d.method}</td>
-          <td class="px-4 py-3 text-slate-500 text-xs">${d.date}</td>
+      document.getElementById('donCount').textContent = `${donations.length} entries`;
+      document.getElementById('donBody').innerHTML = donations.map(d => `
+        <tr>
+          <td class="px-3 py-2.5 font-bold">${d.name}</td>
+          <td class="px-3 py-2.5 font-extrabold text-alta">${d.amount}</td>
+          <td class="px-3 py-2.5">${d.method}</td>
+          <td class="px-3 py-2.5 text-xs text-slate-500">${d.date}</td>
         </tr>
       `).join('');
     }
-
-    function toggleAnonFields() {
-      const isAnon = document.getElementById('donAnon').checked;
-      document.getElementById('donorIdentityFields').classList.toggle('hidden', isAnon);
-    }
-
+    function toggleAnon(){ document.getElementById('donIdentity').classList.toggle('hidden', document.getElementById('donAnon').checked); }
     function submitDonation(e) {
       e.preventDefault();
-      const isAnon = document.getElementById('donAnon').checked;
-      const amount = Number(document.getElementById('donAmount').value);
+      const anon = document.getElementById('donAnon').checked;
+      const amt = Number(document.getElementById('donAmt').value);
       const method = document.getElementById('donMethod').value;
-      const name = isAnon ? "Anonymous Donor" : (document.getElementById('donName').value.trim() || "Supporter");
-      const date = new Date().toISOString().split('T')[0];
-
-      donations.unshift({ name, amount, method, date });
-      localStorage.setItem('icab_donations_v2', JSON.stringify(donations));
+      const name = anon ? "Anonymous" : (document.getElementById('donName').value.trim() || "Supporter");
+      donations.unshift({ name, amount: amt, method, date: new Date().toISOString().split('T')[0] });
+      localStorage.setItem('icab_campaign_don', JSON.stringify(donations));
       renderDonations();
-
-      e.target.reset();
-      toggleAnonFields();
-      const msg = document.getElementById('donSuccess');
-      msg.textContent = "Thank you! Your contribution record has been saved to the ledger.";
-      msg.classList.remove('hidden');
-      setTimeout(() => msg.classList.add('hidden'), 4000);
+      e.target.reset(); toggleAnon();
+      const m = document.getElementById('donMsg');
+      m.textContent = "Contribution logged in the campaign ledger.";
+      m.classList.remove('hidden');
     }
 
-    function openLoginModal() { document.getElementById('loginModal').classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-    function handleMemberLogin(e) {
+    function openModal(id){ document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
+    function loginMember(e){
       e.preventDefault();
-      const id = document.getElementById('loginId').value.trim();
-      const pass = document.getElementById('loginPass').value.trim();
-      const member = siteData.members.find(m => m.id === id && m.pass === pass);
-      if (!member) {
-        const err = document.getElementById('loginError');
-        err.textContent = "Invalid Member ID or Password.";
-        err.classList.remove('hidden');
-        return;
-      }
-      document.getElementById('loginError').classList.add('hidden');
+      const m = campaignJSON.members.find(x => x.id === document.getElementById('memId').value.trim() && x.pass === document.getElementById('memPass').value.trim());
+      if(!m){ const err=document.getElementById('memErr'); err.textContent="Invalid credentials."; err.classList.remove('hidden'); return; }
       closeModal('loginModal');
-      document.getElementById('dashMemberName').textContent = member.name;
-      document.getElementById('dashMemberRole').textContent = member.role;
-      document.getElementById('dashWallet').textContent = member.wallet;
-      document.getElementById('dashPrograms').textContent = member.programs;
-      document.getElementById('dashActivities').innerHTML = member.activities.map(a => `
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">${a}</div>
-      `).join('');
-      document.getElementById('dashboardModal').classList.remove('hidden');
+      document.getElementById('dName').textContent = m.name;
+      document.getElementById('dRole').textContent = m.role;
+      document.getElementById('dWallet').textContent = m.wallet;
+      document.getElementById('dFronts').textContent = m.fronts;
+      document.getElementById('dActs').innerHTML = m.acts.map(a => `<div class="p-3 bg-parchment border-2 border-ink font-semibold">${a}</div>`).join('');
+      openModal('dashModal');
     }
-
-    function logoutMember() { closeModal('dashboardModal'); }
-
-    function openReader(id) {
-      const book = siteData.books.find(b => b.id === id);
-      document.getElementById('readerTitle').textContent = book.title;
-      document.getElementById('readerAuthor').textContent = book.author;
-      document.getElementById('readerContent').textContent = book.preview;
-      document.getElementById('readerModal').classList.remove('hidden');
+    function openReader(id){
+      const b = campaignJSON.books.find(x => x.id === id);
+      document.getElementById('rTitle').textContent = b.title;
+      document.getElementById('rAuthor').textContent = b.author;
+      document.getElementById('rBody').textContent = b.text;
+      openModal('readerModal');
     }
-
-    function openOrder(id) {
-      const book = siteData.books.find(b => b.id === id);
-      document.getElementById('orderBookTitle').textContent = `${book.title} — BDT ${book.price}`;
-      document.getElementById('orderSuccess').classList.add('hidden');
-      document.getElementById('orderModal').classList.remove('hidden');
+    function openOrder(id){
+      const b = campaignJSON.books.find(x => x.id === id);
+      document.getElementById('oBook').textContent = `${b.title} — BDT ${b.price}`;
+      document.getElementById('oMsg').classList.add('hidden');
+      openModal('orderModal');
     }
+    function placeOrder(e){ e.preventDefault(); document.getElementById('oMsg').classList.remove('hidden'); e.target.reset(); }
 
-    function submitOrder(e) {
-      e.preventDefault();
-      document.getElementById('orderSuccess').classList.remove('hidden');
-      e.target.reset();
-    }
-
-    // Initialize Page
-    renderHero();
-    renderPeople();
-    renderCalendar();
-    renderContent();
-    renderDonations();
+    renderHero(); renderSections(); renderCal(); renderDonations();
   </script>
 </body>
 </html>
