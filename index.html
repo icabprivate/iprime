@@ -9,115 +9,202 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b1220;--red:#c81e2d;--gold:#eab308;--paper:#f6f3ee;--white:#fff;--muted:#64748b;--line:#e2ddd5;--shadow:0 18px 50px rgba(11,18,32,.14)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:126px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,"Hind Siliguri",sans-serif;line-height:1.5}
+:root{--ink:#0b1220;--ink-soft:#152036;--red:#c81e2d;--red-dark:#9e1622;--gold:#eab308;--paper:#f6f3ee;--white:#fff;--muted:#64748b;--line:#e2ddd5;--shadow:0 18px 50px rgba(11,18,32,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:128px;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,"Hind Siliguri",sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.bn{font-family:"Hind Siliguri",Manrope,sans-serif}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.container{width:min(1200px,calc(100% - 36px));margin:auto}
+img{max-width:100%;height:auto}
+.container{width:min(1240px,calc(100% - 32px));margin:auto}
 
-/* Sticky Top Stack: Join Free & Donate always on top */
-.sticky-top{position:sticky;top:0;z-index:80;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+/* Sticky Top Bar */
+.sticky-top{position:sticky;top:0;z-index:80;box-shadow:0 8px 28px rgba(7,12,22,.16)}
 .topline{background:#070c16;color:#e2e8f0;font-size:12px;border-bottom:1px solid rgba(255,255,255,.08)}
-.topline .container{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0}
+.topline .container{min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 0}
 .topline strong{color:var(--gold)}
-.top-actions{display:flex;align-items:center;gap:8px}
-.top-actions a{padding:7px 15px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em;transition:.2s}
+.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-actions a{padding:6px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em;transition:.2s;white-space:nowrap}
 .top-actions a:hover{transform:translateY(-1px)}
 .top-actions .donate{background:var(--gold);color:#111827}
 .top-actions .join{background:var(--red);color:#fff}
 
-header{background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center;overflow:hidden;color:#fff;font-weight:900;font-size:15px}
+/* Upgraded Responsive Navbar */
+header{background:rgba(255,255,255,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}
+.brand{display:flex;align-items:center;gap:10px;flex:none;min-width:0}
+.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--ink);display:grid;place-items:center;overflow:hidden;color:#fff;font-weight:900;font-size:14px;box-shadow:0 6px 16px rgba(11,18,32,.18);flex:none}
 .brand-mark img{width:100%;height:100%;object-fit:cover}
-.brand-copy b{display:block;font-size:15px}.brand-copy small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}
-.navlinks{display:flex;align-items:center;gap:15px;font-size:12px;font-weight:700;color:#334155}
-.navlinks a:hover{color:var(--red)}
-.btn{border:0;border-radius:999px;padding:11px 18px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.2s}
+.brand-copy b{display:block;font-size:14.5px;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.brand-copy small{display:block;color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.09em;margin-top:2px;white-space:nowrap}
+.navlinks{display:flex;align-items:center;gap:3px;background:#f3efe8;padding:4px;border-radius:999px;border:1px solid var(--line)}
+.navlinks a{font-size:11.5px;font-weight:700;color:#334155;padding:7px 11px;border-radius:999px;white-space:nowrap;transition:.18s}
+.navlinks a:hover{background:#fff;color:var(--red);box-shadow:0 2px 8px rgba(15,23,42,.07)}
+.nav-right{display:flex;gap:7px;align-items:center;flex:none}
+
+.btn{border:0;border-radius:999px;padding:11px 20px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.2s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
-.btn-sm{padding:7px 13px;font-size:11px}.btn-dark{background:var(--ink);color:#fff}.btn-red{background:var(--red);color:#fff}.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-gold{background:var(--gold);color:#111827}
-.lang-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800}
-.menu-toggle{display:none;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:9px 12px}
+.btn-sm{padding:7px 13px;font-size:11px}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-gold{background:var(--gold);color:#111827}
+.lang-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800}
+.menu-toggle{display:none;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:15px}
 
-/* Campaign Hero with Auto One-by-One Photo Scroll */
-.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;min-height:590px;display:flex;align-items:center}
-.hero-slides{position:absolute;inset:0;z-index:0}
-.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease,transform 6s ease;transform:scale(1.04);background-size:cover;background-position:center}
+/* Clean Landing Hero (ZERO text over scrolling image) */
+.hero{background:#fff;padding:20px 0 52px;border-bottom:1px solid var(--line)}
+.hero-media-wrap{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:var(--ink)}
+.hero-slides{position:relative;width:100%;aspect-ratio:21/9;min-height:240px;max-height:540px}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease,transform 6s ease;transform:scale(1.03);background-size:cover;background-position:center;background-repeat:no-repeat}
 .hero-slide.active{opacity:1;transform:scale(1)}
-.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(95deg,rgba(7,12,22,.96) 0%,rgba(7,12,22,.84) 50%,rgba(7,12,22,.34) 100%)}
-.hero-inner{position:relative;z-index:2;padding:84px 0;max-width:760px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(200,30,45,.22);border:1px solid rgba(234,179,8,.45);color:var(--gold);padding:5px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.hero h1{font-size:clamp(38px,6.4vw,72px);line-height:1.04;margin:18px 0 14px;letter-spacing:-.04em}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero p{color:#e2e8f0;line-height:1.8;font-size:15px;max-width:600px}
-.slide-controls{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
-.slide-dots{display:flex;gap:7px;margin-left:6px}
-.slide-dots button{width:10px;height:10px;border-radius:999px;border:0;background:rgba(255,255,255,.35);padding:0;transition:.25s}
-.slide-dots button.active{width:28px;background:var(--gold)}
 
-/* Campaign Rally Strip */
-.rally-strip{background:var(--red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.05em}
-.rally-strip .container{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:6px 0}
+.hero-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#f8f6f2;border-top:1px solid var(--line);flex-wrap:wrap}
+.slide-dots{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.slide-dots button{width:10px;height:10px;border-radius:999px;border:0;background:#cbd5e1;padding:0;transition:.25s}
+.slide-dots button.active{width:26px;background:var(--red)}
+.slide-arrows{display:flex;gap:8px}
+.round-btn{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:16px;display:grid;place-items:center;transition:.2s;flex:none}
+.round-btn:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+
+.hero-content{text-align:center;max-width:820px;margin:30px auto 0;padding:0 6px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(200,30,45,.09);border:1px solid rgba(200,30,45,.2);color:var(--red);padding:5px 14px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;text-align:center}
+.hero-content h1{font-size:clamp(30px,5.4vw,60px);line-height:1.08;margin:14px 0 12px;letter-spacing:-.035em;color:var(--ink)}
+.hero-content h1 em{font-style:normal;color:var(--red)}
+.hero-content p{color:#475569;line-height:1.8;font-size:clamp(14px,2vw,15.5px);max-width:650px;margin:0 auto}
+.hero-ctas{display:flex;gap:10px;margin-top:22px;justify-content:center;flex-wrap:wrap}
+
+/* Rally Strip */
+.rally-strip{background:var(--red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.03em}
+.rally-strip .container{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0}
 .rally-strip strong{color:#fef08a}
 
-section{padding:80px 0}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+section{padding:clamp(44px,6vw,76px) 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
 .kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:900}
-.section-head h2{font-size:clamp(28px,3.8vw,42px);margin:8px 0 0}
+.section-head h2{font-size:clamp(24px,3.6vw,40px);margin:6px 0 0;letter-spacing:-.02em}
+
+/* Outlook / Secondary Hero Segment */
 .outlook{background:#fff}
-.outlook-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.outlook-photo{height:420px;border-radius:20px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
-.outlook-photo img{width:100%;height:100%;object-fit:cover}
-.photo-tag{position:absolute;left:18px;bottom:18px;background:var(--gold);color:#111827;padding:8px 13px;border-radius:10px;font-size:10px;font-weight:900;text-transform:uppercase}
-.outlook-copy blockquote{border-left:4px solid var(--red);padding-left:16px;margin:20px 0;font-size:17px;font-weight:800}
-.round-btn{width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:18px}
-.about,.alumni,.learn,.donate{background:#efeae2}
+.outlook-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.outlook-photo{height:clamp(240px,36vw,400px);border-radius:20px;overflow:hidden;position:relative;box-shadow:var(--shadow);background:#0f172a}
+.outlook-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-tag{position:absolute;left:16px;bottom:16px;background:var(--gold);color:#111827;padding:6px 12px;border-radius:10px;font-size:10px;font-weight:900;text-transform:uppercase}
+.outlook-copy blockquote{border-left:4px solid var(--red);padding-left:16px;margin:18px 0;font-size:clamp(15px,2vw,17px);font-weight:800}
+
+.about,.learn,.donate{background:#efeae2}
 .committee,.past,.library{background:#fff}
+.central-committee{background:#faf8f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.central-link-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:0 10px 28px rgba(11,18,32,.05)}
+.central-link-card a.btn-red{padding:13px 24px;font-size:13px}
+
 .member-grid,.library-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .past-grid,.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.member-card,.book,.past-card,.course{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
-.member-photo{height:200px;background:#e2e8f0;display:grid;place-items:center}.member-photo img{width:100%;height:100%;object-fit:cover}
+.member-card,.book,.past-card,.course{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;transition:.2s}
+.member-card:hover,.book:hover,.past-card:hover,.course:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(11,18,32,.08)}
+.member-photo{height:210px;background:#e2e8f0;display:grid;place-items:center;font-size:28px;font-weight:800;color:#64748b;overflow:hidden}
+.member-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .member-info,.past-card .body,.course,.book{padding:16px}
-.alumni-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.alumni-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
-.avatar{width:52px;height:52px;border-radius:50%;background:#e2e8f0;display:grid;place-items:center;font-weight:900;overflow:hidden;flex:none}.avatar img{width:100%;height:100%;object-fit:cover}
+
 .events{background:var(--ink);color:#fff}.events .kicker{color:var(--gold)}
 .event-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.calendar-card,.event-list{background:#1b2638;border-radius:18px;padding:22px}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.calendar-grid span,.calendar-grid button{min-height:38px;display:grid;place-items:center;border-radius:8px;font-size:11px;border:0;background:transparent;color:#e2e8f0}
+.calendar-card,.event-list{background:#1b2638;border-radius:18px;padding:20px;min-width:0}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calendar-grid span,.calendar-grid button{min-height:36px;display:grid;place-items:center;border-radius:8px;font-size:11px;border:0;background:transparent;color:#e2e8f0}
 .calendar-grid button.has-event{background:var(--red);font-weight:900}
 .calendar-grid button.selected{outline:2px solid var(--gold)}
-.event-item{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
-.past-card img{width:100%;height:185px;object-fit:cover}
+.event-item{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.past-card img{width:100%;height:185px;object-fit:cover;display:block}
 .book-cover{height:160px;border-radius:10px;background:#1e293b;color:#fff;display:flex;align-items:end;padding:14px;font-family:"Hind Siliguri";font-weight:700;font-size:17px}
 .book-cover.red{background:#991b1b}.book-cover.gold{background:#eab308;color:#171717}
+
+/* 3-Tier Join Section */
 .join-section{background:var(--red);color:#fff}
-.join-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px}
-.join-form{background:#fff;color:var(--ink);border-radius:18px;padding:24px}
+.join-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:start}
+.join-form{background:#fff;color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.tier-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.tier-card{border:2px solid var(--line);border-radius:12px;padding:12px 10px;background:#faf8f5;text-align:center;cursor:pointer;transition:.2s}
+.tier-card:hover{border-color:#94a3b8}
+.tier-card.active{border-color:var(--red);background:rgba(200,30,45,.07)}
+.tier-card b{display:block;font-size:12px;color:var(--ink);margin-bottom:2px}
+.tier-card span{display:block;font-size:10px;color:var(--muted);line-height:1.3}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field.full{grid-column:1/-1}
 .field label{font-size:10px;font-weight:800;text-transform:uppercase;color:#475569}
-.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:12px;width:100%}
-footer{background:#070c16;color:#fff;padding:50px 0 22px}
-.footer-grid{display:grid;grid-template-columns:1.3fr .9fr .9fr 1fr;gap:24px;padding-bottom:30px}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px;width:100%}
+
+/* Donation Section & QR Cards */
+.donate-banner{background:var(--ink);color:#fff;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.qr-showcase{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.qr-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;box-shadow:0 8px 24px rgba(11,18,32,.06)}
+.qr-card img{width:100%;max-width:220px;aspect-ratio:1/1;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#faf8f5;margin:10px auto;display:block}
+.qr-card .qr-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
+.qr-card .qr-detail{font-size:12px;color:#475569;margin-top:4px;word-break:break-word}
+.modal-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.modal-qr-item{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:#faf8f5}
+.modal-qr-item img{width:100%;max-width:120px;aspect-ratio:1/1;object-fit:contain;border-radius:8px;margin:6px auto;display:block;background:#fff}
+.modal-qr-item b{display:block;font-size:11px}
+.modal-qr-item small{display:block;font-size:10px;color:var(--muted);word-break:break-word}
+
+/* Public Verified Donation Ledger */
+.ledger-box{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(11,18,32,.05)}
+.ledger-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.ledger-total{background:var(--ink);color:var(--gold);padding:10px 18px;border-radius:14px;font-weight:900;font-size:15px}
+.ledger-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ledger-filters input,.ledger-filters select{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;background:#faf8f5}
+.table-wrap{overflow-x:auto}
+table.ledger-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:620px}
+table.ledger-table th,table.ledger-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.ledger-table th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#faf8f5}
+.pill-verified{display:inline-block;background:#dcfce7;color:#166534;font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px}
+
+footer{background:#070c16;color:#fff;padding:48px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.3fr .9fr .9fr 1fr;gap:24px;padding-bottom:28px}
 .footer-col a,.footer-col button{display:block;color:#cbd5e1;font-size:12px;margin:8px 0;background:none;border:0;padding:0;text-align:left}
-.modal{position:fixed;inset:0;background:rgba(6,12,22,.72);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
-.modal-card{background:#fff;color:var(--ink);border-radius:18px;width:min(480px,100%);padding:26px;position:relative;max-height:90vh;overflow:auto}
-.modal-close{position:absolute;right:15px;top:14px;border:0;background:#f1f5f9;border-radius:50%;width:32px;height:32px}
+
+.modal{position:fixed;inset:0;background:rgba(6,12,22,.72);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}
+.modal-card{background:#fff;color:var(--ink);border-radius:18px;width:min(540px,100%);padding:24px;position:relative;max-height:92vh;overflow:auto}
+.modal-close{position:absolute;right:14px;top:14px;border:0;background:#f1f5f9;border-radius:50%;width:32px;height:32px;font-size:18px}
 .dashboard{display:none;position:fixed;inset:0;z-index:110;background:#f4f1eb;overflow:auto}.dashboard.show{display:block}
 .dash-head{background:var(--ink);color:#fff;padding:16px 0}
 .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
 .dash-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}.dash-wide{grid-column:1/-1}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:12px;z-index:200;transition:.25s}.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-@media(max-width:860px){.menu-toggle{display:block}.navlinks{display:none;position:absolute;left:0;right:0;top:72px;background:#fff;padding:16px;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.outlook-grid,.event-layout,.join-grid,.past-grid,.course-grid,.footer-grid{grid-template-columns:1fr}.member-grid,.library-grid,.dash-grid{grid-template-columns:repeat(2,1fr)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:12px;z-index:200;transition:.25s;max-width:92vw;text-align:center}.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+@media(max-width:1080px){
+  .navlinks{display:none;position:absolute;left:16px;right:16px;top:100%;margin-top:6px;background:#fff;padding:12px;border-radius:16px;flex-direction:column;align-items:stretch;box-shadow:0 20px 50px rgba(11,18,32,.18);border:1px solid var(--line);z-index:90}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:11px 14px;border-radius:10px}
+  .menu-toggle{display:block}
+  header{position:relative}
+  .member-grid,.library-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:860px){
+  .hero-slides{aspect-ratio:16/10;min-height:210px}
+  .outlook-grid,.event-layout,.join-grid,.past-grid,.course-grid,.footer-grid,.qr-showcase{grid-template-columns:1fr}
+  .member-grid,.library-grid,.dash-grid{grid-template-columns:repeat(2,1fr)}
+  .tier-selector,.form-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .container{width:calc(100% - 24px)}
+  .topline .container{justify-content:center;text-align:center;font-size:11px}
+  .brand-copy small{display:none}
+  .brand-copy b{font-size:13px}
+  .nav-right .btn-sm{padding:6px 10px;font-size:10.5px}
+  .lang-btn{padding:6px 9px;font-size:10.5px}
+  .hero{padding:14px 0 38px}
+  .hero-slides{aspect-ratio:16/11;min-height:190px}
+  .hero-ctas .btn{width:100%}
+  .member-grid,.library-grid,.dash-grid{grid-template-columns:1fr}
+  .member-photo{height:240px}
+  .donate-banner,.central-link-card{padding:22px;text-align:center;justify-content:center}
+  .join-form,.modal-card,.ledger-box{padding:18px}
+  .calendar-grid span,.calendar-grid button{min-height:32px;font-size:10px}
+}
 </style>
 </head>
 <body>
 
-<!-- Always-Pinned Top Bar: Join Free & Donate stay visible at all times -->
+<!-- Always-Pinned Top Bar -->
 <div class="sticky-top">
   <div class="topline">
     <div class="container">
@@ -136,40 +223,45 @@ footer{background:#070c16;color:#fff;padding:50px 0 22px}
       </a>
       <nav class="navlinks" id="navlinks">
         <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#central-committee" data-i18n="navCentral">Central Committee</a>
         <a href="#committee" data-i18n="navCommittee">Present Committee</a>
-        <a href="#alumni" data-i18n="navAlumni">Alumni</a>
-        <a href="#events" data-i18n="navEvents">Upcoming Events</a>
-        <a href="#past" data-i18n="navPast">Past Events</a>
-        <a href="#learn" data-i18n="navLearn">Learn With Us</a>
+        <a href="#events" data-i18n="navEvents">Events</a>
+        <a href="#learn" data-i18n="navLearn">Courses</a>
         <a href="#library" data-i18n="navLibrary">Library</a>
+        <a href="#donate" data-i18n="donateTop">Donate</a>
       </nav>
-      <div style="display:flex;gap:8px;align-items:center">
+      <div class="nav-right">
         <button class="lang-btn" id="langToggle" onclick="toggleLang()">বাংলা</button>
         <button class="btn btn-dark btn-sm" onclick="openModal('memberLoginModal')" data-i18n="memberLogin">Member Login ↗</button>
-        <button class="menu-toggle" id="menuToggle">☰</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
       </div>
     </div>
   </header>
 </div>
 
 <main>
-  <!-- Campaign Landing Hero with Auto One-by-One Photo Scroll -->
+  <!-- Clean Auto-Scrolling Hero (NO text overlaid on image) -->
   <section class="hero" id="home">
-    <div class="hero-slides" id="heroSlides"></div>
-    <div class="hero-scrim"></div>
     <div class="container">
-      <div class="hero-inner">
+      <div class="hero-media-wrap">
+        <div class="hero-slides" id="heroSlides"></div>
+        <div class="hero-bar">
+          <div class="slide-dots" id="heroDots"></div>
+          <span id="slideCounter" style="font-size:11px;font-weight:800;color:#64748b">01 / 03</span>
+          <div class="slide-arrows">
+            <button class="round-btn" id="heroPrev" aria-label="Previous photo">←</button>
+            <button class="round-btn" id="heroNext" aria-label="Next photo">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-content">
         <div class="eyebrow" id="heroEyebrow" data-i18n="heroEyebrow">Islami Chhatra Andolan Bangladesh · Private University Wing</div>
-        <h1 id="heroTitle" data-i18n-html="heroTitle">We Are Taking <em>Bangladesh</em><br>Forward.</h1>
+        <h1 id="heroTitle" data-i18n-html="heroTitle">We Are Taking <em>Bangladesh</em> Forward.</h1>
         <p id="heroSubtitle" data-i18n="heroSubtitle">United across private universities for ethical leadership, campus student rights, knowledge, and a stronger, forward-moving Bangladesh.</p>
-        <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+        <div class="hero-ctas">
           <a class="btn btn-red" href="#join" data-i18n="heroJoinBtn">Join Free Today ↗</a>
           <button class="btn btn-gold" onclick="openModal('donateModal')" data-i18n="heroDonateBtn">Support Campaign</button>
-        </div>
-        <div class="slide-controls">
-          <button class="round-btn" id="heroPrev" aria-label="Previous photo">←</button>
-          <button class="round-btn" id="heroNext" aria-label="Next photo">→</button>
-          <div class="slide-dots" id="heroDots"></div>
         </div>
       </div>
     </div>
@@ -183,31 +275,40 @@ footer{background:#070c16;color:#fff;padding:50px 0 22px}
     </div>
   </div>
 
-  <!-- Outlook Slider -->
+  <!-- Outlook / Secondary Hero Segment -->
   <section class="outlook" id="outlook"><div class="container outlook-grid">
     <div class="outlook-photo"><img id="outlookImage" src="" alt="Outlook"><div class="photo-tag" id="outlookTag"></div></div>
     <div class="outlook-copy">
       <div class="kicker" id="outlookCounter"></div>
-      <h3 id="outlookTitle"></h3><p id="outlookText"></p><blockquote id="outlookQuote"></blockquote>
-      <div style="display:flex;gap:10px"><button class="round-btn" id="prevOutlook">←</button><button class="round-btn" id="nextOutlook">→</button></div>
+      <h3 id="outlookTitle" style="font-size:clamp(22px,3vw,30px);margin:8px 0"></h3>
+      <p id="outlookText" style="color:#475569;line-height:1.75"></p>
+      <blockquote id="outlookQuote"></blockquote>
+      <div style="display:flex;gap:10px"><button class="round-btn" id="prevOutlook" aria-label="Previous outlook">←</button><button class="round-btn" id="nextOutlook" aria-label="Next outlook">→</button></div>
     </div>
   </div></section>
 
   <section class="about" id="about"><div class="container">
     <div class="kicker" data-i18n="aboutKicker">Who We Are</div>
-    <h2 data-i18n="aboutHeading">Building a Forward-Moving Bangladesh Through Private Universities</h2>
+    <h2 data-i18n="aboutHeading" style="font-size:clamp(26px,3.6vw,38px);margin:8px 0 14px">Building a Forward-Moving Bangladesh Through Private Universities</h2>
     <p id="aboutText1" style="max-width:820px;line-height:1.85"></p>
     <p id="aboutText2" style="max-width:820px;line-height:1.85"></p>
+  </div></section>
+
+  <!-- Central Committee Link Only -->
+  <section class="central-committee" id="central-committee"><div class="container">
+    <div class="section-head"><div><div class="kicker" data-i18n="centralKicker">National Guidance</div><h2 data-i18n="navCentral">Central Committee</h2></div></div>
+    <div class="central-link-card">
+      <div>
+        <b style="font-size:16px;display:block;margin-bottom:4px" data-i18n="centralLinkTitle">Official Central Committee Announcement</b>
+        <span style="font-size:13px;color:var(--muted)" data-i18n="centralLinkSub">View the full central committee list directly on Facebook.</span>
+      </div>
+      <a class="btn btn-red" id="centralCommitteeLink" href="https://www.facebook.com/share/p/14wXcatkiue/" target="_blank" rel="noopener noreferrer" data-i18n="centralLinkCta">Click here to see central committee ↗</a>
+    </div>
   </div></section>
 
   <section class="committee" id="committee"><div class="container">
     <div class="section-head"><div><div class="kicker" data-i18n="committeeKicker">Leadership</div><h2 data-i18n="navCommittee">Present Committee</h2></div></div>
     <div class="member-grid" id="memberGrid"></div>
-  </div></section>
-
-  <section class="alumni" id="alumni"><div class="container">
-    <div class="section-head"><div><div class="kicker" data-i18n="alumniKicker">Network</div><h2 data-i18n="navAlumni">Our Alumni</h2></div></div>
-    <div class="alumni-list" id="alumniList"></div>
   </div></section>
 
   <section class="events" id="events"><div class="container">
@@ -240,35 +341,87 @@ footer{background:#070c16;color:#fff;padding:50px 0 22px}
     <div class="library-grid" id="bookGrid"></div>
   </div></section>
 
+  <!-- 3-Tier Join Form -->
   <section class="join-section" id="join"><div class="container join-grid">
     <div>
-      <div class="eyebrow" data-i18n="joinEyebrow">Free Joining</div>
-      <h2 style="font-size:38px;margin:12px 0" data-i18n="joinHeading">Stand With Us. Join Free.</h2>
-      <p data-i18n="joinDesc">Joining is free for private university students. Form details are sent directly to icabprivate@gmail.com via Formspree and logged for review.</p>
+      <div class="eyebrow" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff" data-i18n="joinEyebrow">Free Joining</div>
+      <h2 style="font-size:clamp(28px,4vw,38px);margin:12px 0" data-i18n="joinHeading">Stand With Us. Join Free.</h2>
+      <p style="line-height:1.8" data-i18n="joinDesc">Select your category below and submit your details. Form requests are sent directly to icabprivate@gmail.com via Formspree and logged for review.</p>
     </div>
     <form class="join-form" id="joinForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#475569;margin-bottom:8px" data-i18n="tierPrompt">Select Your Tier *</div>
+      <input type="hidden" name="tier" id="selectedTierInput" value="Running University Student">
+      <div class="tier-selector" id="tierSelector">
+        <div class="tier-card" data-tier="Young Visionaries (School & College)" onclick="selectTier(this)">
+          <b data-i18n="tier1Title">Young Visionaries</b>
+          <span data-i18n="tier1Sub">School &amp; College</span>
+        </div>
+        <div class="tier-card active" data-tier="Running University Student" onclick="selectTier(this)">
+          <b data-i18n="tier2Title">Running Student</b>
+          <span data-i18n="tier2Sub">University Student</span>
+        </div>
+        <div class="tier-card" data-tier="Alumni" onclick="selectTier(this)">
+          <b data-i18n="tier3Title">Alumni</b>
+          <span data-i18n="tier3Sub">Graduate &amp; Former</span>
+        </div>
+      </div>
+
       <div class="form-grid">
         <div class="field"><label data-i18n="fName">Full Name *</label><input name="name" required></div>
         <div class="field"><label data-i18n="fEmail">Email *</label><input name="email" type="email" required></div>
         <div class="field"><label data-i18n="fPhone">Phone *</label><input name="phone" required></div>
-        <div class="field"><label data-i18n="fUni">University *</label><input name="university" required></div>
-        <div class="field full"><label data-i18n="fMsg">Message</label><textarea name="message"></textarea></div>
+        <div class="field"><label data-i18n="fUni">Institution / University *</label><input name="university" required></div>
+        <div class="field full"><label data-i18n="fMsg">Message</label><textarea name="message" rows="2"></textarea></div>
       </div>
       <button class="btn btn-red" type="submit" style="width:100%" data-i18n="fSubmit">Submit Free Joining Request ↗</button>
     </form>
   </div></section>
 
-  <section class="donate" id="donate"><div class="container" style="background:var(--ink);color:#fff;border-radius:20px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
-    <div><h2 style="margin:0 0 6px" data-i18n="donateHeading">Fund the Movement</h2><p style="margin:0;color:#cbd5e1;font-size:13px" data-i18n="donateDesc">Support campus campaigns, student welfare, study circles, and publications.</p></div>
-    <button class="btn btn-gold" onclick="openModal('donateModal')" data-i18n="donateTop">Donate</button>
+  <!-- Donation Section with QR Codes & Verified Ledger -->
+  <section class="donate" id="donate"><div class="container">
+    <div class="donate-banner">
+      <div>
+        <h2 style="margin:0 0 6px" data-i18n="donateHeading">Fund the Movement</h2>
+        <p style="margin:0;color:#cbd5e1;font-size:13px" data-i18n="donateDesc">Support campus campaigns, student welfare, study circles, and publications via Mobile Wallet, Bank Transfer, or Bangla QR.</p>
+      </div>
+      <button class="btn btn-gold" onclick="openModal('donateModal')" data-i18n="donateSubmitBtn">Submit Donation ↗</button>
+    </div>
+    <div class="qr-showcase" id="qrShowcase"></div>
+
+    <div class="ledger-box">
+      <div class="ledger-head">
+        <div>
+          <div class="kicker">Transparency</div>
+          <h3 style="margin:4px 0 0">Verified Donation Lookup</h3>
+        </div>
+        <div class="ledger-total" id="publicTotalCollection">Total Verified Collection: ৳0</div>
+      </div>
+      <div class="ledger-filters">
+        <input id="ledgerSearch" placeholder="Search donor name or TrxID..." oninput="renderPublicLedger()">
+        <select id="ledgerMethod" onchange="renderPublicLedger()">
+          <option value="">All Methods</option>
+          <option>bKash</option>
+          <option>Nagad</option>
+          <option>Rocket</option>
+          <option>Bank</option>
+          <option>Bangla QR</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead><tr><th>Date</th><th>Donor</th><th>Method</th><th>TrxID</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody id="publicLedgerBody"></tbody>
+        </table>
+      </div>
+    </div>
   </div></section>
 </main>
 
 <footer><div class="container">
   <div class="footer-grid">
     <div><b id="footerBrand">ICAB PRIVATE</b><p style="font-size:12px;color:#94a3b8" data-i18n="footerDesc">icabprivate.org — Private University Wing, Islami Chhatra Andolan Bangladesh. Taking Bangladesh forward.</p></div>
-    <div class="footer-col"><b data-i18n="fExplore">Explore</b><a href="#about" data-i18n="navAbout">About</a><a href="#committee" data-i18n="navCommittee">Present Committee</a><a href="#alumni" data-i18n="navAlumni">Alumni</a></div>
-    <div class="footer-col"><b data-i18n="fResources">Resources</b><a href="#events" data-i18n="navEvents">Upcoming Events</a><a href="#learn" data-i18n="navLearn">Learn With Us</a><a href="#library" data-i18n="navLibrary">Library</a></div>
+    <div class="footer-col"><b data-i18n="fExplore">Explore</b><a href="#about" data-i18n="navAbout">About</a><a href="#central-committee" data-i18n="navCentral">Central Committee</a><a href="#committee" data-i18n="navCommittee">Present Committee</a><a href="#donate" data-i18n="donateTop">Donate</a></div>
+    <div class="footer-col"><b data-i18n="fResources">Resources</b><a href="#events" data-i18n="navEvents">Events</a><a href="#learn" data-i18n="navLearn">Courses</a><a href="#library" data-i18n="navLibrary">Library</a></div>
     <div class="footer-col"><b data-i18n="fContact">Contact</b><a id="footerEmail" href="mailto:icabprivate@gmail.com">icabprivate@gmail.com</a><button onclick="openModal('memberLoginModal')" data-i18n="memberLogin">Member Login ↗</button></div>
   </div>
   <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:16px;font-size:11px;color:#94a3b8">© <span id="year"></span> icabprivate.org</div>
@@ -276,21 +429,22 @@ footer{background:#070c16;color:#fff;padding:50px 0 22px}
 
 <!-- Donation Modal -->
 <div class="modal" id="donateModal"><div class="modal-card">
-  <button class="modal-close" onclick="closeModal('donateModal')">×</button>
-  <h2 data-i18n="donateHeading">Fund the Movement</h2>
+  <button class="modal-close" onclick="closeModal('donateModal')" aria-label="Close">×</button>
+  <h2 style="margin-top:0" data-i18n="donateHeading">Fund the Movement</h2>
+  <div class="modal-qr-grid" id="modalQrGrid"></div>
   <form id="donateForm">
     <div class="field"><label>Name</label><input name="name" required></div>
     <div class="field"><label>Phone / Email</label><input name="contact" required></div>
-    <div class="field"><label>Amount (BDT)</label><input name="amount" type="number" required></div>
-    <div class="field"><label>Method</label><select name="method"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank</option></select></div>
-    <div class="field"><label>TrxID</label><input name="trxId"></div>
+    <div class="field"><label>Amount (BDT)</label><input name="amount" type="number" min="1" required></div>
+    <div class="field"><label>Method</label><select name="method"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank</option><option>Bangla QR</option></select></div>
+    <div class="field"><label>TrxID</label><input name="trxId" required></div>
     <button class="btn btn-gold" type="submit" style="width:100%">Submit Donation ↗</button>
   </form>
 </div></div>
 
 <!-- Member Login Modal -->
 <div class="modal" id="memberLoginModal"><div class="modal-card">
-  <button class="modal-close" onclick="closeModal('memberLoginModal')">×</button>
+  <button class="modal-close" onclick="closeModal('memberLoginModal')" aria-label="Close">×</button>
   <div class="kicker">Members Only</div><h2>Member Login</h2>
   <p style="font-size:12px;color:var(--muted)">Login with the ID and password issued by the wing. No self-registration.</p>
   <form id="memberLoginForm">
@@ -302,7 +456,7 @@ footer{background:#070c16;color:#fff;padding:50px 0 22px}
 
 <!-- Member Dashboard -->
 <div class="dashboard" id="memberDashboard">
-  <div class="dash-head"><div class="container" style="display:flex;justify-content:space-between;align-items:center">
+  <div class="dash-head"><div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
     <b>MEMBER DASHBOARD · <span id="mDashName"></span></b>
     <button class="btn btn-light btn-sm" onclick="document.getElementById('memberDashboard').classList.remove('show')">Sign Out</button>
   </div></div>
@@ -320,13 +474,55 @@ footer{background:#070c16;color:#fff;padding:50px 0 22px}
 <div class="toast" id="toast"></div>
 
 <script>
-const DB_KEY = "icabprivate_json_db_v3";
+const DB_KEY = "icabprivate_json_db_v6";
 const LANG_KEY = "icabprivate_lang";
-const HERO_IMAGES = [
-  "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2000&q=85",
-  "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=85",
-  "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2000&q=85"
+const SYNC_CHANNEL = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("icabprivate_sync") : null;
+const CENTRAL_COMMITTEE_URL = "https://www.facebook.com/share/p/14wXcatkiue/";
+
+const DEFAULT_HERO_SLIDES = [
+  { image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2000&q=85", alt: "Slide 1" },
+  { image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=85", alt: "Slide 2" },
+  { image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2000&q=85", alt: "Slide 3" }
 ];
+
+const DEFAULT_DONATION_QRS = {
+  mobileWallet: { label: "Mobile Wallet (bKash / Nagad / Rocket)", detail: "", image: "" },
+  bank: { label: "Bank Transfer", detail: "", image: "" },
+  banglaQr: { label: "Bangla QR", detail: "", image: "" }
+};
+
+const DEFAULT_DB = {
+  updatedAt: 0,
+  site: {
+    name: "icabprivate.org",
+    brandTitle: "ICAB PRIVATE",
+    email: "icabprivate@gmail.com",
+    formspree: "https://formspree.io/f/YOUR_FORMSPREE_ID",
+    logo: "",
+    centralCommitteeUrl: CENTRAL_COMMITTEE_URL,
+    heroTitle: "We Are Taking <em>Bangladesh</em> Forward.",
+    heroSubtitle: "United across private universities for ethical leadership, campus student rights, knowledge, and a stronger, forward-moving Bangladesh.",
+    aboutText1: "The Private University Wing of Islami Chhatra Andolan Bangladesh connects students across private universities through educational initiatives, campus engagement, personal development and student-centred activities.",
+    aboutText2: "This website is the wing's digital hub bringing together leadership information, programmes, learning opportunities, publications and member services."
+  },
+  heroSlides: DEFAULT_HERO_SLIDES,
+  donationQRs: DEFAULT_DONATION_QRS,
+  outlooks: [
+    { tag: "A shared future", title: "A generation ready to take responsibility.", text: "Student life is the time to develop knowledge, integrity, leadership and a lasting sense of responsibility towards society.", quote: "“A better Bangladesh begins with responsible people and meaningful action.”", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=85" },
+    { tag: "Learning together", title: "Curiosity is the beginning of progress.", text: "A strong learning culture grows through reading, research, respectful discussion and exchange of ideas across campuses.", quote: "“Learn deeply. Think clearly. Contribute meaningfully.”", image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85" },
+    { tag: "Service in action", title: "Small acts can shape a stronger society.", text: "From student welfare to community initiatives, constructive participation connects knowledge with real-world responsibility.", quote: "“The future is built by what we do together today.”", image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1100&q=85" }
+  ],
+  committee: [
+    { id: 1, name: "Committee Member 1", role: "President", university: "Private University Wing", photo: "" }
+  ],
+  events: [],
+  courses: [],
+  books: [],
+  members: [],
+  joinRequests: [],
+  donations: [],
+  trashDonations: []
+};
 
 const I18N = {
   en: {
@@ -334,15 +530,15 @@ const I18N = {
     joinTop: "Join Free ↗",
     brandSub: "Private University Wing",
     navAbout: "About",
+    navCentral: "Central Committee",
     navCommittee: "Present Committee",
-    navAlumni: "Alumni",
-    navEvents: "Upcoming Events",
+    navEvents: "Events",
     navPast: "Past Events",
-    navLearn: "Learn With Us",
+    navLearn: "Courses",
     navLibrary: "Library",
     memberLogin: "Member Login ↗",
     heroEyebrow: "Islami Chhatra Andolan Bangladesh · Private University Wing",
-    heroTitle: "We Are Taking <em>Bangladesh</em><br>Forward.",
+    heroTitle: "We Are Taking <em>Bangladesh</em> Forward.",
     heroSubtitle: "United across private universities for ethical leadership, campus student rights, knowledge, and a stronger, forward-moving Bangladesh.",
     heroJoinBtn: "Join Free Today ↗",
     heroDonateBtn: "Support Campaign",
@@ -351,23 +547,34 @@ const I18N = {
     rallyCta: "Enroll Free →",
     aboutKicker: "Who We Are",
     aboutHeading: "Building a Forward-Moving Bangladesh Through Private Universities",
+    centralKicker: "National Guidance",
+    centralLinkTitle: "Official Central Committee Announcement",
+    centralLinkSub: "View the full central committee list directly on Facebook.",
+    centralLinkCta: "Click here to see central committee ↗",
     committeeKicker: "Leadership",
-    alumniKicker: "Network",
     eventsKicker: "Calendar",
     pastKicker: "Archive",
     learnKicker: "Courses",
     libKicker: "Books",
     joinEyebrow: "Free Joining",
     joinHeading: "Stand With Us. Join Free.",
-    joinDesc: "Joining is free for private university students. Form details are sent directly to icabprivate@gmail.com via Formspree and logged for review.",
+    joinDesc: "Select your category below and submit your details. Form requests are sent directly to icabprivate@gmail.com via Formspree and logged for review.",
+    tierPrompt: "Select Your Tier *",
+    tier1Title: "Young Visionaries",
+    tier1Sub: "School & College",
+    tier2Title: "Running Student",
+    tier2Sub: "University Student",
+    tier3Title: "Alumni",
+    tier3Sub: "Graduate & Former",
     fName: "Full Name *",
     fEmail: "Email *",
     fPhone: "Phone *",
-    fUni: "University *",
+    fUni: "Institution / University *",
     fMsg: "Message",
     fSubmit: "Submit Free Joining Request ↗",
     donateHeading: "Fund the Movement",
-    donateDesc: "Support campus campaigns, student welfare, study circles, and publications.",
+    donateDesc: "Support campus campaigns, student welfare, study circles, and publications via Mobile Wallet, Bank Transfer, or Bangla QR.",
+    donateSubmitBtn: "Submit Donation ↗",
     footerDesc: "icabprivate.org — Private University Wing, Islami Chhatra Andolan Bangladesh. Taking Bangladesh forward.",
     fExplore: "Explore",
     fResources: "Resources",
@@ -378,15 +585,15 @@ const I18N = {
     joinTop: "ফ্রি জয়েন ↗",
     brandSub: "প্রাইভেট বিশ্ববিদ্যালয় উইং",
     navAbout: "পরিচিতি",
+    navCentral: "কেন্দ্রীয় কমিটি",
     navCommittee: "বর্তমান কমিটি",
-    navAlumni: "অ্যালামনাই",
-    navEvents: "আসন্ন ইভেন্ট",
+    navEvents: "ইভেন্ট",
     navPast: "বিগত কার্যক্রম",
-    navLearn: "লার্ন উইথ আস",
+    navLearn: "কোর্সসমূহ",
     navLibrary: "লাইব্রেরি",
     memberLogin: "মেম্বার লগইন ↗",
     heroEyebrow: "ইসলামী ছাত্র আন্দোলন বাংলাদেশ · প্রাইভেট বিশ্ববিদ্যালয় উইং",
-    heroTitle: "আমরা <em>বাংলাদেশকে</em><br>এগিয়ে নিচ্ছি।",
+    heroTitle: "আমরা <em>বাংলাদেশকে</em> এগিয়ে নিচ্ছি।",
     heroSubtitle: "নৈতিক নেতৃত্ব, ক্যাম্পাসের অধিকার, জ্ঞানচর্চা ও সমাজকল্যাণে প্রাইভেট বিশ্ববিদ্যালয়ের শিক্ষার্থীদের ঐক্যবদ্ধ অগ্রযাত্রা।",
     heroJoinBtn: "আজই ফ্রি জয়েন করুন ↗",
     heroDonateBtn: "অভিযানে যুক্ত হোন",
@@ -395,23 +602,34 @@ const I18N = {
     rallyCta: "ফ্রি যুক্ত হোন →",
     aboutKicker: "আমাদের পরিচয়",
     aboutHeading: "প্রাইভেট বিশ্ববিদ্যালয়ের হাত ধরে এগিয়ে চলা বাংলাদেশ",
+    centralKicker: "কেন্দ্রীয় দিকনির্দেশনা",
+    centralLinkTitle: "কেন্দ্রীয় কমিটির অফিসিয়াল ঘোষণা",
+    centralLinkSub: "ফেসবুকে সরাসরি কেন্দ্রীয় কমিটির তালিকা দেখুন।",
+    centralLinkCta: "Click here to see central committee ↗",
     committeeKicker: "নেতৃত্ব",
-    alumniKicker: "নেটওয়ার্ক",
     eventsKicker: "ক্যালেন্ডার",
     pastKicker: "আর্কাইভ",
     learnKicker: "কোর্সসমূহ",
     libKicker: "বই",
     joinEyebrow: "ফ্রি সদস্যপদ আবেদন",
     joinHeading: "আমাদের সাথে থাকুন, ফ্রি জয়েন করুন।",
-    joinDesc: "জয়েন করা সম্পূর্ণ ফ্রি। ফর্মের তথ্য Formspree-এর মাধ্যমে সরাসরি icabprivate@gmail.com-এ পাঠানো হয়।",
+    joinDesc: "নিচের বিভাগ নির্বাচন করে তথ্য জমা দিন। ফর্মের তথ্য Formspree-এর মাধ্যমে সরাসরি icabprivate@gmail.com-এ পাঠানো হয়।",
+    tierPrompt: "আপনার বিভাগ নির্বাচন করুন *",
+    tier1Title: "ইয়ং ভিশনারিজ",
+    tier1Sub: "স্কুল ও কলেজ",
+    tier2Title: "বর্তমান শিক্ষার্থী",
+    tier2Sub: "বিশ্ববিদ্যালয় শিক্ষার্থী",
+    tier3Title: "অ্যালামনাই",
+    tier3Sub: "প্রাক্তন ও গ্র্যাজুয়েট",
     fName: "পূর্ণ নাম *",
     fEmail: "ইমেইল *",
     fPhone: "মোবাইল নম্বর *",
-    fUni: "বিশ্ববিদ্যালয় *",
+    fUni: "প্রতিষ্ঠান / বিশ্ববিদ্যালয় *",
     fMsg: "বার্তা",
     fSubmit: "ফ্রি জয়েনিং রিকোয়েস্ট পাঠান ↗",
     donateHeading: "আন্দোলনে সহায়তা করুন",
-    donateDesc: "ক্যাম্পাস অভিযান, শিক্ষার্থী কল্যাণ, স্টাডি সার্কেল ও প্রকাশনায় অবদান রাখুন।",
+    donateDesc: "মোবাইল ওয়ালেট, ব্যাংক ট্রান্সফার বা বাংলা কিউআর-এর মাধ্যমে ক্যাম্পাস অভিযান, শিক্ষার্থী কল্যাণ ও প্রকাশনায় অবদান রাখুন।",
+    donateSubmitBtn: "ডোনেট জমা দিন ↗",
     footerDesc: "icabprivate.org — ইসলামী ছাত্র আন্দোলন বাংলাদেশ, প্রাইভেট বিশ্ববিদ্যালয় উইং। আমরা বাংলাদেশকে এগিয়ে নিচ্ছি।",
     fExplore: "অন্বেষণ",
     fResources: "রিসোর্স",
@@ -419,8 +637,8 @@ const I18N = {
   }
 };
 
-let db = null, lang = localStorage.getItem(LANG_KEY) || "en";
-let heroIndex = 0, outlookIndex = 0, calendarDate = new Date(2026, 11, 1), selectedDate = null;
+let db = null, lastDataSignature = "", lang = localStorage.getItem(LANG_KEY) || "en";
+let heroIndex = 0, heroTimer = null, outlookIndex = 0, calendarDate = new Date(2026, 11, 1), selectedDate = null;
 
 function applyLang(){
   const dict = I18N[lang] || I18N.en;
@@ -435,6 +653,10 @@ function applyLang(){
     const k = el.dataset.i18nHtml;
     if(dict[k]) el.innerHTML = dict[k];
   });
+  if(db && lang === "en"){
+    if(db.site.heroTitle) document.getElementById("heroTitle").innerHTML = db.site.heroTitle;
+    if(db.site.heroSubtitle) document.getElementById("heroSubtitle").textContent = db.site.heroSubtitle;
+  }
 }
 function toggleLang(){
   lang = lang === "en" ? "bn" : "en";
@@ -442,47 +664,180 @@ function toggleLang(){
   applyLang();
 }
 
+function getHeroSlides(){
+  return (db && Array.isArray(db.heroSlides) && db.heroSlides.length) ? db.heroSlides : DEFAULT_HERO_SLIDES;
+}
 function initHeroSlider(){
+  const slides = getHeroSlides();
   const slidesEl = document.getElementById("heroSlides");
   const dotsEl = document.getElementById("heroDots");
-  slidesEl.innerHTML = HERO_IMAGES.map((url,i)=>`<div class="hero-slide ${i===0?"active":""}" style="background-image:url('${url}')"></div>`).join("");
-  dotsEl.innerHTML = HERO_IMAGES.map((_,i)=>`<button class="${i===0?"active":""}" onclick="setHeroSlide(${i})" aria-label="Slide ${i+1}"></button>`).join("");
-  setInterval(()=>setHeroSlide((heroIndex+1)%HERO_IMAGES.length), 4200);
+  heroIndex = 0;
+  slidesEl.innerHTML = slides.map((s,i)=>`<div class="hero-slide ${i===0?"active":""}" role="img" aria-label="${esc(s.alt||"Banner photo")}" style="background-image:url('${esc(s.image)}')"></div>`).join("");
+  dotsEl.innerHTML = slides.map((_,i)=>`<button class="${i===0?"active":""}" onclick="setHeroSlide(${i})" aria-label="Slide ${i+1}"></button>`).join("");
+  updateSlideCounter(slides.length);
+  if(heroTimer) clearInterval(heroTimer);
+  heroTimer = setInterval(()=>setHeroSlide(heroIndex+1), 4500);
 }
 function setHeroSlide(idx){
-  heroIndex = (idx + HERO_IMAGES.length) % HERO_IMAGES.length;
+  const slides = getHeroSlides();
+  heroIndex = (idx + slides.length) % slides.length;
   document.querySelectorAll("#heroSlides .hero-slide").forEach((s,i)=>s.classList.toggle("active", i===heroIndex));
   document.querySelectorAll("#heroDots button").forEach((b,i)=>b.classList.toggle("active", i===heroIndex));
+  updateSlideCounter(slides.length);
+}
+function updateSlideCounter(total){
+  document.getElementById("slideCounter").textContent = `${String(heroIndex+1).padStart(2,"0")} / ${String(total).padStart(2,"0")}`;
 }
 document.getElementById("heroPrev").onclick = ()=>setHeroSlide(heroIndex-1);
 document.getElementById("heroNext").onclick = ()=>setHeroSlide(heroIndex+1);
 
-async function initDB(){
-  const saved = localStorage.getItem(DB_KEY);
-  if(saved){ db = JSON.parse(saved); }
-  else{
-    try{
-      const res = await fetch("data.json");
-      db = await res.json();
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
-    }catch(e){
-      db = {site:{name:"icabprivate.org",brandTitle:"ICAB PRIVATE",email:"icabprivate@gmail.com",formspree:"https://formspree.io/f/YOUR_FORMSPREE_ID",logo:"",aboutText1:"Private University Wing of Islami Chhatra Andolan Bangladesh.",aboutText2:"We are taking Bangladesh forward."},outlooks:[],committee:[],alumni:[],events:[],courses:[],books:[],members:[],joinRequests:[],donations:[]};
-    }
-  }
+function selectTier(el){
+  document.querySelectorAll("#tierSelector .tier-card").forEach(c=>c.classList.remove("active"));
+  el.classList.add("active");
+  document.getElementById("selectedTierInput").value = el.dataset.tier;
+}
+
+function normalizeDonation(d, idx){
+  const status = d.status === "true" || d.status === "false" || d.status === "pending" ? d.status : "pending";
+  return {
+    id: d.id || (Date.now() + idx),
+    date: d.date || new Date().toISOString().slice(0,10),
+    name: d.name || "Anonymous",
+    contact: d.contact || "",
+    amount: Number(d.amount) || 0,
+    method: d.method || "bKash",
+    trxId: d.trxId || "",
+    status
+  };
+}
+
+function applyDB(nextDB, persistLocal = true){
+  if(!nextDB || typeof nextDB !== "object") return;
+  const sig = JSON.stringify(nextDB);
+  if(sig === lastDataSignature) return;
+  lastDataSignature = sig;
+  db = nextDB;
+  if(!Array.isArray(db.heroSlides) || !db.heroSlides.length) db.heroSlides = DEFAULT_HERO_SLIDES;
+  if(!db.donationQRs) db.donationQRs = JSON.parse(JSON.stringify(DEFAULT_DONATION_QRS));
+  ["mobileWallet","bank","banglaQr"].forEach(k=>{
+    if(!db.donationQRs[k]) db.donationQRs[k] = { ...DEFAULT_DONATION_QRS[k] };
+  });
+  if(!Array.isArray(db.outlooks) || !db.outlooks.length) db.outlooks = DEFAULT_DB.outlooks;
+  if(outlookIndex >= db.outlooks.length) outlookIndex = 0;
+  if(!Array.isArray(db.committee)) db.committee = [];
+  if(!Array.isArray(db.events)) db.events = [];
+  if(!Array.isArray(db.courses)) db.courses = [];
+  if(!Array.isArray(db.books)) db.books = [];
+  if(!Array.isArray(db.members)) db.members = [];
+  if(!Array.isArray(db.joinRequests)) db.joinRequests = [];
+  if(!Array.isArray(db.donations)) db.donations = [];
+  if(!Array.isArray(db.trashDonations)) db.trashDonations = [];
+  db.donations = db.donations.map(normalizeDonation);
+  db.trashDonations = db.trashDonations.map(d => ({ ...normalizeDonation(d), status: "false" }));
+  if(persistLocal) localStorage.setItem(DB_KEY, sig);
+  initHeroSlider();
   renderAll();
   applyLang();
 }
-function saveDB(){ localStorage.setItem(DB_KEY, JSON.stringify(db)); renderAll(); applyLang(); }
+
+async function fetchRemoteJSON(){
+  const res = await fetch(`data.json?v=${Date.now()}`, { cache: "no-store" });
+  if(!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+
+async function syncFromServer(){
+  try{
+    const remote = await fetchRemoteJSON();
+    const localRaw = localStorage.getItem(DB_KEY);
+    const local = localRaw ? JSON.parse(localRaw) : null;
+    const remoteTs = remote.updatedAt || 0;
+    const localTs = (local && local.updatedAt) || 0;
+    if(!local || remoteTs >= localTs){
+      applyDB(remote, true);
+    }else{
+      applyDB(local, false);
+    }
+  }catch(_){
+    const localRaw = localStorage.getItem(DB_KEY);
+    if(localRaw){
+      try{ applyDB(JSON.parse(localRaw), false); }catch(__){ if(!db) applyDB(DEFAULT_DB, true); }
+    }else if(!db){
+      applyDB(DEFAULT_DB, true);
+    }
+  }
+}
+
+function startAutoSync(intervalMs = 30000){
+  syncFromServer();
+  setInterval(syncFromServer, intervalMs);
+  document.addEventListener("visibilitychange", () => {
+    if(!document.hidden) syncFromServer();
+  });
+  window.addEventListener("storage", (e) => {
+    if(e.key === DB_KEY && e.newValue){
+      try{ applyDB(JSON.parse(e.newValue), false); }catch(_){}
+    }
+  });
+  if(SYNC_CHANNEL){
+    SYNC_CHANNEL.onmessage = (ev) => {
+      if(ev.data && ev.data.type === "db-updated" && ev.data.db){
+        applyDB(ev.data.db, true);
+      }
+    };
+  }
+}
+
+function saveDB(){
+  db.updatedAt = Date.now();
+  const raw = JSON.stringify(db);
+  lastDataSignature = raw;
+  localStorage.setItem(DB_KEY, raw);
+  if(SYNC_CHANNEL) SYNC_CHANNEL.postMessage({ type: "db-updated", db });
+  renderAll();
+  applyLang();
+}
+
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
 function openModal(id){document.getElementById(id).classList.add("show")}
 function closeModal(id){document.getElementById(id).classList.remove("show")}
+
+function renderDonationQRs(){
+  const qrs = db.donationQRs || DEFAULT_DONATION_QRS;
+  const items = [qrs.mobileWallet, qrs.bank, qrs.banglaQr].filter(x => x && (x.image || x.detail));
+  const showcase = document.getElementById("qrShowcase");
+  showcase.innerHTML = items.map(x=>`<div class="qr-card"><div class="qr-label">${esc(x.label)}</div>${x.image?`<img src="${esc(x.image)}" alt="${esc(x.label)}">`:""}${x.detail?`<div class="qr-detail">${esc(x.detail)}</div>`:""}</div>`).join("");
+  const modalGrid = document.getElementById("modalQrGrid");
+  modalGrid.innerHTML = items.map(x=>`<div class="modal-qr-item"><b>${esc(x.label)}</b>${x.image?`<img src="${esc(x.image)}" alt="${esc(x.label)}">`:""}${x.detail?`<small>${esc(x.detail)}</small>`:""}</div>`).join("");
+}
+
+function renderPublicLedger(){
+  const verified = (db.donations || []).filter(d => d.status === "true");
+  const total = verified.reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
+  document.getElementById("publicTotalCollection").textContent = "Total Verified Collection: ৳" + total.toLocaleString();
+
+  const q = (document.getElementById("ledgerSearch").value || "").trim().toLowerCase();
+  const method = document.getElementById("ledgerMethod").value || "";
+  const filtered = verified.filter(d => {
+    const matchMethod = !method || d.method === method;
+    const matchQ = !q || String(d.name).toLowerCase().includes(q) || String(d.trxId).toLowerCase().includes(q);
+    return matchMethod && matchQ;
+  });
+
+  const tbody = document.getElementById("publicLedgerBody");
+  tbody.innerHTML = filtered.length
+    ? filtered.map(d => `<tr><td>${esc(d.date)}</td><td><b>${esc(d.name)}</b></td><td>${esc(d.method)}</td><td><code>${esc(d.trxId || "—")}</code></td><td><b>৳${Number(d.amount||0).toLocaleString()}</b></td><td><span class="pill-verified">Verified True</span></td></tr>`).join("")
+    : `<tr><td colspan="6" style="color:var(--muted);text-align:center">No verified donations match your lookup yet.</td></tr>`;
+}
 
 function renderAll(){
   const s=db.site;
   document.getElementById("topSiteName").textContent=s.name;
   document.getElementById("brandTitle").textContent=s.brandTitle;
   document.getElementById("footerBrand").textContent=s.brandTitle;
+  if(s.heroTitle && lang==="en") document.getElementById("heroTitle").innerHTML=s.heroTitle;
+  if(s.heroSubtitle && lang==="en") document.getElementById("heroSubtitle").textContent=s.heroSubtitle;
   document.getElementById("aboutText1").textContent=s.aboutText1;
   document.getElementById("aboutText2").textContent=s.aboutText2;
   document.getElementById("footerEmail").textContent=s.email;
@@ -490,6 +845,7 @@ function renderAll(){
   document.getElementById("joinForm").action=s.formspree;
   document.getElementById("year").textContent=new Date().getFullYear();
   document.getElementById("headerLogo").innerHTML = s.logo ? `<img src="${s.logo}" alt="Logo">` : "IC";
+  document.getElementById("centralCommitteeLink").href = s.centralCommitteeUrl || CENTRAL_COMMITTEE_URL;
 
   const o=db.outlooks[outlookIndex];
   if(o){
@@ -501,11 +857,12 @@ function renderAll(){
     document.getElementById("outlookCounter").textContent=`Our outlook · 0${outlookIndex+1} / 0${db.outlooks.length}`;
   }
 
-  document.getElementById("memberGrid").innerHTML=db.committee.map(m=>`<div class="member-card"><div class="member-photo">${m.photo?`<img src="${esc(m.photo)}">`:esc((m.name||"?")[0])}</div><div class="member-info"><small style="color:var(--red);font-weight:900;font-size:10px">${esc(m.role)}</small><br><b>${esc(m.name)}</b><br><span style="font-size:11px;color:var(--muted)">${esc(m.university)}</span></div></div>`).join("");
-  document.getElementById("alumniList").innerHTML=db.alumni.map(a=>`<div class="alumni-card"><div class="avatar">${a.photo?`<img src="${esc(a.photo)}">`:esc((a.name||"?")[0])}</div><div><b>${esc(a.name)}</b><div style="font-size:11px;color:var(--muted)">${esc(a.role)} · ${esc(a.batch)}</div></div></div>`).join("");
-  document.getElementById("pastGrid").innerHTML=db.events.filter(e=>e.type==="Past").map(e=>`<div class="past-card"><img src="${esc(e.image||"https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80")}"><div class="body"><small style="color:var(--red);font-weight:800">${esc(e.date)}</small><h3>${esc(e.title)}</h3><p style="font-size:12px;color:var(--muted)">${esc(e.detail)}</p></div></div>`).join("");
-  document.getElementById("courseGrid").innerHTML=db.courses.map(c=>`<div class="course"><h3>${esc(c.title)}</h3><div style="font-size:11px;color:var(--red);font-weight:800">${esc(c.duration)}</div><p style="font-size:12px;color:var(--muted)">${esc(c.description)}</p></div>`).join("");
-  document.getElementById("bookGrid").innerHTML=db.books.map(b=>`<div class="book"><div class="book-cover ${esc(b.style||"")}">${esc(b.label||b.title)}</div><h3 style="font-size:13px">${esc(b.title)}</h3><p style="font-size:11px;color:var(--muted)">৳${esc(b.price)}</p><div style="display:flex;gap:6px">${b.freeRead?`<button class="btn btn-dark btn-sm" onclick="alert('${esc(b.preview)}')">Read Free</button>`:""}<button class="btn btn-light btn-sm" onclick="toast('Order noted for ${esc(b.title)}')">Order</button></div></div>`).join("");
+  document.getElementById("memberGrid").innerHTML=(db.committee||[]).map(m=>`<div class="member-card"><div class="member-photo">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.name)}">`:esc((m.name||"?")[0])}</div><div class="member-info"><small style="color:var(--red);font-weight:900;font-size:10px">${esc(m.role)}</small><br><b>${esc(m.name)}</b><br><span style="font-size:11px;color:var(--muted)">${esc(m.university)}</span></div></div>`).join("");
+  document.getElementById("pastGrid").innerHTML=(db.events||[]).filter(e=>e.type==="Past").map(e=>`<div class="past-card"><img src="${esc(e.image||"https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80")}" alt="${esc(e.title)}"><div class="body"><small style="color:var(--red);font-weight:800">${esc(e.date)}</small><h3>${esc(e.title)}</h3><p style="font-size:12px;color:var(--muted)">${esc(e.detail)}</p></div></div>`).join("");
+  document.getElementById("courseGrid").innerHTML=(db.courses||[]).map(c=>`<div class="course"><h3>${esc(c.title)}</h3><div style="font-size:11px;color:var(--red);font-weight:800">${esc(c.duration)}</div><p style="font-size:12px;color:var(--muted)">${esc(c.description)}</p></div>`).join("");
+  document.getElementById("bookGrid").innerHTML=(db.books||[]).map(b=>`<div class="book"><div class="book-cover ${esc(b.style||"")}">${esc(b.label||b.title)}</div><h3 style="font-size:13px">${esc(b.title)}</h3><p style="font-size:11px;color:var(--muted)">৳${esc(b.price)}</p><div style="display:flex;gap:6px;flex-wrap:wrap">${b.freeRead?`<button class="btn btn-dark btn-sm" onclick="alert('${esc(b.preview)}')">Read Free</button>`:""}<button class="btn btn-light btn-sm" onclick="toast('Order noted for ${esc(b.title)}')">Order</button></div></div>`).join("");
+  renderDonationQRs();
+  renderPublicLedger();
   renderCalendar();
 }
 
@@ -516,30 +873,53 @@ function renderCalendar(){
   for(let i=0;i<first;i++)out+="<span></span>";
   for(let d=1;d<=days;d++){
     const k=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-    const has=db.events.some(e=>e.date===k);
+    const has=(db.events||[]).some(e=>e.date===k);
     out+=`<button class="${has?"has-event":""} ${selectedDate===k?"selected":""}" onclick="selectedDate='${k}';renderCalendar()">${d}</button>`;
   }
   document.getElementById("calendarGrid").innerHTML=out;
-  const list=selectedDate?db.events.filter(e=>e.date===selectedDate):db.events.filter(e=>e.type==="Upcoming");
+  const list=selectedDate?db.events.filter(e=>e.date===selectedDate):(db.events||[]).filter(e=>e.type==="Upcoming");
   document.getElementById("eventList").innerHTML=list.map(e=>`<div class="event-item"><b>${esc(e.date.slice(8))}</b><div><b>${esc(e.title)}</b><p style="font-size:11px;color:#cbd5e1;margin:2px 0">${esc(e.place)} · ${esc(e.detail)}</p></div></div>`).join("")||"<p style='font-size:12px;color:#94a3b8'>No events.</p>";
 }
 
-document.getElementById("prevOutlook").onclick=()=>{outlookIndex=(outlookIndex-1+db.outlooks.length)%db.outlooks.length;renderAll();applyLang()};
-document.getElementById("nextOutlook").onclick=()=>{outlookIndex=(outlookIndex+1)%db.outlooks.length;renderAll();applyLang()};
+document.getElementById("prevOutlook").onclick=()=>{if(!db.outlooks.length)return;outlookIndex=(outlookIndex-1+db.outlooks.length)%db.outlooks.length;renderAll();applyLang()};
+document.getElementById("nextOutlook").onclick=()=>{if(!db.outlooks.length)return;outlookIndex=(outlookIndex+1)%db.outlooks.length;renderAll();applyLang()};
 document.getElementById("menuToggle").onclick=()=>document.getElementById("navlinks").classList.toggle("open");
+document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
 
 document.getElementById("joinForm").onsubmit=async e=>{
   e.preventDefault();const fd=new FormData(e.currentTarget);
-  db.joinRequests.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),name:fd.get("name"),email:fd.get("email"),phone:fd.get("phone"),university:fd.get("university"),message:fd.get("message")});
+  db.joinRequests.unshift({
+    id:Date.now(),
+    date:new Date().toISOString().slice(0,10),
+    tier:fd.get("tier") || "Running University Student",
+    name:fd.get("name"),
+    email:fd.get("email"),
+    phone:fd.get("phone"),
+    university:fd.get("university"),
+    message:fd.get("message")
+  });
   saveDB();
   if(!db.site.formspree.includes("YOUR_FORMSPREE_ID"))try{await fetch(db.site.formspree,{method:"POST",body:fd,headers:{Accept:"application/json"}})}catch(_){}
-  e.currentTarget.reset();toast(lang==="bn"?"আবেদন জমা হয়েছে!":"Joining request submitted!");
+  e.currentTarget.reset();
+  document.getElementById("selectedTierInput").value="Running University Student";
+  document.querySelectorAll("#tierSelector .tier-card").forEach((c,i)=>c.classList.toggle("active",i===1));
+  toast(lang==="bn"?"আবেদন জমা হয়েছে!":"Joining request submitted!");
 };
 
 document.getElementById("donateForm").onsubmit=e=>{
   e.preventDefault();const fd=new FormData(e.currentTarget);
-  db.donations.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),name:fd.get("name"),contact:fd.get("contact"),amount:Number(fd.get("amount")),method:fd.get("method"),trxId:fd.get("trxId")});
-  saveDB();e.currentTarget.reset();closeModal("donateModal");toast(lang==="bn"?"ডোনেট রেকর্ড হয়েছে!":"Donation recorded!");
+  db.donations.unshift({
+    id:Date.now(),
+    date:new Date().toISOString().slice(0,10),
+    name:fd.get("name"),
+    contact:fd.get("contact"),
+    amount:Number(fd.get("amount")),
+    method:fd.get("method"),
+    trxId:fd.get("trxId"),
+    status:"pending"
+  });
+  saveDB();e.currentTarget.reset();closeModal("donateModal");
+  toast(lang==="bn"?"ডোনেট যাচাইয়ের জন্য জমা হয়েছে!":"Donation submitted for admin verification!");
 };
 
 document.getElementById("memberLoginForm").onsubmit=e=>{
@@ -556,8 +936,7 @@ document.getElementById("memberLoginForm").onsubmit=e=>{
   document.getElementById("memberDashboard").classList.add("show");
 };
 
-initHeroSlider();
-initDB();
+startAutoSync(30000);
 </script>
 </body>
 </html>
