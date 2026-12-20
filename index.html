@@ -1,863 +1,440 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>icabprivate.org | Private University Wing — Islami Chhatra Andolan Bangladesh</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sanctuary: '#0c2b22',
-            emeraldDeep: '#134234',
-            goldLeaf: '#c9972c',
-            goldBright: '#e3b54b',
-            ivory: '#f7f4ec',
-            sand: '#ebe4d5',
-            charcoal: '#14201c'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Hind Siliguri"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
-            bn: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2d24">
+  <meta name="description" content="Private University Wing of Islami Chhatra Andolan Bangladesh. Information, committee, activities and student engagement.">
+  <title>Private University Wing | Islami Chhatra Andolan Bangladesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Preserved background layer */
-    .craft-bg {
-      background-color: #f6efe4;
-      background-image:
-        radial-gradient(circle at 20px 20px, rgba(184, 74, 39, 0.12) 2px, transparent 0),
-        radial-gradient(circle at 60px 60px, rgba(35, 38, 107, 0.11) 2px, transparent 0),
-        url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2323266b' stroke-opacity='0.11' stroke-width='1.2'%3E%3Cpath d='M48 6 L60 36 L90 48 L60 60 L48 90 L36 60 L6 48 L36 36 Z'/%3E%3Ccircle cx='48' cy='48' r='14' stroke='%23b84a27' stroke-opacity='0.14'/%3E%3Cpath d='M0 0 L16 16 M96 0 L80 16 M0 96 L16 80 M96 96 L80 80'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 80px 80px, 80px 80px, 96px 96px;
+    :root{
+      --green:#0b2d24;--green2:#164a39;--green3:#21634a;--gold:#c99a3a;--gold2:#e5c16d;
+      --paper:#f7f4ec;--paper2:#eee7d8;--ink:#17231e;--muted:#68736c;--white:#fffefa;
+      --line:rgba(11,45,36,.14);--shadow:0 18px 48px rgba(11,45,36,.10);--radius:22px;
     }
-
-    .arch-card {
-      background: rgba(255, 253, 248, 0.96);
-      border: 1px solid rgba(201, 151, 44, 0.55);
-      border-top: 4px solid #134234;
-      box-shadow: 0 12px 30px -18px rgba(12, 43, 34, 0.35);
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans","Hind Siliguri",sans-serif;line-height:1.65}
+    body.bn{font-family:"Hind Siliguri","DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none} button,input,select,textarea{font:inherit}
+    button,a{ -webkit-tap-highlight-color:transparent}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--green);color:#f8f2e5;border-bottom:1px solid rgba(229,193,109,.45);font-size:12px}
+    .topbar-inner{min-height:42px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+    .toplinks{display:flex;gap:18px;align-items:center}.toplinks a:hover{color:var(--gold2)}
+    .lang{background:transparent;border:1px solid rgba(229,193,109,.65);color:#fff;padding:5px 10px;border-radius:8px;cursor:pointer}
+    header{position:sticky;top:0;z-index:30;background:rgba(247,244,236,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .navrow{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:240px}
+    .seal{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--green);border:2px solid var(--gold);color:var(--gold2);font-family:"Playfair Display",serif;font-weight:800;font-size:14px;box-shadow:inset 0 0 0 4px rgba(229,193,109,.13)}
+    .brand strong{display:block;color:var(--green);font-family:"Playfair Display",serif;font-size:17px;line-height:1.2}
+    .brand small{display:block;color:var(--green2);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+    nav{display:flex;align-items:center;gap:21px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.055em}
+    nav a{color:#34443b}nav a:hover{color:var(--green3)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:11px 16px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:.2s}
+    .nav-cta,.btn.primary{background:var(--green);color:var(--gold2)}.nav-cta:hover,.btn.primary:hover{background:var(--green3);transform:translateY(-1px)}
+    .btn.outline{border-color:var(--green);color:var(--green);background:transparent}.btn.outline:hover{background:var(--paper2)}
+    .menu-btn{display:none;border:1px solid var(--line);background:transparent;color:var(--green);border-radius:9px;padding:9px 12px;font-weight:800}
+    .hero{position:relative;overflow:hidden;background:var(--green);color:#fff;padding:86px 0 76px;border-bottom:3px solid var(--gold)}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(229,193,109,.15);border-radius:50%;pointer-events:none}
+    .hero:before{width:520px;height:520px;right:-140px;top:-230px}.hero:after{width:360px;height:360px;right:-60px;top:-150px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:26px;height:1px;background:var(--gold)}
+    h1,h2,h3{margin:0;line-height:1.15}h1,h2,.serif{font-family:"Playfair Display","Hind Siliguri",serif}
+    h1{font-size:clamp(42px,6vw,70px);letter-spacing:-.035em;margin:20px 0}
+    .hero p{max-width:620px;color:rgba(255,255,255,.78);font-size:16px;margin:0 0 28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero .outline{border-color:rgba(229,193,109,.6);color:#fff}
+    .hero-art{min-height:330px;display:grid;place-items:center;position:relative}
+    .hero-emblem{width:min(300px,80%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(229,193,109,.7);display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(229,193,109,.13),transparent 68%)}
+    .hero-emblem:before,.hero-emblem:after{content:"";position:absolute;border:1px dashed rgba(229,193,109,.45);border-radius:50%;inset:17px}
+    .hero-emblem:after{inset:37px;border-style:solid;opacity:.55}
+    .emblem-inner{width:56%;height:56%;border-radius:50%;background:linear-gradient(145deg,#174d3b,#08241c);border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold2);font-family:"Playfair Display",serif;font-size:38px;font-weight:800;box-shadow:0 25px 60px rgba(0,0,0,.25)}
+    .hero-note{position:absolute;bottom:0;right:0;background:#f8f3e6;color:var(--green);padding:13px 18px;border-left:3px solid var(--gold);border-radius:10px;font-size:11px;font-weight:800;letter-spacing:.05em}
+    .ticker{background:#efe5d0;border-bottom:1px solid rgba(201,154,58,.35);padding:12px 0;color:var(--green);font-size:12px;font-weight:700}
+    .ticker .container{display:flex;justify-content:center;gap:12px;text-align:center}
+    .ticker b{color:#9c6c18}
+    section{padding:78px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+    .kicker{font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#9b741f}
+    h2{font-size:clamp(30px,4vw,43px);color:var(--green);margin-top:8px}
+    .section-intro{max-width:580px;color:var(--muted);font-size:14px;margin:10px 0 0}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    .panel{background:var(--white);border:1px solid rgba(201,154,58,.35);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+    .panel.dark{background:var(--green);color:#fff;border-color:rgba(229,193,109,.5)}
+    .panel p{color:var(--muted);font-size:14px}.panel.dark p{color:rgba(255,255,255,.76)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:7px;background:#f1e7d1;color:#795817;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+    .principle{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fbfaf6}
+    .principle b{display:block;color:var(--green);font-size:14px}.principle span{font-size:12px;color:var(--muted)}
+    .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .fact{padding:18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(229,193,109,.22)}
+    .fact strong{display:block;color:var(--gold2);font:700 29px "Playfair Display",serif}.fact span{font-size:11px;color:rgba(255,255,255,.7)}
+    .notice{border-left:3px solid var(--gold);background:#f3eddf;padding:13px 15px;border-radius:0 10px 10px 0;font-size:12px;color:#59645d;margin-top:18px}
+    .committee-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+    .field{background:#fffefa;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--ink);min-width:190px;outline:none}
+    .field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,154,58,.12)}
+    .committee-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .person{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--green2);border-radius:14px;padding:19px;min-height:150px;box-shadow:0 8px 24px rgba(11,45,36,.05)}
+    .person .initial{width:40px;height:40px;border-radius:12px;background:#e9e1cf;color:var(--green);display:grid;place-items:center;font-weight:800;margin-bottom:13px}
+    .person .role{font-size:10px;color:#98701f;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .person h3{font:700 17px "Hind Siliguri","DM Sans",sans-serif;color:var(--green);margin:5px 0}
+    .person p{font-size:11px;color:var(--muted);margin:0}
+    .tag{display:inline-block;margin-top:9px;padding:4px 7px;background:#f2eee4;border-radius:6px;color:#5c675f;font-size:10px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .list-card{display:flex;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}.list-card:last-child{border:0}
+    .list-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#e9e1cf;color:var(--green);display:grid;place-items:center;font-weight:900}
+    .list-card h3{font:700 16px "Hind Siliguri","DM Sans",sans-serif;color:var(--green)}.list-card p{font-size:12px;color:var(--muted);margin:5px 0 0}
+    .event-empty{padding:24px;border:1px dashed rgba(11,45,36,.25);border-radius:14px;color:var(--muted);font-size:13px;background:#fbfaf6}
+    .event-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .event{padding:20px;background:var(--white);border:1px solid var(--line);border-radius:15px}
+    .event time{color:#98701f;font-size:11px;font-weight:800}.event h3{font:700 17px "Hind Siliguri","DM Sans",sans-serif;color:var(--green);margin:8px 0}
+    .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .resource{padding:22px;background:var(--white);border:1px solid var(--line);border-radius:15px}
+    .resource h3{font:700 17px "Hind Siliguri","DM Sans",sans-serif;color:var(--green);margin:10px 0}
+    .resource p{font-size:12px;color:var(--muted);margin:0 0 16px}
+    .resource a{font-size:11px;font-weight:800;color:#89651b;text-transform:uppercase}
+    .join-wrap{background:var(--green);color:#fff;border-radius:26px;padding:clamp(25px,5vw,50px);display:grid;grid-template-columns:1fr .9fr;gap:35px;align-items:center}
+    .join-wrap h2{color:#fff}.join-wrap p{color:rgba(255,255,255,.75);font-size:14px}
+    .join-box{background:#fffefa;color:var(--ink);padding:24px;border-radius:17px}
+    .join-box label{display:block;font-size:11px;font-weight:800;color:#4e5d53;margin:12px 0 5px}
+    .join-box input,.join-box select,.join-box textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;outline:none}
+    .join-box input:focus,.join-box select:focus,.join-box textarea:focus{border-color:var(--gold)}
+    .join-box .btn{width:100%;margin-top:15px}
+    footer{background:#071f19;color:#fff;padding:48px 0 22px;border-top:3px solid var(--gold)}
+    .footer-grid{display:grid;grid-template-columns:1.3fr .8fr .9fr;gap:35px}
+    footer h3{font:700 16px "DM Sans",sans-serif;color:var(--gold2);margin-bottom:12px}
+    footer p,footer a{font-size:12px;color:rgba(255,255,255,.68)}footer a:hover{color:var(--gold2)}
+    .footer-links{display:grid;gap:8px}.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:17px;font-size:10px;color:rgba(255,255,255,.48);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .modal{position:fixed;inset:0;z-index:80;background:rgba(2,18,13,.72);display:none;align-items:center;justify-content:center;padding:18px}
+    .modal.open{display:flex}.modal-box{width:min(520px,100%);max-height:85vh;overflow:auto;background:var(--white);border-radius:18px;padding:26px;position:relative}
+    .modal-close{position:absolute;right:15px;top:12px;border:0;background:transparent;font-size:25px;cursor:pointer;color:var(--green)}
+    .modal-box h3{font:700 24px "Playfair Display",serif;color:var(--green);padding-right:28px}
+    .modal-box p{font-size:13px;color:var(--muted)}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--green);color:#fff;padding:12px 18px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:100}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .muted{color:var(--muted)}.hidden{display:none!important}
+    @media(max-width:980px){nav{gap:12px;font-size:10px}.brand{min-width:200px}.committee-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:760px){
+      .container{width:min(100% - 30px,600px)}.topbar-inner{min-height:42px}.toplinks{gap:10px}.toplinks a:nth-child(2){display:none}
+      .navrow{height:68px}.menu-btn{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:16px 22px 22px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:stretch;font-size:12px}
+      nav.open{display:flex}nav a{padding:8px 0}.nav-cta{justify-content:center}
+      .hero{padding:60px 0}.hero-grid,.about-grid,.two-col,.join-wrap{grid-template-columns:1fr}.hero-art{min-height:250px}.hero-emblem{width:220px}
+      section{padding:58px 0}.section-head{align-items:start;flex-direction:column}.committee-grid{grid-template-columns:repeat(2,1fr)}
+      .event-list,.resource-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}
     }
-
-    .arch-card-gold {
-      background: rgba(255, 253, 248, 0.96);
-      border: 1px solid rgba(19, 66, 52, 0.35);
-      border-top: 4px solid #c9972c;
-      box-shadow: 0 12px 30px -18px rgba(12, 43, 34, 0.3);
-    }
-
-    .gold-rule {
-      height: 3px;
-      background: linear-gradient(90deg, transparent, #c9972c 20%, #e3b54b 50%, #c9972c 80%, transparent);
-    }
-
-    body.lang-bn {
-      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-    }
+    @media(max-width:480px){.brand strong{font-size:14px}.brand small{font-size:8px}.seal{width:42px;height:42px}
+      .committee-grid,.event-list,.resource-grid,.principles,.footer-grid{grid-template-columns:1fr}
+      .panel{padding:22px}.facts{grid-template-columns:1fr 1fr}.hero p{font-size:14px}.field{width:100%}.committee-tools{display:grid;grid-template-columns:1fr}
+      .copyright{display:block}.copyright span{display:block;margin-top:6px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
-<body class="craft-bg text-charcoal antialiased selection:bg-goldBright selection:text-sanctuary">
-
-  <!-- Top Utility Bar (Donate & Join always visible) -->
-  <div class="bg-sanctuary text-ivory border-b border-goldLeaf/50 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-2 text-xs sm:text-sm">
-      <div class="flex items-center gap-3">
-        <span class="font-serif font-bold tracking-wider text-goldBright text-base">icabprivate.org</span>
-        <button id="langBtn" onclick="toggleLang()" class="px-2.5 py-1 rounded border border-goldLeaf/50 text-ivory hover:bg-goldLeaf hover:text-sanctuary font-semibold transition">
-          বাংলা
-        </button>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="#donate" class="px-3 py-1.5 rounded bg-goldBright text-sanctuary font-extrabold uppercase tracking-wide hover:bg-goldLeaf transition" data-i18n="topDonate">Donate</a>
-        <a href="#join" class="px-3 py-1.5 rounded bg-emeraldDeep border border-goldLeaf/60 text-ivory font-extrabold uppercase tracking-wide hover:bg-ivory hover:text-sanctuary transition" data-i18n="topJoin">Join Our Movement</a>
-        <button onclick="openModal('loginModal')" class="px-3 py-1.5 rounded border border-ivory/40 text-ivory hover:border-goldBright hover:text-goldBright font-semibold transition" data-i18n="topLogin">Member Login</button>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div><strong style="color:var(--gold2)">ICAB</strong> <span data-en="Private University Wing" data-bn="প্রাইভেট ইউনিভার্সিটি উইং">Private University Wing</span></div>
+      <div class="toplinks">
+        <a href="https://chhatraandolan.org/" target="_blank" rel="noopener">Official central website ↗</a>
+        <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+        <button class="lang" id="languageToggle" type="button">বাংলা</button>
       </div>
     </div>
   </div>
 
-  <!-- Navigation Header with Custom Emblem Logo -->
-  <header class="bg-ivory/95 backdrop-blur border-b border-goldLeaf/40 sticky top-12 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-3">
-        <!-- Vector Organizational Emblem -->
-        <svg class="w-11 h-11 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ICAB Private University Wing Emblem">
-          <circle cx="32" cy="32" r="30" fill="#0c2b22" stroke="#c9972c" stroke-width="2.5"/>
-          <circle cx="32" cy="32" r="24" stroke="#e3b54b" stroke-width="1" stroke-dasharray="3 2"/>
-          <path d="M32 13 L37 25 L50 26 L40 34 L43 47 L32 40 L21 47 L24 34 L14 26 L27 25 Z" fill="#e3b54b" fill-opacity="0.2" stroke="#e3b54b" stroke-width="1.5"/>
-          <path d="M22 44 C26 39, 30 39, 32 42 C34 39, 38 39, 42 44 L42 48 C38 44, 34 44, 32 47 C30 44, 26 44, 22 48 Z" fill="#e3b54b"/>
-          <text x="32" y="34" text-anchor="middle" fill="#f7f4ec" font-family="Georgia, serif" font-weight="bold" font-size="11">ICAB</text>
-        </svg>
-        <div class="leading-tight">
-          <div class="font-serif font-bold text-lg text-sanctuary" data-i18n="brandTitle">Private University Wing</div>
-          <div class="text-[11px] font-semibold text-emeraldDeep" data-i18n="brandSub">Islami Chhatra Andolan Bangladesh</div>
-        </div>
+  <header>
+    <div class="container navrow">
+      <a class="brand" href="#home" aria-label="Home">
+        <div class="seal" aria-hidden="true">ICAB</div>
+        <div><strong data-en="Private University Wing" data-bn="প্রাইভেট ইউনিভার্সিটি উইং">Private University Wing</strong><small data-en="Islami Chhatra Andolan Bangladesh" data-bn="ইসলামী ছাত্র আন্দোলন বাংলাদেশ">Islami Chhatra Andolan Bangladesh</small></div>
       </a>
-
-      <nav class="hidden lg:flex items-center gap-5 text-xs font-bold uppercase tracking-wider text-charcoal">
-        <a href="#about" class="hover:text-emeraldDeep transition" data-i18n="navAbout">Manifesto</a>
-        <a href="#committee" class="hover:text-emeraldDeep transition" data-i18n="navCommittee">Committee</a>
-        <a href="#alumni" class="hover:text-emeraldDeep transition" data-i18n="navAlumni">Alumni</a>
-        <a href="#upcoming" class="hover:text-emeraldDeep transition" data-i18n="navUpcoming">Calendar</a>
-        <a href="#past" class="hover:text-emeraldDeep transition" data-i18n="navPast">Activities</a>
-        <a href="#learn" class="hover:text-emeraldDeep transition" data-i18n="navLearn">Learn With Us</a>
-        <a href="#library" class="hover:text-emeraldDeep transition" data-i18n="navLibrary">Library</a>
+      <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ <span data-en="Menu" data-bn="মেনু">Menu</span></button>
+      <nav id="mainNav">
+        <a href="#about" data-en="About" data-bn="পরিচিতি">About</a>
+        <a href="#committee" data-en="Committee" data-bn="কমিটি">Committee</a>
+        <a href="#activities" data-en="Activities" data-bn="কার্যক্রম">Activities</a>
+        <a href="#events" data-en="Events" data-bn="ইভেন্ট">Events</a>
+        <a href="#resources" data-en="Resources" data-bn="রিসোর্স">Resources</a>
+        <a href="#contact" class="nav-cta" data-en="Get in touch" data-bn="যোগাযোগ করুন">Get in touch</a>
       </nav>
-
-      <button onclick="document.getElementById('mobileNav').classList.toggle('hidden')" class="lg:hidden px-3 py-1.5 rounded border border-sanctuary font-bold text-xs uppercase">
-        Menu
-      </button>
-    </div>
-    <div id="mobileNav" class="hidden lg:hidden bg-ivory border-t border-goldLeaf/40 px-4 py-3 space-y-2 text-xs font-bold uppercase">
-      <a href="#about" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navAbout">Manifesto</a>
-      <a href="#committee" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navCommittee">Committee</a>
-      <a href="#alumni" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navAlumni">Alumni</a>
-      <a href="#upcoming" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navUpcoming">Calendar</a>
-      <a href="#past" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navPast">Activities</a>
-      <a href="#learn" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navLearn">Learn With Us</a>
-      <a href="#library" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navLibrary">Library</a>
     </div>
   </header>
 
-  <!-- Hero Slider -->
-  <section id="home" class="bg-sanctuary text-ivory border-b-2 border-goldLeaf relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emeraldDeep border border-goldLeaf/60 text-goldBright font-bold text-xs uppercase tracking-widest mb-5">
-        <span data-i18n="mottoPill">We Are Taking Bangladesh Forward • Join Our Movement</span>
-      </div>
-      <div id="heroStage" class="min-h-[340px] flex items-center"></div>
-      <div class="flex items-center justify-between mt-6 pt-4 border-t border-goldLeaf/25">
-        <div id="heroDots" class="flex gap-2"></div>
-        <div class="flex gap-2">
-          <button onclick="prevSlide()" class="px-4 py-2 rounded border border-goldLeaf/60 text-goldBright hover:bg-goldLeaf hover:text-sanctuary font-bold text-sm transition">&#8592;</button>
-          <button onclick="nextSlide()" class="px-4 py-2 rounded border border-goldLeaf/60 text-goldBright hover:bg-goldLeaf hover:text-sanctuary font-bold text-sm transition">&#8594;</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="gold-rule"></div>
-
-  <!-- Manifesto / About + Parent Party Chief Section -->
-  <section id="about" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-    <div class="arch-card rounded-2xl p-7 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-4">
-        <span class="inline-block px-3 py-1 rounded bg-sanctuary text-goldBright font-bold text-xs uppercase tracking-widest" data-i18n="aboutBadge">Ilm, Tarbiyat & Justice</span>
-        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-sanctuary leading-tight" data-i18n="aboutTitle">We Are Taking Bangladesh Forward</h2>
-        <p class="text-charcoal/85 text-base leading-relaxed" data-i18n="aboutBody1">
-          icabprivate.org is the Private University Wing of Islami Chhatra Andolan Bangladesh (founded 23 August 1991, affiliated with Islami Andolan Bangladesh, founded 13 March 1987). Guided by the motto "Motto of liberation, Islamic governance" (মুক্তির মূলমন্ত্র, ইসলামী শাসনতন্ত্র), we build principled leadership across private universities.
-        </p>
-        <p class="text-charcoal/85 text-base leading-relaxed" data-i18n="aboutBody2">
-          Headquartered at 55/B (3rd Floor), Purana Paltan, Dhaka-1000, our student wing organizes blood donation drives, university admission help desks, tree plantation campaigns, and structured study circles nationwide.
-        </p>
-        <div class="pt-2 flex flex-wrap gap-3">
-          <a href="#join" class="px-5 py-3 rounded bg-sanctuary text-goldBright font-bold uppercase text-xs tracking-wider hover:bg-emeraldDeep transition" data-i18n="ctaJoin">Join Our Movement</a>
-          <a href="https://chhatraandolan.org" target="_blank" rel="noopener" class="px-5 py-3 rounded border border-sanctuary text-sanctuary font-bold uppercase text-xs tracking-wider hover:bg-sand transition">chhatraandolan.org &#8599;</a>
-        </div>
-      </div>
-      <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-        <div class="rounded-xl bg-sanctuary text-ivory p-5 border border-goldLeaf/50">
-          <div class="font-serif text-4xl font-bold text-goldBright">1987</div>
-          <div class="text-xs uppercase font-semibold mt-1" data-i18n="statParty">IAB Founded</div>
-        </div>
-        <div class="rounded-xl bg-emeraldDeep text-ivory p-5 border border-goldLeaf/50">
-          <div class="font-serif text-4xl font-bold text-goldBright">1991</div>
-          <div class="text-xs uppercase font-semibold mt-1" data-i18n="statWing">Student Wing Founded</div>
-        </div>
-        <div class="rounded-xl bg-sand p-5 border border-emeraldDeep/30">
-          <div class="font-serif text-4xl font-bold text-sanctuary">40+</div>
-          <div class="text-xs uppercase font-semibold mt-1" data-i18n="statCampuses">Private Campuses</div>
-        </div>
-        <div class="rounded-xl bg-ivory p-5 border border-goldLeaf/50">
-          <div class="font-serif text-4xl font-bold text-emeraldDeep">500+</div>
-          <div class="text-xs uppercase font-semibold mt-1" data-i18n="statBooks">Library Volumes</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Parent Organization & Chief (Ameer) Profile -->
-    <div class="arch-card-gold rounded-2xl p-6 sm:p-8 grid md:grid-cols-12 gap-6 items-center">
-      <div class="md:col-span-3 flex justify-center">
-        <div class="w-40 h-44 rounded-xl bg-sanctuary border-2 border-goldLeaf flex flex-col items-center justify-center text-center p-3 text-ivory shadow-lg">
-          <svg class="w-16 h-16 text-goldBright mb-2" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="22" r="12" stroke="currentColor" stroke-width="2.5"/>
-            <path d="M12 52 C12 40, 52 40, 52 52" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-          <span class="text-[10px] uppercase tracking-widest text-goldBright font-bold">Ameer</span>
-          <span class="font-serif text-sm font-bold leading-tight mt-0.5">Islami Andolan Bangladesh</span>
-        </div>
-      </div>
-      <div class="md:col-span-9 space-y-2.5">
-        <div class="text-xs font-bold uppercase tracking-widest text-goldLeaf" data-i18n="chiefLabel">Patron & Chief — Islami Andolan Bangladesh</div>
-        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sanctuary" data-i18n="chiefName">Mufti Syed Muhammad Rezaul Karim (Pir of Charmonai)</h3>
-        <p class="text-sm text-charcoal/85 leading-relaxed" data-i18n="chiefBio">
-          Serving as Ameer of Islami Andolan Bangladesh since November 25, 2006 (succeeding founder Syed Fazlul Karim), Mufti Syed Muhammad Rezaul Karim also leads the Bangladesh Quran Education Board and serves as co-president of Befaqul Madarisil Arabia Bangladesh. In his student life, he served as Student Welfare Secretary of the Central Committee.
-        </p>
-        <div class="grid sm:grid-cols-3 gap-3 pt-2 text-xs">
-          <div class="p-3 rounded-lg bg-ivory border border-goldLeaf/40">
-            <span class="block font-bold uppercase text-emeraldDeep">IAB Secretary General</span>
-            <span class="font-semibold text-sanctuary">Maulana Gazi Ataur Rahman</span>
-          </div>
-          <div class="p-3 rounded-lg bg-ivory border border-goldLeaf/40">
-            <span class="block font-bold uppercase text-emeraldDeep">ICAB Central President</span>
-            <span class="font-semibold text-sanctuary">Imran Hossain Nur (2027 Session)</span>
-          </div>
-          <div class="p-3 rounded-lg bg-ivory border border-goldLeaf/40">
-            <span class="block font-bold uppercase text-emeraldDeep">ICAB Secretary General</span>
-            <span class="font-semibold text-sanctuary">Ibrahim Khalil (VP: Rajan Sikdar)</span>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-en="A student platform for private universities" data-bn="প্রাইভেট বিশ্ববিদ্যালয়ের শিক্ষার্থীদের প্ল্যাটফর্ম">A student platform for private universities</div>
+          <h1 data-en="Knowledge. Character. Service." data-bn="জ্ঞান। চরিত্র। সেবা।">Knowledge. Character. Service.</h1>
+          <p data-en="The Private University Wing of Islami Chhatra Andolan Bangladesh brings together students for learning, personal development, campus engagement and social service." data-bn="ইসলামী ছাত্র আন্দোলন বাংলাদেশের প্রাইভেট ইউনিভার্সিটি উইং শিক্ষার্থীদের জ্ঞানচর্চা, আত্মগঠন, ক্যাম্পাসভিত্তিক সম্পৃক্ততা ও সামাজিক সেবার লক্ষ্যে একত্রিত করে।">The Private University Wing of Islami Chhatra Andolan Bangladesh brings together students for learning, personal development, campus engagement and social service.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#about" data-en="Explore the wing" data-bn="উইং সম্পর্কে জানুন">Explore the wing</a>
+            <a class="btn outline" href="#contact" data-en="Contact the team" data-bn="যোগাযোগ করুন">Contact the team</a>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Present Committee -->
-  <section id="committee" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
-      <span class="text-xs font-bold uppercase tracking-widest text-emeraldDeep" data-i18n="committeeTag">Private University Wing</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="committeeTitle">Present Committee</h2>
-    </div>
-    <div id="committeeGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-  </section>
-
-  <!-- Alumni -->
-  <section id="alumni" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
-      <span class="text-xs font-bold uppercase tracking-widest text-goldLeaf" data-i18n="alumniTag">Guidance & Continuity</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="alumniTitle">Distinguished Alumni</h2>
-    </div>
-    <div id="alumniGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </section>
-
-  <!-- Upcoming Events Calendar -->
-  <section id="upcoming" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
-      <span class="text-xs font-bold uppercase tracking-widest text-emeraldDeep" data-i18n="calTag">Schedule</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="calTitle">Upcoming Events Calendar</h2>
-    </div>
-    <div class="grid lg:grid-cols-12 gap-7 items-start">
-      <div class="lg:col-span-7 arch-card-gold rounded-2xl p-6">
-        <div class="flex items-center justify-between mb-4">
-          <button onclick="changeMonth(-1)" class="px-3 py-1 rounded border border-sanctuary bg-ivory font-bold">&#8592;</button>
-          <h3 id="calLabel" class="font-serif text-xl font-bold text-sanctuary">December 2026</h3>
-          <button onclick="changeMonth(1)" class="px-3 py-1 rounded border border-sanctuary bg-ivory font-bold">&#8594;</button>
+        <div class="hero-art" aria-label="ICAB emblem">
+          <div class="hero-emblem"><div class="emblem-inner">ICAB</div></div>
+          <div class="hero-note" data-en="PRIVATE UNIVERSITY WING · BANGLADESH" data-bn="প্রাইভেট ইউনিভার্সিটি উইং · বাংলাদেশ">PRIVATE UNIVERSITY WING · BANGLADESH</div>
         </div>
-        <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold uppercase text-charcoal/70 mb-2">
-          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-        </div>
-        <div id="calGrid" class="grid grid-cols-7 gap-2 text-sm"></div>
       </div>
-      <div class="lg:col-span-5 arch-card rounded-2xl p-6 space-y-4">
-        <h3 class="font-serif text-xl font-bold text-sanctuary border-b border-goldLeaf/40 pb-2" data-i18n="calListTitle">Scheduled Gatherings</h3>
-        <div id="upcomingList" class="space-y-3"></div>
-      </div>
-    </div>
-  </section>
+    </section>
+    <div class="ticker"><div class="container"><b>●</b><span data-en="Official information should be verified through the central organization before publication." data-bn="প্রকাশের আগে আনুষ্ঠানিক তথ্য কেন্দ্রীয় সংগঠনের মাধ্যমে যাচাই করুন।">Official information should be verified through the central organization before publication.</span></div></div>
 
-  <!-- Past Events -->
-  <section id="past" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
-      <span class="text-xs font-bold uppercase tracking-widest text-emeraldDeep" data-i18n="pastTag">Archive</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="pastTitle">Past Events & Activities</h2>
-    </div>
-    <div id="pastGrid" class="grid md:grid-cols-3 gap-6"></div>
-  </section>
-
-  <!-- Learn With Us -->
-  <section id="learn" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
-      <span class="text-xs font-bold uppercase tracking-widest text-goldLeaf" data-i18n="learnTag">Courses & Study</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="learnTitle">Learn With Us</h2>
-    </div>
-    <div id="coursesGrid" class="grid md:grid-cols-3 gap-6"></div>
-  </section>
-
-  <!-- Library -->
-  <section id="library" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
-      <span class="text-xs font-bold uppercase tracking-widest text-emeraldDeep" data-i18n="libTag">Free Reader & Orders</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="libTitle">Movement Library</h2>
-    </div>
-    <div id="libraryGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-  </section>
-
-  <!-- Donation Ledger (Optional Identity / Anonymous, NO Download JSON Button) -->
-  <section id="donate" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="arch-card rounded-2xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8">
-      <div class="lg:col-span-6 space-y-4">
-        <span class="inline-block px-3 py-1 rounded bg-goldBright text-sanctuary font-bold text-xs uppercase" data-i18n="donBadge">Sadaqah & Support</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="donTitle">Make a Contribution</h2>
-        <p class="text-sm text-charcoal/80" data-i18n="donSub">Support student welfare, admission help desks, and study materials. Share your details or donate anonymously.</p>
-        <form onsubmit="submitDonation(event)" class="space-y-3.5">
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold uppercase mb-1" data-i18n="lblAmt">Amount (BDT)</label>
-              <input id="donAmt" type="number" min="10" required placeholder="500" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-ivory text-sm font-semibold outline-none focus:border-emeraldDeep" />
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker" data-en="Who we are" data-bn="আমাদের পরিচয়">Who we are</div><h2 data-en="About the Private University Wing" data-bn="প্রাইভেট ইউনিভার্সিটি উইং সম্পর্কে">About the Private University Wing</h2></div></div>
+        <div class="about-grid">
+          <article class="panel">
+            <span class="pill" data-en="Organizational profile" data-bn="সাংগঠনিক পরিচিতি">Organizational profile</span>
+            <h3 class="serif" style="font-size:27px;color:var(--green);margin:18px 0 10px" data-en="A dedicated platform for private-university students" data-bn="প্রাইভেট বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য একটি সংগঠিত প্ল্যাটফর্ম">A dedicated platform for private-university students</h3>
+            <p data-en="The Private University Wing is an educational-sector portfolio within Islami Chhatra Andolan Bangladesh. Its work is connected to the wider student organization while addressing the distinct academic and campus environment of private universities." data-bn="প্রাইভেট ইউনিভার্সিটি উইং ইসলামী ছাত্র আন্দোলন বাংলাদেশের শিক্ষাপ্রতিষ্ঠানভিত্তিক সাংগঠনিক কাঠামোর একটি অংশ। বৃহত্তর ছাত্রসংগঠনের সঙ্গে সমন্বয় রেখে এটি প্রাইভেট বিশ্ববিদ্যালয়ের শিক্ষা ও ক্যাম্পাস-পরিবেশ সংশ্লিষ্ট বিষয়ে কাজ করে।">The Private University Wing is an educational-sector portfolio within Islami Chhatra Andolan Bangladesh. Its work is connected to the wider student organization while addressing the distinct academic and campus environment of private universities.</p>
+            <p data-en="The central organization lists a Private Universities Secretary in its 2027 committee. Publicly available reports also document a separate Private University Wing committee for the 2025–26 session. Committee terms and names should be checked against the latest official notice." data-bn="কেন্দ্রীয় সংগঠনের ২০২৭ সেশনের কমিটিতে প্রাইভেট বিশ্ববিদ্যালয় সম্পাদক পদ রয়েছে। ২০২৫–২৬ সেশনে পৃথক প্রাইভেট ইউনিভার্সিটি উইং কমিটির সংবাদও প্রকাশিত হয়েছে। সর্বশেষ কমিটি ও মেয়াদ আনুষ্ঠানিক বিজ্ঞপ্তির সঙ্গে মিলিয়ে দেখা প্রয়োজন।">The central organization lists a Private Universities Secretary in its 2027 committee. Publicly available reports also document a separate Private University Wing committee for the 2025–26 session. Committee terms and names should be checked against the latest official notice.</p>
+            <div class="notice" data-en="This website is an informational frontend concept. It should only be represented as the official wing website after authorization from the organization and verification of all contact, committee and service details." data-bn="এটি একটি তথ্যভিত্তিক ওয়েবসাইটের ফ্রন্টএন্ড খসড়া। সংগঠনের অনুমোদন এবং যোগাযোগ, কমিটি ও সেবার তথ্য যাচাইয়ের পরই একে অফিসিয়াল ওয়েবসাইট হিসেবে উপস্থাপন করা উচিত।">This website is an informational frontend concept. It should only be represented as the official wing website after authorization from the organization and verification of all contact, committee and service details.</div>
+          </article>
+          <aside class="panel dark">
+            <span class="pill" style="background:rgba(229,193,109,.15);color:var(--gold2)" data-en="Organizational context" data-bn="সাংগঠনিক প্রেক্ষাপট">Organizational context</span>
+            <h3 class="serif" style="font-size:28px;margin:17px 0 8px" data-en="Connected to the national student organization" data-bn="জাতীয় ছাত্রসংগঠনের সঙ্গে সম্পৃক্ত">Connected to the national student organization</h3>
+            <p data-en="Islami Chhatra Andolan Bangladesh was established on 23 August 1991. Its central committee is renewed through an annual conference, according to its official website." data-bn="ইসলামী ছাত্র আন্দোলন বাংলাদেশ প্রতিষ্ঠিত হয় ২৩ আগস্ট ১৯৯১ সালে। সংগঠনের অফিসিয়াল ওয়েবসাইট অনুযায়ী কেন্দ্রীয় কমিটি বার্ষিক সম্মেলনের মাধ্যমে নবায়ন করা হয়।">Islami Chhatra Andolan Bangladesh was established on 23 August 1991. Its central committee is renewed through an annual conference, according to its official website.</p>
+            <div class="facts">
+              <div class="fact"><strong>1991</strong><span data-en="Student organization established" data-bn="ছাত্রসংগঠন প্রতিষ্ঠা">Student organization established</span></div>
+              <div class="fact"><strong>2027</strong><span data-en="Latest central committee session" data-bn="সর্বশেষ কেন্দ্রীয় কমিটির সেশন">Latest central committee session</span></div>
             </div>
-            <div>
-              <label class="block text-xs font-bold uppercase mb-1" data-i18n="lblMethod">Method</label>
-              <select id="donMethod" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-ivory text-sm font-semibold outline-none focus:border-emeraldDeep">
-                <option value="bKash">bKash</option>
-                <option value="Nagad">Nagad</option>
-                <option value="Bank">Bank</option>
-              </select>
-            </div>
+            <a href="https://chhatraandolan.org/" target="_blank" rel="noopener" class="btn outline" style="color:#fff;border-color:rgba(229,193,109,.6);margin-top:20px" data-en="Visit central website ↗" data-bn="কেন্দ্রীয় ওয়েবসাইট ↗">Visit central website ↗</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="committee" style="background:#f0ecdf">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker" data-en="Leadership & structure" data-bn="নেতৃত্ব ও কাঠামো">Leadership & structure</div><h2 data-en="Committee information" data-bn="কমিটির তথ্য">Committee information</h2>
+          <p class="section-intro" data-en="The records below distinguish the reported 2025–26 wing committee from the 2027 central committee portfolio. They are not presented as one combined committee." data-bn="নিচের তথ্য ২০২৫–২৬ সেশনের সংবাদে প্রকাশিত উইং কমিটি এবং ২০২৭ কেন্দ্রীয় কমিটির দায়িত্বকে আলাদা করে দেখায়। এগুলো একক কমিটি নয়।">The records below distinguish the reported 2025–26 wing committee from the 2027 central committee portfolio. They are not presented as one combined committee.</p></div>
+        </div>
+        <div class="committee-tools">
+          <input class="field" id="committeeSearch" type="search" placeholder="Search name, role or university…" aria-label="Search committee">
+          <select class="field" id="committeeType" aria-label="Committee category">
+            <option value="all">All records</option><option value="wing">2025–26 Wing committee</option><option value="central">2027 Central portfolio</option>
+          </select>
+        </div>
+        <div class="committee-grid" id="committeeGrid"></div>
+        <div class="notice" data-en="The 2025–26 roster is reproduced as reported by media sources and is not a confirmation that the same officers remain in office today. Sources: Tritiya Matra and Ekushey Sangbad. The 2027 central portfolio is reported by Jago News. Confirm the current wing committee with the central office before relying on it." data-bn="২০২৫–২৬ সালের তালিকাটি সংবাদমাধ্যমে প্রকাশিত তথ্যের ভিত্তিতে দেখানো হয়েছে; এটি বর্তমানেও একই কর্মকর্তারা দায়িত্বে আছেন—এমন নিশ্চয়তা নয়। সূত্র: তৃতীয় মাত্রা ও একুশে সংবাদ। ২০২৭ কেন্দ্রীয় দায়িত্বের সূত্র: জাগো নিউজ। ব্যবহারের আগে কেন্দ্রীয় কার্যালয় থেকে বর্তমান কমিটি নিশ্চিত করুন।">
+          The 2025–26 roster is reproduced as reported by media sources and is not a confirmation that the same officers remain in office today.
+          Sources: <a href="https://www.tritiyamatra.com/news/30829/" target="_blank" rel="noopener">Tritiya Matra</a> ·
+          <a href="https://www.ekusheysangbad.com/campus/news/492261" target="_blank" rel="noopener">Ekushey Sangbad</a> ·
+          <a href="https://www.jagonews24.com/en/politics/news/99716" target="_blank" rel="noopener">Jago News (2027 central portfolio)</a>.
+          Confirm the current wing committee with the central office before relying on it.
+        </div>
+      </div>
+    </section>
+
+    <section id="activities">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker" data-en="Campus engagement" data-bn="ক্যাম্পাস কার্যক্রম">Campus engagement</div><h2 data-en="Areas of activity" data-bn="কার্যক্রমের ক্ষেত্র">Areas of activity</h2><p class="section-intro" data-en="A practical overview of student-facing areas. Specific events should be listed only when their dates, organizers and outcomes are confirmed." data-bn="শিক্ষার্থীকেন্দ্রিক কাজের ক্ষেত্রগুলোর সংক্ষিপ্ত পরিচিতি। নির্দিষ্ট আয়োজনের তারিখ, আয়োজক ও ফলাফল নিশ্চিত হলেই তা প্রকাশ করা উচিত।">A practical overview of student-facing areas. Specific events should be listed only when their dates, organizers and outcomes are confirmed.</p></div></div>
+        <div class="two-col">
+          <div class="panel">
+            <div class="list-card"><div class="list-icon">01</div><div><h3 data-en="Academic and intellectual development" data-bn="শিক্ষা ও বুদ্ধিবৃত্তিক উন্নয়ন">Academic and intellectual development</h3><p data-en="Study circles, seminars, reading groups and constructive academic discussion." data-bn="পাঠচক্র, সেমিনার, পাঠ-আলোচনা ও গঠনমূলক একাডেমিক আলোচনা।">Study circles, seminars, reading groups and constructive academic discussion.</p></div></div>
+            <div class="list-card"><div class="list-icon">02</div><div><h3 data-en="Student welfare" data-bn="শিক্ষার্থী কল্যাণ">Student welfare</h3><p data-en="Student support, admission guidance, blood-donation coordination and community service." data-bn="শিক্ষার্থী সহায়তা, ভর্তি নির্দেশনা, রক্তদাতা সমন্বয় ও সামাজিক সেবা।">Student support, admission guidance, blood-donation coordination and community service.</p></div></div>
           </div>
-          <label class="flex items-center gap-2 cursor-pointer text-sm font-semibold">
-            <input id="donAnon" type="checkbox" onchange="toggleAnon()" class="w-4 h-4 accent-emeraldDeep" />
-            <span data-i18n="lblAnon">Donate Anonymously</span>
-          </label>
-          <div id="donIdentity" class="grid sm:grid-cols-2 gap-3">
-            <input id="donName" type="text" placeholder="Full Name" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
-            <input id="donPhone" type="text" placeholder="Phone / Email" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
+          <div class="panel">
+            <div class="list-card"><div class="list-icon">03</div><div><h3 data-en="Leadership and skills" data-bn="নেতৃত্ব ও দক্ষতা">Leadership and skills</h3><p data-en="Communication, teamwork, debate, career readiness and responsible leadership." data-bn="যোগাযোগ, দলগত কাজ, বিতর্ক, ক্যারিয়ার প্রস্তুতি ও দায়িত্বশীল নেতৃত্ব।">Communication, teamwork, debate, career readiness and responsible leadership.</p></div></div>
+            <div class="list-card"><div class="list-icon">04</div><div><h3 data-en="Social and environmental service" data-bn="সামাজিক ও পরিবেশগত সেবা">Social and environmental service</h3><p data-en="Volunteer initiatives, tree planting and locally relevant community programs." data-bn="স্বেচ্ছাসেবা, বৃক্ষরোপণ এবং স্থানীয় প্রয়োজনভিত্তিক সামাজিক উদ্যোগ।">Volunteer initiatives, tree planting and locally relevant community programs.</p></div></div>
           </div>
-          <button type="submit" class="w-full py-3 rounded-lg bg-sanctuary text-goldBright font-extrabold uppercase tracking-wider hover:bg-emeraldDeep transition" data-i18n="btnDonate">
-            Record Contribution
-          </button>
-          <p id="donMsg" class="hidden text-xs font-bold text-sanctuary bg-sand border border-goldLeaf p-3 rounded-lg"></p>
-        </form>
-      </div>
-      <div class="lg:col-span-6">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-serif text-xl font-bold text-sanctuary" data-i18n="ledgerTitle">Contribution Ledger</h3>
-          <span id="donCount" class="text-xs font-bold px-2.5 py-1 rounded bg-sanctuary text-goldBright">0</span>
-        </div>
-        <div class="overflow-x-auto rounded-xl border border-goldLeaf/50 bg-white">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-sanctuary text-ivory text-xs uppercase">
-              <tr>
-                <th class="px-3 py-2.5">Donor</th>
-                <th class="px-3 py-2.5">BDT</th>
-                <th class="px-3 py-2.5">Method</th>
-                <th class="px-3 py-2.5">Date</th>
-              </tr>
-            </thead>
-            <tbody id="donBody" class="divide-y divide-slate-200"></tbody>
-          </table>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Join Our Movement (Student-Only 3 Categories, Formspree -> icabprivate@gmail.com) -->
-  <section id="join" class="py-14 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="arch-card-gold rounded-2xl p-6 sm:p-10">
-      <span class="inline-block px-3 py-1 rounded bg-sanctuary text-goldBright font-bold text-xs uppercase" data-i18n="joinTag">Students Only</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary mt-3" data-i18n="joinTitle">Join Our Movement</h2>
-      <p class="text-sm text-charcoal/80 mt-1 mb-6" data-i18n="joinSub">Applications go directly to icabprivate@gmail.com. Select your student category.</p>
-      <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="space-y-4">
-        <input type="hidden" name="_subject" value="Student Membership Application - icabprivate.org" />
-        <input type="hidden" name="target_inbox" value="icabprivate@gmail.com" />
-
-        <div class="grid sm:grid-cols-3 gap-3">
-          <label class="cursor-pointer rounded-xl border border-sanctuary/30 bg-ivory p-3.5 has-[:checked]:border-emeraldDeep has-[:checked]:bg-sand transition">
-            <input type="radio" name="category" value="Young Visionary" checked class="accent-emeraldDeep mr-1.5" />
-            <span class="font-bold text-sm text-sanctuary block mt-1" data-i18n="cat1">Young Visionary</span>
-            <span class="text-xs text-charcoal/70" data-i18n="cat1d">Dreaming of university</span>
-          </label>
-          <label class="cursor-pointer rounded-xl border border-sanctuary/30 bg-ivory p-3.5 has-[:checked]:border-emeraldDeep has-[:checked]:bg-sand transition">
-            <input type="radio" name="category" value="Running University Student" class="accent-emeraldDeep mr-1.5" />
-            <span class="font-bold text-sm text-sanctuary block mt-1" data-i18n="cat2">University Student</span>
-            <span class="text-xs text-charcoal/70" data-i18n="cat2d">Currently enrolled</span>
-          </label>
-          <label class="cursor-pointer rounded-xl border border-sanctuary/30 bg-ivory p-3.5 has-[:checked]:border-emeraldDeep has-[:checked]:bg-sand transition">
-            <input type="radio" name="category" value="Alumni Student" class="accent-emeraldDeep mr-1.5" />
-            <span class="font-bold text-sm text-sanctuary block mt-1" data-i18n="cat3">Alumni Student</span>
-            <span class="text-xs text-charcoal/70" data-i18n="cat3d">Graduated, still active</span>
-          </label>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3.5">
-          <input type="text" name="full_name" required placeholder="Full Name *" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
-          <input type="email" name="email" required placeholder="Email Address *" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
-          <input type="tel" name="phone" required placeholder="Phone Number *" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
-          <input type="text" name="institution" required placeholder="College / Private University *" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
-        </div>
-        <textarea name="pledge" rows="3" placeholder="Your note or motivation (optional)" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep"></textarea>
-        <button type="submit" class="w-full py-3.5 rounded-lg bg-emeraldDeep text-ivory font-extrabold uppercase tracking-wider hover:bg-sanctuary transition" data-i18n="btnJoin">
-          Join Our Movement
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <div class="gold-rule"></div>
-
-  <!-- Footer -->
-  <footer class="bg-sanctuary text-ivory py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-3 gap-8 text-sm">
-      <div>
-        <div class="flex items-center gap-3 mb-2">
-          <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="30" fill="#134234" stroke="#c9972c" stroke-width="2.5"/>
-            <text x="32" y="36" text-anchor="middle" fill="#e3b54b" font-family="Georgia, serif" font-weight="bold" font-size="13">ICAB</text>
-          </svg>
-          <div class="font-serif text-2xl font-bold text-goldBright">icabprivate.org</div>
-        </div>
-        <p class="text-ivory/80" data-i18n="footerMotto">Private University Wing, Islami Chhatra Andolan Bangladesh. We are taking Bangladesh forward.</p>
+    <section id="events" style="background:#f0ecdf">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker" data-en="What's happening" data-bn="সাম্প্রতিক আয়োজন">What's happening</div><h2 data-en="Events and announcements" data-bn="ইভেন্ট ও ঘোষণা">Events and announcements</h2><p class="section-intro" data-en="Only verified, publicly announced activities belong in this calendar." data-bn="এই ক্যালেন্ডারে কেবল যাচাইকৃত ও প্রকাশ্যে ঘোষিত কর্মসূচি যুক্ত করা উচিত।">Only verified, publicly announced activities belong in this calendar.</p></div></div>
+        <div class="event-list" id="eventList"></div>
+        <p class="muted" style="font-size:11px;margin-top:16px" data-en="No upcoming wing events are listed here until an official announcement is confirmed." data-bn="আনুষ্ঠানিক ঘোষণা নিশ্চিত না হওয়া পর্যন্ত এখানে কোনো আসন্ন উইং ইভেন্ট দেখানো হচ্ছে না।">No upcoming wing events are listed here until an official announcement is confirmed.</p>
       </div>
-      <div>
-        <div class="font-bold uppercase text-goldBright mb-2 text-xs tracking-wider">Links</div>
-        <div class="space-y-1">
-          <a href="#committee" class="block hover:text-goldBright">Present Committee</a>
-          <a href="#upcoming" class="block hover:text-goldBright">Events Calendar</a>
-          <a href="#library" class="block hover:text-goldBright">Library</a>
-          <a href="https://chhatraandolan.org" target="_blank" rel="noopener" class="block hover:text-goldBright">chhatraandolan.org</a>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker" data-en="Official reading" data-bn="প্রামাণ্য পাঠ">Official reading</div><h2 data-en="Resources and publications" data-bn="রিসোর্স ও প্রকাশনা">Resources and publications</h2><p class="section-intro" data-en="Links to existing organizational resources. No unpublished books or invented library catalogue entries are shown." data-bn="বিদ্যমান সাংগঠনিক রিসোর্সের লিংক। অপ্রকাশিত বই বা কাল্পনিক লাইব্রেরি তালিকা এখানে দেখানো হয়নি।">Links to existing organizational resources. No unpublished books or invented library catalogue entries are shown.</p></div></div>
+        <div class="resource-grid">
+          <article class="resource"><span class="pill">Official</span><h3 data-en="Central organization website" data-bn="কেন্দ্রীয় সংগঠনের ওয়েবসাইট">Central organization website</h3><p data-en="Official statements, organizational information and published announcements." data-bn="আনুষ্ঠানিক বিবৃতি, সাংগঠনিক তথ্য ও প্রকাশিত ঘোষণা।">Official statements, organizational information and published announcements.</p><a href="https://chhatraandolan.org/" target="_blank" rel="noopener">Open website ↗</a></article>
+          <article class="resource"><span class="pill">Department</span><h3 data-en="Educational Institutions Department" data-bn="শিক্ষাপ্রতিষ্ঠান বিভাগ">Educational Institutions Department</h3><p data-en="Institution-related updates and student support activities published by the central organization." data-bn="কেন্দ্রীয় সংগঠনের প্রকাশিত শিক্ষাপ্রতিষ্ঠান-সম্পর্কিত আপডেট ও শিক্ষার্থী সহায়তা কার্যক্রম।">Institution-related updates and student support activities published by the central organization.</p><a href="https://chhatraandolan.org/educational-institutions-department/" target="_blank" rel="noopener">View updates ↗</a></article>
+          <article class="resource"><span class="pill">Archive</span><h3 data-en="Campus committee archive" data-bn="ক্যাম্পাস কমিটি আর্কাইভ">Campus committee archive</h3><p data-en="Historical campus committee information available on the central website." data-bn="কেন্দ্রীয় ওয়েবসাইটে প্রকাশিত ঐতিহাসিক ক্যাম্পাস কমিটির তথ্য।">Historical campus committee information available on the central website.</p><a href="https://chhatraandolan.org/campus-committee/" target="_blank" rel="noopener">Explore archive ↗</a></article>
         </div>
       </div>
-      <div>
-        <div class="font-bold uppercase text-goldBright mb-2 text-xs tracking-wider">Central Office</div>
-        <p>icabprivate@gmail.com</p>
-        <p class="text-ivory/75 mt-1">55/B (3rd Floor), Purana Paltan, Dhaka-1000</p>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="join-wrap">
+          <div>
+            <div class="eyebrow" data-en="Connect with the organization" data-bn="সংগঠনের সঙ্গে যোগাযোগ">Connect with the organization</div>
+            <h2 data-en="Have a question or want to get involved?" data-bn="আপনার কোনো প্রশ্ন আছে, অথবা যুক্ত হতে চান?">Have a question or want to get involved?</h2>
+            <p data-en="For verified information about membership, campus representatives, programs or the latest committee, contact the central organization through its published channels. Participation should be voluntary and comply with university rules." data-bn="সদস্যপদ, ক্যাম্পাস প্রতিনিধি, কর্মসূচি বা সর্বশেষ কমিটির তথ্যের জন্য প্রকাশিত মাধ্যমে কেন্দ্রীয় সংগঠনের সঙ্গে যোগাযোগ করুন। অংশগ্রহণ স্বেচ্ছামূলক এবং বিশ্ববিদ্যালয়ের নিয়মের সঙ্গে সামঞ্জস্যপূর্ণ হওয়া উচিত।">For verified information about membership, campus representatives, programs or the latest committee, contact the central organization through its published channels. Participation should be voluntary and comply with university rules.</p>
+            <a class="btn outline" style="color:white;border-color:rgba(229,193,109,.7)" href="https://chhatraandolan.org/" target="_blank" rel="noopener" data-en="Official website ↗" data-bn="অফিসিয়াল ওয়েবসাইট ↗">Official website ↗</a>
+          </div>
+          <form class="join-box" id="contactForm">
+            <h3 class="serif" style="font-size:23px;color:var(--green)" data-en="Send an enquiry" data-bn="যোগাযোগের বার্তা পাঠান">Send an enquiry</h3>
+            <p style="font-size:11px;color:var(--muted);margin:5px 0" data-en="This opens your email application. No data is stored on this website." data-bn="এটি আপনার ইমেইল অ্যাপ খুলবে। এই ওয়েবসাইটে কোনো তথ্য সংরক্ষণ করা হয় না।">This opens your email application. No data is stored on this website.</p>
+            <label for="contactName" data-en="Your name" data-bn="আপনার নাম">Your name</label><input id="contactName" required maxlength="80" autocomplete="name">
+            <label for="contactEmail" data-en="Email address" data-bn="ইমেইল ঠিকানা">Email address</label><input id="contactEmail" type="email" required maxlength="120" autocomplete="email">
+            <label for="contactTopic" data-en="Subject" data-bn="বিষয়">Subject</label>
+            <select id="contactTopic"><option>General enquiry</option><option>Committee information</option><option>Campus activities</option><option>Membership information</option><option>Corrections to website information</option></select>
+            <label for="contactMessage" data-en="Message" data-bn="বার্তা">Message</label><textarea id="contactMessage" rows="3" required maxlength="1500"></textarea>
+            <button class="btn primary" type="submit" data-en="Prepare email" data-bn="ইমেইল প্রস্তুত করুন">Prepare email</button>
+          </form>
+        </div>
       </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="brand" style="margin-bottom:14px"><div class="seal">ICAB</div><div><strong style="color:#fff" data-en="Private University Wing" data-bn="প্রাইভেট ইউনিভার্সিটি উইং">Private University Wing</strong><small style="color:var(--gold2)" data-en="Islami Chhatra Andolan Bangladesh" data-bn="ইসলামী ছাত্র আন্দোলন বাংলাদেশ">Islami Chhatra Andolan Bangladesh</small></div></div><p data-en="An informational website concept for the Private University Wing. Official status, leadership and contact details should be confirmed by the organization." data-bn="প্রাইভেট ইউনিভার্সিটি উইংয়ের জন্য একটি তথ্যভিত্তিক ওয়েবসাইটের খসড়া। অফিসিয়াল পরিচয়, নেতৃত্ব ও যোগাযোগের তথ্য সংগঠন থেকে নিশ্চিত করতে হবে।">An informational website concept for the Private University Wing. Official status, leadership and contact details should be confirmed by the organization.</p></div>
+        <div><h3 data-en="Explore" data-bn="এক্সপ্লোর">Explore</h3><div class="footer-links"><a href="#about" data-en="About" data-bn="পরিচিতি">About</a><a href="#committee" data-en="Committee" data-bn="কমিটি">Committee</a><a href="#activities" data-en="Activities" data-bn="কার্যক্রম">Activities</a><a href="#resources" data-en="Resources" data-bn="রিসোর্স">Resources</a></div></div>
+        <div><h3 data-en="Official links" data-bn="অফিসিয়াল লিংক">Official links</h3><div class="footer-links"><a href="https://chhatraandolan.org/" target="_blank" rel="noopener">chhatraandolan.org ↗</a><a href="https://chhatraandolan.org/educational-institutions-department/" target="_blank" rel="noopener" data-en="Educational Institutions Department ↗" data-bn="শিক্ষাপ্রতিষ্ঠান বিভাগ ↗">Educational Institutions Department ↗</a></div></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> ICAB Private University Wing — website concept.</span><span data-en="Information may change. Verify official notices before use." data-bn="তথ্য পরিবর্তিত হতে পারে। ব্যবহারের আগে অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।">Information may change. Verify official notices before use.</span></div>
     </div>
   </footer>
 
-  <!-- Member Login Modal (No Sign Up) -->
-  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-sanctuary/80 flex items-center justify-center p-4">
-    <div class="arch-card rounded-2xl max-w-md w-full p-6 relative">
-      <button onclick="closeModal('loginModal')" class="absolute top-3 right-4 text-2xl font-bold">&times;</button>
-      <h3 class="font-serif text-2xl font-bold text-sanctuary">Member Login</h3>
-      <p class="text-xs text-charcoal/70 mt-1">Issued credentials only. Demo: ICAB-2026-001 / icab1234</p>
-      <form onsubmit="loginMember(event)" class="mt-4 space-y-3">
-        <input id="memId" type="text" required placeholder="Member ID" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 text-sm outline-none" />
-        <input id="memPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 text-sm outline-none" />
-        <p id="memErr" class="hidden text-xs font-bold text-red-700"></p>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-sanctuary text-goldBright font-bold uppercase text-sm">Enter Dashboard</button>
-      </form>
-    </div>
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box"><button class="modal-close" id="modalClose" aria-label="Close">×</button><h3 id="modalTitle"></h3><p id="modalText"></p></div>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Member Dashboard Modal -->
-  <div id="dashModal" class="hidden fixed inset-0 z-50 bg-sanctuary/85 flex items-center justify-center p-4">
-    <div class="arch-card-gold rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 relative">
-      <div class="flex items-center justify-between border-b border-goldLeaf/40 pb-3 mb-5">
-        <div>
-          <h3 id="dName" class="font-serif text-2xl font-bold text-sanctuary"></h3>
-          <p id="dRole" class="text-xs text-charcoal/70"></p>
-        </div>
-        <button onclick="closeModal('dashModal')" class="px-3 py-1 rounded bg-sanctuary text-goldBright font-bold text-xs uppercase">Close</button>
-      </div>
-      <div class="grid sm:grid-cols-2 gap-4 mb-5">
-        <div class="bg-sanctuary text-goldBright p-4 rounded-xl">
-          <div class="text-xs uppercase text-ivory">Wallet</div>
-          <div id="dWallet" class="font-serif text-3xl font-bold mt-1"></div>
-        </div>
-        <div class="bg-sand p-4 rounded-xl border border-goldLeaf/40">
-          <div class="text-xs uppercase">Active Programs</div>
-          <div id="dFronts" class="font-serif text-3xl font-bold text-emeraldDeep mt-1"></div>
-        </div>
-      </div>
-      <div id="dActs" class="space-y-2 text-sm"></div>
-    </div>
-  </div>
-
-  <!-- Reader Modal -->
-  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-sanctuary/80 flex items-center justify-center p-4">
-    <div class="arch-card rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 relative">
-      <button onclick="closeModal('readerModal')" class="absolute top-3 right-4 text-2xl font-bold">&times;</button>
-      <h3 id="rTitle" class="font-serif text-2xl font-bold text-sanctuary"></h3>
-      <p id="rAuthor" class="text-xs font-semibold text-emeraldDeep mb-4"></p>
-      <div id="rBody" class="whitespace-pre-line text-sm leading-relaxed border-t border-goldLeaf/40 pt-4"></div>
-    </div>
-  </div>
-
-  <!-- Order Modal -->
-  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-sanctuary/80 flex items-center justify-center p-4">
-    <div class="arch-card rounded-2xl max-w-md w-full p-6 relative">
-      <button onclick="closeModal('orderModal')" class="absolute top-3 right-4 text-2xl font-bold">&times;</button>
-      <h3 class="font-serif text-2xl font-bold text-sanctuary">Order Book</h3>
-      <p id="oBook" class="text-sm font-semibold text-emeraldDeep mt-1"></p>
-      <form onsubmit="placeOrder(event)" class="mt-4 space-y-3">
-        <input type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 text-sm outline-none" />
-        <input type="tel" required placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 text-sm outline-none" />
-        <input type="text" required placeholder="Campus / Delivery Address" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 text-sm outline-none" />
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-goldBright text-sanctuary font-extrabold uppercase text-sm">Confirm Order</button>
-      </form>
-      <p id="oMsg" class="hidden text-xs font-bold text-sanctuary bg-sand border border-goldLeaf p-2.5 rounded-lg mt-3">Order logged for campus dispatch.</p>
-    </div>
-  </div>
-
-  <!-- JSON Data Engine (No Download JSON Button) -->
   <script>
-    const campaignJSON = {
-      i18n: {
-        en: {
-          topDonate: "Donate",
-          topJoin: "Join Our Movement",
-          topLogin: "Member Login",
-          brandTitle: "Private University Wing",
-          brandSub: "Islami Chhatra Andolan Bangladesh",
-          navAbout: "Manifesto",
-          navCommittee: "Committee",
-          navAlumni: "Alumni",
-          navUpcoming: "Calendar",
-          navPast: "Activities",
-          navLearn: "Learn With Us",
-          navLibrary: "Library",
-          mottoPill: "We Are Taking Bangladesh Forward • Join Our Movement",
-          aboutBadge: "Ilm, Tarbiyat & Justice",
-          aboutTitle: "We Are Taking Bangladesh Forward",
-          aboutBody1: "icabprivate.org is the Private University Wing of Islami Chhatra Andolan Bangladesh (founded 23 August 1991, affiliated with Islami Andolan Bangladesh, founded 13 March 1987). Guided by the motto 'Motto of liberation, Islamic governance' (মুক্তির মূলমন্ত্র, ইসলামী শাসনতন্ত্র), we build principled leadership across private universities.",
-          aboutBody2: "Headquartered at 55/B (3rd Floor), Purana Paltan, Dhaka-1000, our student wing organizes blood donation drives, university admission help desks, tree plantation campaigns, and structured study circles nationwide.",
-          ctaJoin: "Join Our Movement",
-          statParty: "IAB Founded",
-          statWing: "Student Wing Founded",
-          statCampuses: "Private Campuses",
-          statBooks: "Library Volumes",
-          chiefLabel: "Patron & Chief — Islami Andolan Bangladesh",
-          chiefName: "Mufti Syed Muhammad Rezaul Karim (Pir of Charmonai)",
-          chiefBio: "Serving as Ameer of Islami Andolan Bangladesh since November 25, 2006 (succeeding founder Syed Fazlul Karim), Mufti Syed Muhammad Rezaul Karim also leads the Bangladesh Quran Education Board and serves as co-president of Befaqul Madarisil Arabia Bangladesh. In his student life, he served as Student Welfare Secretary of the Central Committee.",
-          committeeTag: "Private University Wing",
-          committeeTitle: "Present Committee",
-          alumniTag: "Guidance & Continuity",
-          alumniTitle: "Distinguished Alumni",
-          calTag: "Schedule",
-          calTitle: "Upcoming Events Calendar",
-          calListTitle: "Scheduled Gatherings",
-          pastTag: "Archive",
-          pastTitle: "Past Events & Activities",
-          learnTag: "Courses & Study",
-          learnTitle: "Learn With Us",
-          libTag: "Free Reader & Orders",
-          libTitle: "Movement Library",
-          donBadge: "Sadaqah & Support",
-          donTitle: "Make a Contribution",
-          donSub: "Support student welfare, admission help desks, and study materials. Share your details or donate anonymously.",
-          lblAmt: "Amount (BDT)",
-          lblMethod: "Method",
-          lblAnon: "Donate Anonymously",
-          btnDonate: "Record Contribution",
-          ledgerTitle: "Contribution Ledger",
-          joinTag: "Students Only",
-          joinTitle: "Join Our Movement",
-          joinSub: "Applications go directly to icabprivate@gmail.com. Select your student category.",
-          cat1: "Young Visionary",
-          cat1d: "Dreaming of university",
-          cat2: "University Student",
-          cat2d: "Currently enrolled",
-          cat3: "Alumni Student",
-          cat3d: "Graduated, still active",
-          btnJoin: "Join Our Movement",
-          footerMotto: "Private University Wing, Islami Chhatra Andolan Bangladesh. We are taking Bangladesh forward."
-        },
-        bn: {
-          topDonate: "ডোনেশন",
-          topJoin: "আন্দোলনে যোগ দিন",
-          topLogin: "মেম্বার লগইন",
-          brandTitle: "প্রাইভেট ইউনিভার্সিটি উইং",
-          brandSub: "ইসলামী ছাত্র আন্দোলন বাংলাদেশ",
-          navAbout: "লক্ষ্য ও উদ্দেশ্য",
-          navCommittee: "কমিটি",
-          navAlumni: "অ্যালামনাই",
-          navUpcoming: "ক্যালেন্ডার",
-          navPast: "কার্যক্রম",
-          navLearn: "শিখুন",
-          navLibrary: "লাইব্রেরি",
-          mottoPill: "আমরা বাংলাদেশকে এগিয়ে নিচ্ছি • আমাদের আন্দোলনে যোগ দিন",
-          aboutBadge: "ইলম, তারবিয়াত ও ইনসাফ",
-          aboutTitle: "আমরা বাংলাদেশকে এগিয়ে নিচ্ছি",
-          aboutBody1: "icabprivate.org হলো ইসলামী ছাত্র আন্দোলন বাংলাদেশের (প্রতিষ্ঠা: ২৩ আগস্ট ১৯৯১) প্রাইভেট ইউনিভার্সিটি উইং, যা ইসলামী আন্দোলন বাংলাদেশের (প্রতিষ্ঠা: ১৩ মার্চ ১৯৮৭) ছাত্রসংগঠন। মূলমন্ত্র: 'মুক্তির মূলমন্ত্র, ইসলামী শাসনতন্ত্র'।",
-          aboutBody2: "কেন্দ্রীয় কার্যালয়: ৫৫/বি (৩য় তলা), পুরানা পল্টন, ঢাকা-১০০০। আমরা রক্তদান কর্মসূচি, ভর্তি সহায়তা ডেস্ক, বৃক্ষরোপণ এবং পাঠচক্রের মাধ্যমে শিক্ষার্থীদের কল্যাণে কাজ করি।",
-          ctaJoin: "আন্দোলনে যোগ দিন",
-          statParty: "আইএবি প্রতিষ্ঠা",
-          statWing: "ছাত্রসংগঠন প্রতিষ্ঠা",
-          statCampuses: "ক্যাম্পাস শাখা",
-          statBooks: "লাইব্রেরি বই",
-          chiefLabel: "আমীর — ইসলামী আন্দোলন বাংলাদেশ",
-          chiefName: "মুফতি সৈয়দ মুহাম্মদ রেজাউল করীম (পীর সাহেব চরমোনাই)",
-          chiefBio: "২৫ নভেম্বর ২০০৬ থেকে ইসলামী আন্দোলন বাংলাদেশের আমীর হিসেবে দায়িত্ব পালন করছেন। তিনি বাংলাদেশ কুরআন শিক্ষা বোর্ডের সভাপতি এবং ছাত্রজীবনে কেন্দ্রীয় কমিটির ছাত্রকল্যাণ সম্পাদক ছিলেন।",
-          committeeTag: "প্রাইভেট ইউনিভার্সিটি উইং",
-          committeeTitle: "বর্তমান কমিটি",
-          alumniTag: "দিকনির্দেশনা",
-          alumniTitle: "অ্যালামনাই বৃন্দ",
-          calTag: "সময়সূচি",
-          calTitle: "আসন্ন ইভেন্ট ক্যালেন্ডার",
-          calListTitle: "নির্ধারিত কর্মসূচি",
-          pastTag: "আর্কাইভ",
-          pastTitle: "বিগত ইভেন্ট ও কার্যক্রম",
-          learnTag: "কোর্স ও অধ্যয়ন",
-          learnTitle: "আমাদের সাথে শিখুন",
-          libTag: "ফ্রি রিডার ও অর্ডার",
-          libTitle: "আন্দোলন লাইব্রেরি",
-          donBadge: "সহযোগিতা ও তহবিল",
-          donTitle: "অনুদান প্রদান করুন",
-          donSub: "শিক্ষার্থী কল্যাণ, ভর্তি সহায়তা ডেস্ক ও পাঠ্যসামগ্রীতে সহযোগিতা করুন। চাইলে পরিচয় গোপন রাখুন।",
-          lblAmt: "পরিমাণ (টাকা)",
-          lblMethod: "মাধ্যম",
-          lblAnon: "গোপনে ডোনেট করুন",
-          btnDonate: "অনুদান যুক্ত করুন",
-          ledgerTitle: "অনুদান তালিকা",
-          joinTag: "শুধুমাত্র শিক্ষার্থীদের জন্য",
-          joinTitle: "আমাদের আন্দোলনে যোগ দিন",
-          joinSub: "আবেদন সরাসরি icabprivate@gmail.com-এ যাবে। আপনার ক্যাটাগরি নির্বাচন করুন।",
-          cat1: "তরুণ স্বপ্নদ্রষ্টা",
-          cat1d: "বিশ্ববিদ্যালয়ে পড়ার স্বপ্ন",
-          cat2: "বিশ্ববিদ্যালয় শিক্ষার্থী",
-          cat2d: "বর্তমানে অধ্যয়নরত",
-          cat3: "অ্যালামনাই শিক্ষার্থী",
-          cat3d: "স্নাতক, তবুও যুক্ত",
-          btnJoin: "আন্দোলনে যোগ দিন",
-          footerMotto: "প্রাইভেট ইউনিভার্সিটি উইং, ইসলামী ছাত্র আন্দোলন বাংলাদেশ। আমরা বাংলাদেশকে এগিয়ে নিচ্ছি।"
-        }
-      },
-      slides: [
-        {
-          tag: "PRIVATE UNIVERSITY WING • DHAKA",
-          en: "We Are Taking Bangladesh Forward.",
-          bn: "আমরা বাংলাদেশকে এগিয়ে নিচ্ছি।",
-          subEn: "Affiliated with Islami Chhatra Andolan Bangladesh & Islami Andolan Bangladesh.",
-          subBn: "ইসলামী ছাত্র আন্দোলন বাংলাদেশ ও ইসলামী আন্দোলন বাংলাদেশের সাথে সম্পৃক্ত।",
-          img: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          tag: "TARBIYAT & SCHOLARSHIP",
-          en: "Principled Intellect Meets Civic Responsibility.",
-          bn: "নৈতিক জ্ঞান ও নাগরিক দায়িত্বের সমন্বয়।",
-          subEn: "Study circles, research seminars, and ethical leadership for campus youth.",
-          subBn: "পাঠচক্র, গবেষণা সেমিনার ও নৈতিক নেতৃত্বের প্রশিক্ষণ।",
-          img: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          tag: "SOLIDARITY & SERVICE",
-          en: "Blood Drives, Admission Help Desks & Relief.",
-          bn: "রক্তদান, ভর্তি সহায়তা ডেস্ক ও সামাজিক সেবা।",
-          subEn: "Join our movement to build a dignified future for Bangladesh.",
-          subBn: "বাংলাদেশের মর্যাদাপূর্ণ আগামীর জন্য আমাদের আন্দোলনে যোগ দিন।",
-          img: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80"
-        }
-      ],
-      committee: [
-        { name: "Imran Hossain Nur", role: "Central President (2027)", uni: "ICAB Central Committee", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
-        { name: "Rajan Sikdar", role: "Central Vice President", uni: "ICAB Central Committee", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
-        { name: "Ibrahim Khalil", role: "Central Secretary General", uni: "ICAB Central Committee", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
-        { name: "Private Univ. Coordinator", role: "Wing Convener", uni: "icabprivate.org", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" }
-      ],
-      alumni: [
-        { name: "Engr. Ashraful Alam", batch: "2019 Cohort", role: "Policy & Tech Advisor", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" },
-        { name: "Dr. Farhana Yasmin", batch: "2018 Cohort", role: "Social Policy Researcher", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" },
-        { name: "Kamrul Chowdhury", batch: "2020 Cohort", role: "Community Foundation Lead", img: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=400&q=80" }
-      ],
-      events: [
-        { date: "2026-12-26", title: "Annual Campus Leadership Convention", venue: "Dhaka Central Hall" },
-        { date: "2026-12-30", title: "Tarbiyat & Ethics Seminar", venue: "Purana Paltan Auditorium" },
-        { date: "2027-01-10", title: "Student Book Fair & Dialogue", venue: "Dhanmondi Cultural Forum" }
-      ],
-      past: [
-        { title: "University Admission Help Desk", date: "Nov 2026", desc: "Student guidance desks supporting incoming applicants across private universities." },
-        { title: "Blood Grouping & Relief Dispatch", date: "Sep 2026", desc: "Blood grouping campaigns and emergency aid for affected communities." },
-        { title: "Tree Plantation Campaign", date: "Aug 2026", desc: "Campus greening initiatives led by student volunteers." }
-      ],
-      courses: [
-        { title: "Foundations of Tarbiyat & Ethics", duration: "6 Weeks", level: "Core Track", desc: "Character formation, accountability, and principled leadership." },
-        { title: "Islamic History & Civilization", duration: "5 Weeks", level: "Study Track", desc: "Classical scholarship, governance, and public service." },
-        { title: "Public Speaking & Policy Briefs", duration: "4 Weeks", level: "Media Track", desc: "Clear articulation, research synthesis, and advocacy." }
-      ],
-      books: [
-        { id: 1, title: "Path of Ilm & Insaaf", author: "ICAB Publications", price: 220, free: true, text: "Chapter I\n\nKnowledge without moral restraint loses direction. Our movement cultivates both intellectual rigor and sincerity of purpose." },
-        { id: 2, title: "Campus Stewardship Manual", author: "Research Cell", price: 300, free: true, text: "Introduction\n\nTrue organization serves students with transparency, patience, and courage in every campus assembly." },
-        { id: 3, title: "Chronicles of Student Movements", author: "Archive Wing", price: 380, free: false, text: "" },
-        { id: 4, title: "Study Circle Companion", author: "Editorial Board", price: 180, free: true, text: "Opening Note\n\nRead together, reflect honestly, and stand for justice without compromise." }
-      ],
-      members: [
-        { id: "ICAB-2026-001", pass: "icab1234", name: "Rayhan Ahmed", role: "Verified Member • Private University Wing", wallet: "BDT 2,500", fronts: 4, acts: ["Attended Leadership Convention", "Supported Library Fund", "Completed Tarbiyat Track"] }
-      ],
-      defaultDonations: [
-        { name: "Anonymous", amount: 1500, method: "bKash", date: "2026-12-19" },
-        { name: "Sajibur Rahman", amount: 800, method: "Nagad", date: "2026-12-17" },
-        { name: "Anonymous", amount: 500, method: "Bank", date: "2026-12-14" }
-      ]
-    };
+    "use strict";
 
-    let lang = 'en', slideIdx = 0, calY = 2026, calM = 11;
-    let donations = JSON.parse(localStorage.getItem('icab_campaign_don')) || campaignJSON.defaultDonations;
+    // Names below are separated by term and source type. Verify the latest official notice before deployment.
+    const wingCommittee = [
+      ["Nure Alam Siddiqui","President","University of Scholars"],
+      ["Khalid Hasan","Vice-President","Bangladesh University of Business and Technology (BUBT)"],
+      ["Shamim Matubbar","General Secretary","Dhaka International University"],
+      ["Enayet Bin Nasir","Organising Secretary","State University of Bangladesh"],
+      ["Yakub Ali","Training & Dawah Secretary","Stamford University Bangladesh"],
+      ["Kazi Muhammad Ruhin","Information & Research Secretary","Independent University, Bangladesh"],
+      ["Abu Said Asad","Finance & Welfare Secretary","Northern University Bangladesh"],
+      ["S. K. Sabbir","Higher Education & Career Secretary","North South University"],
+      ["Ashraful Islam","Publicity & Media Secretary","Daffodil International University"],
+      ["Ahsanul Haque Sohan","Publication & Office Secretary","Northern University Bangladesh"],
+      ["Albit Hasan","Law & Student Rights Secretary","Daffodil International University"],
+      ["Tasrifur Rahman","Sports & Study Circle Secretary","East West University"],
+      ["Abu Said","Student Welfare Secretary","Dhaka International University"],
+      ["Kamrul Islam","Literature & Culture Secretary","Presidency University"],
+      ["Sabbir Ahmad","Executive Member","European University of Bangladesh"],
+      ["Abdullah Ash Shakur","Executive Member","Ahsanullah University of Science and Technology"]
+    ];
+    const centralPortfolio = [
+      ["Nure Alam Siddiqui","Private Universities Secretary","Islami Chhatra Andolan Bangladesh · 2027 Central Committee"]
+    ];
 
-    function toggleLang() {
-      lang = lang === 'en' ? 'bn' : 'en';
-      document.body.classList.toggle('lang-bn', lang === 'bn');
-      document.getElementById('langBtn').textContent = lang === 'en' ? 'বাংলা' : 'EN';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (campaignJSON.i18n[lang][k]) el.textContent = campaignJSON.i18n[lang][k];
-      });
-      renderHero();
-    }
+    const committeeGrid = document.getElementById("committeeGrid");
+    const searchInput = document.getElementById("committeeSearch");
+    const typeSelect = document.getElementById("committeeType");
 
-    function renderHero() {
-      const s = campaignJSON.slides[slideIdx];
-      document.getElementById('heroStage').innerHTML = `
-        <div class="grid lg:grid-cols-12 gap-8 items-center w-full">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="text-xs font-bold tracking-widest text-goldBright uppercase">${s.tag}</div>
-            <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight">${lang === 'en' ? s.en : s.bn}</h1>
-            <p class="text-ivory/85 text-base sm:text-lg max-w-xl">${lang === 'en' ? s.subEn : s.subBn}</p>
-            <div class="flex flex-wrap gap-3 pt-2">
-              <a href="#join" class="px-6 py-3 rounded-lg bg-goldBright text-sanctuary font-extrabold uppercase text-sm hover:bg-goldLeaf transition">${campaignJSON.i18n[lang].topJoin}</a>
-              <a href="#donate" class="px-6 py-3 rounded-lg bg-emeraldDeep border border-goldLeaf/60 text-ivory font-bold uppercase text-sm hover:bg-ivory hover:text-sanctuary transition">${campaignJSON.i18n[lang].topDonate}</a>
-            </div>
-          </div>
-          <div class="lg:col-span-5">
-            <img src="${s.img}" alt="${s.tag}" class="w-full h-64 sm:h-80 object-cover rounded-2xl border-2 border-goldLeaf shadow-2xl" />
-          </div>
-        </div>
-      `;
-      document.getElementById('heroDots').innerHTML = campaignJSON.slides.map((_, i) =>
-        `<button onclick="slideIdx=${i};renderHero()" class="h-2.5 rounded-full ${i===slideIdx?'w-9 bg-goldBright':'w-2.5 bg-ivory/40'} transition"></button>`
-      ).join('');
-    }
-    function nextSlide(){ slideIdx=(slideIdx+1)%campaignJSON.slides.length; renderHero(); }
-    function prevSlide(){ slideIdx=(slideIdx-1+campaignJSON.slides.length)%campaignJSON.slides.length; renderHero(); }
-    setInterval(nextSlide, 6500);
-
-    function renderSections() {
-      document.getElementById('committeeGrid').innerHTML = campaignJSON.committee.map(m => `
-        <div class="arch-card rounded-2xl overflow-hidden">
-          <img src="${m.img}" alt="${m.name}" class="w-full h-56 object-cover" />
-          <div class="p-4">
-            <div class="text-[11px] font-bold uppercase text-emeraldDeep">${m.role}</div>
-            <div class="font-serif text-xl font-bold text-sanctuary mt-0.5">${m.name}</div>
-            <div class="text-xs text-charcoal/70">${m.uni}</div>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('alumniGrid').innerHTML = campaignJSON.alumni.map(a => `
-        <div class="arch-card-gold rounded-2xl p-4 flex items-center gap-4">
-          <img src="${a.img}" alt="${a.name}" class="w-20 h-20 rounded-xl object-cover border border-goldLeaf shrink-0" />
-          <div>
-            <div class="text-xs font-bold uppercase text-goldLeaf">${a.batch}</div>
-            <div class="font-serif text-lg font-bold text-sanctuary">${a.name}</div>
-            <div class="text-xs text-charcoal/75">${a.role}</div>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('pastGrid').innerHTML = campaignJSON.past.map(p => `
-        <div class="arch-card rounded-2xl p-5">
-          <div class="text-xs font-bold uppercase text-emeraldDeep">${p.date}</div>
-          <h3 class="font-serif text-xl font-bold text-sanctuary mt-1">${p.title}</h3>
-          <p class="text-sm text-charcoal/80 mt-2">${p.desc}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('coursesGrid').innerHTML = campaignJSON.courses.map(c => `
-        <div class="arch-card-gold rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between text-xs font-bold uppercase text-emeraldDeep mb-2">
-              <span>${c.level}</span><span>${c.duration}</span>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-sanctuary">${c.title}</h3>
-            <p class="text-sm text-charcoal/80 mt-2">${c.desc}</p>
-          </div>
-          <a href="#join" class="mt-4 inline-block text-center py-2 rounded-lg bg-sanctuary text-goldBright font-bold text-xs uppercase hover:bg-emeraldDeep transition">Enroll in Track</a>
-        </div>
-      `).join('');
-
-      document.getElementById('libraryGrid').innerHTML = campaignJSON.books.map(b => `
-        <div class="arch-card rounded-2xl p-4 flex flex-col justify-between">
-          <div>
-            <div class="bg-sanctuary text-ivory rounded-xl border border-goldLeaf/60 p-4 mb-3">
-              <div class="text-xs font-bold text-goldBright">BDT ${b.price}</div>
-              <div class="font-serif text-lg font-bold mt-1 leading-snug">${b.title}</div>
-            </div>
-            <div class="text-xs font-semibold text-charcoal/70">${b.author}</div>
-          </div>
-          <div class="flex gap-2 mt-4">
-            ${b.free ? `<button onclick="openReader(${b.id})" class="flex-1 py-2 rounded-lg border border-sanctuary bg-sand font-bold text-xs uppercase">Read Free</button>` : ''}
-            <button onclick="openOrder(${b.id})" class="flex-1 py-2 rounded-lg bg-goldBright text-sanctuary font-extrabold text-xs uppercase">Order</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderCal() {
-      const names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-      document.getElementById('calLabel').textContent = `${names[calM]} ${calY}`;
-      const first = new Date(calY, calM, 1).getDay();
-      const total = new Date(calY, calM + 1, 0).getDate();
-      let out = '';
-      for (let i = 0; i < first; i++) out += '<div></div>';
-      for (let d = 1; d <= total; d++) {
-        const iso = `${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-        const hit = campaignJSON.events.some(e => e.date === iso);
-        out += `<div class="h-10 flex items-center justify-center rounded-lg border font-semibold ${hit ? 'bg-sanctuary text-goldBright border-goldLeaf font-bold' : 'bg-white border-slate-200'}">${d}</div>`;
+    function initials(name){return name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();}
+    function renderCommittee(){
+      const q = searchInput.value.trim().toLowerCase();
+      const type = typeSelect.value;
+      const entries = [
+        ...(type === "central" || type === "all" ? centralPortfolio.map(x=>({...{name:x[0],role:x[1],institution:x[2]},kind:"central",term:"2027 Central"})) : []),
+        ...(type === "wing" || type === "all" ? wingCommittee.map(x=>({...{name:x[0],role:x[1],institution:x[2]},kind:"wing",term:"2025–26 Wing"})) : [])
+      ].filter(p => [p.name,p.role,p.institution,p.term].join(" ").toLowerCase().includes(q));
+      committeeGrid.innerHTML = "";
+      if(!entries.length){
+        committeeGrid.innerHTML = '<div class="event-empty" style="grid-column:1/-1">No matching committee records.</div>'; return;
       }
-      document.getElementById('calGrid').innerHTML = out;
-      document.getElementById('upcomingList').innerHTML = campaignJSON.events.map(e => `
-        <div class="p-3.5 rounded-xl bg-ivory border border-goldLeaf/50">
-          <div class="text-xs font-bold text-emeraldDeep">${e.date}</div>
-          <div class="font-serif font-bold text-base text-sanctuary">${e.title}</div>
-          <div class="text-xs text-charcoal/70">${e.venue}</div>
-        </div>
-      `).join('');
+      entries.forEach(p=>{
+        const card=document.createElement("article");card.className="person";
+        const initial=document.createElement("div");initial.className="initial";initial.textContent=initials(p.name);
+        const role=document.createElement("div");role.className="role";role.textContent=p.role;
+        const name=document.createElement("h3");name.textContent=p.name;
+        const inst=document.createElement("p");inst.textContent=p.institution;
+        const tag=document.createElement("span");tag.className="tag";tag.textContent=p.term+" · media/official record";
+        card.append(initial,role,name,inst,tag);committeeGrid.append(card);
+      });
     }
-    function changeMonth(d){ calM+=d; if(calM>11){calM=0;calY++;} if(calM<0){calM=11;calY--;} renderCal(); }
+    searchInput.addEventListener("input",renderCommittee);
+    typeSelect.addEventListener("change",renderCommittee);
+    renderCommittee();
 
-    function renderDonations() {
-      document.getElementById('donCount').textContent = `${donations.length} entries`;
-      document.getElementById('donBody').innerHTML = donations.map(d => `
-        <tr>
-          <td class="px-3 py-2.5 font-semibold">${d.name}</td>
-          <td class="px-3 py-2.5 font-bold text-emeraldDeep">${d.amount}</td>
-          <td class="px-3 py-2.5">${d.method}</td>
-          <td class="px-3 py-2.5 text-xs text-charcoal/60">${d.date}</td>
-        </tr>
-      `).join('');
+    // No future events are fabricated. Add an event only after its details are officially confirmed.
+    const confirmedEvents = [];
+    const eventList = document.getElementById("eventList");
+    function renderEvents(){
+      if(!confirmedEvents.length){
+        eventList.innerHTML='<div class="event-empty" style="grid-column:1/-1">No upcoming events have been published here. Please check the central organization’s official announcements.</div>';
+        return;
+      }
+      confirmedEvents.forEach(e=>{
+        const article=document.createElement("article");article.className="event";
+        const time=document.createElement("time");time.textContent=e.date;
+        const title=document.createElement("h3");title.textContent=e.title;
+        const venue=document.createElement("p");venue.className="muted";venue.textContent=e.venue;
+        article.append(time,title,venue);eventList.append(article);
+      });
     }
-    function toggleAnon(){ document.getElementById('donIdentity').classList.toggle('hidden', document.getElementById('donAnon').checked); }
-    function submitDonation(e) {
+    renderEvents();
+
+    // Language toggle: translates authored content using data-en/data-bn attributes.
+    let currentLanguage="en";
+    const languageToggle=document.getElementById("languageToggle");
+    function setLanguage(language){
+      currentLanguage=language;
+      document.body.classList.toggle("bn",language==="bn");
+      document.documentElement.lang=language;
+      document.querySelectorAll("[data-en][data-bn]").forEach(el=>{
+        const value=el.dataset[language];
+        if(value!==undefined) el.textContent=value;
+      });
+      languageToggle.textContent=language==="en"?"বাংলা":"English";
+      try{localStorage.setItem("icab-site-language",language);}catch(e){}
+    }
+    languageToggle.addEventListener("click",()=>setLanguage(currentLanguage==="en"?"bn":"en"));
+    try{const saved=localStorage.getItem("icab-site-language");if(saved==="bn")setLanguage("bn");}catch(e){}
+
+    // Mobile navigation.
+    const menuToggle=document.getElementById("menuToggle");
+    const mainNav=document.getElementById("mainNav");
+    menuToggle.addEventListener("click",()=>{
+      const open=mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded",String(open));
+    });
+    mainNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+      mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");
+    }));
+    document.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){document.getElementById("detailModal").classList.remove("open");mainNav.classList.remove("open");}
+    });
+
+    // Contact form intentionally uses the visitor's email app; no fake backend or silent data collection.
+    document.getElementById("contactForm").addEventListener("submit",e=>{
       e.preventDefault();
-      const anon = document.getElementById('donAnon').checked;
-      const amt = Number(document.getElementById('donAmt').value);
-      const method = document.getElementById('donMethod').value;
-      const name = anon ? "Anonymous" : (document.getElementById('donName').value.trim() || "Supporter");
-      donations.unshift({ name, amount: amt, method, date: new Date().toISOString().split('T')[0] });
-      localStorage.setItem('icab_campaign_don', JSON.stringify(donations));
-      renderDonations();
-      e.target.reset(); toggleAnon();
-      const m = document.getElementById('donMsg');
-      m.textContent = "Contribution logged in the ledger.";
-      m.classList.remove('hidden');
-    }
+      const name=document.getElementById("contactName").value.trim();
+      const email=document.getElementById("contactEmail").value.trim();
+      const topic=document.getElementById("contactTopic").value;
+      const message=document.getElementById("contactMessage").value.trim();
+      const subject=encodeURIComponent("Website enquiry: "+topic);
+      const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nSubject: "+topic+"\n\n"+message);
+      // This inbox was supplied in the original website draft; verify ownership before publishing.
+      window.location.href="mailto:icabprivate@gmail.com?subject="+subject+"&body="+body;
+      showToast(currentLanguage==="en"?"Your email application should open with the enquiry.":"আপনার ইমেইল অ্যাপে বার্তাটি প্রস্তুত হওয়ার কথা।");
+    });
 
-    function openModal(id){ document.getElementById(id).classList.remove('hidden'); }
-    function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
-    function loginMember(e){
-      e.preventDefault();
-      const m = campaignJSON.members.find(x => x.id === document.getElementById('memId').value.trim() && x.pass === document.getElementById('memPass').value.trim());
-      if(!m){ const err=document.getElementById('memErr'); err.textContent="Invalid credentials."; err.classList.remove('hidden'); return; }
-      closeModal('loginModal');
-      document.getElementById('dName').textContent = m.name;
-      document.getElementById('dRole').textContent = m.role;
-      document.getElementById('dWallet').textContent = m.wallet;
-      document.getElementById('dFronts').textContent = m.fronts;
-      document.getElementById('dActs').innerHTML = m.acts.map(a => `<div class="p-3 rounded-lg bg-ivory border border-goldLeaf/40 font-medium">${a}</div>`).join('');
-      openModal('dashModal');
+    function showToast(message){
+      const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
+      window.clearTimeout(showToast.timer);showToast.timer=window.setTimeout(()=>toast.classList.remove("show"),3200);
     }
-    function openReader(id){
-      const b = campaignJSON.books.find(x => x.id === id);
-      document.getElementById('rTitle').textContent = b.title;
-      document.getElementById('rAuthor').textContent = b.author;
-      document.getElementById('rBody').textContent = b.text;
-      openModal('readerModal');
-    }
-    function openOrder(id){
-      const b = campaignJSON.books.find(x => x.id === id);
-      document.getElementById('oBook').textContent = `${b.title} — BDT ${b.price}`;
-      document.getElementById('oMsg').classList.add('hidden');
-      openModal('orderModal');
-    }
-    function placeOrder(e){ e.preventDefault(); document.getElementById('oMsg').classList.remove('hidden'); e.target.reset(); }
+    document.getElementById("year").textContent=new Date().getFullYear();
 
-    renderHero(); renderSections(); renderCal(); renderDonations();
+    // Sources and data notes are accessible from the committee section.
+    const modal=document.getElementById("detailModal");
+    document.getElementById("modalClose").addEventListener("click",()=>modal.classList.remove("open"));
+    modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open");});
   </script>
 </body>
 </html>
