@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel | icabprivate.org</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--red:#c81e2d;--gold:#eab308;--bg:#f4f1eb;--line:#e2ddd5}
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,sans-serif;background:var(--bg);color:var(--ink)}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 12px 35px rgba(15,23,42,.08)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:11px;font-weight:800;text-transform:uppercase;color:#475569}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:800;font-size:12px;cursor:pointer}
+.btn-red{background:var(--red);color:#fff}.btn-gold{background:var(--gold);color:#171717}.btn-light{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.topbar{background:var(--ink);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.wrap{max-width:1160px;margin:auto;padding:24px 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer}
+.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+.thumb{width:36px;height:36px;border-radius:6px;object-fit:cover}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="loginWrap">
+  <div class="card" style="width:min(420px,100%)">
+    <h2 style="margin:0 0 6px">icabprivate.org Admin</h2>
+    <p style="font-size:12px;color:#64748b;margin:0 0 18px">Sign in to manage logo, content, committee, members, fees, donations and JSON.</p>
+    <form id="adminLoginForm">
+      <div class="field"><label>Admin Email</label><input id="em" type="email" required placeholder="icabprivate@gmail.com"></div>
+      <div class="field"><label>Password</label><input id="pw" type="password" required></div>
+      <button class="btn btn-red" style="width:100%">Login to Admin Dashboard</button>
+    </form>
+  </div>
+</div>
+
+<div id="adminApp" style="display:none">
+  <div class="topbar">
+    <div><b>ICAB PRIVATE · ADMIN CONTROL PANEL</b></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="downloadJSON()">Download data.json</button>
+      <a class="btn btn-light" href="index.html">View Website ↗</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <button class="active" data-t="site">Site &amp; Logo</button>
+      <button data-t="committee">Committee</button>
+      <button data-t="alumni">Alumni</button>
+      <button data-t="events">Events</button>
+      <button data-t="courses">Courses</button>
+      <button data-t="library">Library</button>
+      <button data-t="members">Members &amp; Fees</button>
+      <button data-t="requests">Join Requests</button>
+      <button data-t="donations">Donations</button>
+      <button data-t="json">JSON DB</button>
+    </div>
+
+    <div class="panel active" id="p-site"><div class="card">
+      <h3 style="margin-top:0">Site Settings &amp; Logo Upload</h3>
+      <form id="fSite" class="grid">
+        <div class="field"><label>Website Name</label><input id="sName"></div>
+        <div class="field"><label>Brand Title</label><input id="sBrand"></div>
+        <div class="field"><label>Email</label><input id="sEmail"></div>
+        <div class="field"><label>Formspree URL</label><input id="sFormspree"></div>
+        <div class="field full"><label>Upload Website Logo</label><input type="file" id="sLogoFile" accept="image/*"></div>
+        <div class="field full"><label>Hero Headline</label><input id="sHeroTitle"></div>
+        <div class="field full"><label>Hero Subtitle</label><textarea id="sHeroSub"></textarea></div>
+        <div class="field full"><label>About 1</label><textarea id="sAbout1"></textarea></div>
+        <div class="field full"><label>About 2</label><textarea id="sAbout2"></textarea></div>
+        <div class="full"><button class="btn btn-red">Save All Site Info &amp; Logo</button></div>
+      </form>
+    </div></div>
+
+    <div class="panel" id="p-committee">
+      <div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">Add Committee Member</h3>
+        <form id="fCom" class="grid">
+          <div class="field"><label>Name</label><input name="name" required></div>
+          <div class="field"><label>Role</label><input name="role" required></div>
+          <div class="field"><label>University</label><input name="university"></div>
+          <div class="field"><label>Upload Picture</label><input type="file" id="cFile" accept="image/*"></div>
+          <div class="full"><button class="btn btn-red">Add Member</button></div>
+        </form>
+      </div>
+      <div class="card"><table id="tCom"></table></div>
+    </div>
+
+    <div class="panel" id="p-alumni">
+      <div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">Add Alumni</h3>
+        <form id="fAlu" class="grid">
+          <div class="field"><label>Name</label><input name="name" required></div>
+          <div class="field"><label>Batch</label><input name="batch"></div>
+          <div class="field"><label>Role</label><input name="role"></div>
+          <div class="field"><label>Upload Picture</label><input type="file" id="aFile" accept="image/*"></div>
+          <div class="full"><button class="btn btn-red">Add Alumni</button></div>
+        </form>
+      </div>
+      <div class="card"><table id="tAlu"></table></div>
+    </div>
+
+    <div class="panel" id="p-events">
+      <div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">Add Event</h3>
+        <form id="fEvt" class="grid">
+          <div class="field"><label>Date</label><input name="date" type="date" required></div>
+          <div class="field"><label>Type</label><select name="type"><option>Upcoming</option><option>Past</option></select></div>
+          <div class="field"><label>Title</label><input name="title" required></div>
+          <div class="field"><label>Place</label><input name="place" required></div>
+          <div class="field full"><label>Details</label><textarea name="detail" required></textarea></div>
+          <div class="full"><button class="btn btn-red">Add Event</button></div>
+        </form>
+      </div>
+      <div class="card"><table id="tEvt"></table></div>
+    </div>
+
+    <div class="panel" id="p-courses">
+      <div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">Add Course</h3>
+        <form id="fCou" class="grid">
+          <div class="field"><label>Title</label><input name="title" required></div>
+          <div class="field"><label>Duration</label><input name="duration"></div>
+          <div class="field full"><label>Description</label><textarea name="description" required></textarea></div>
+          <div class="full"><button class="btn btn-red">Add Course</button></div>
+        </form>
+      </div>
+      <div class="card"><table id="tCou"></table></div>
+    </div>
+
+    <div class="panel" id="p-library">
+      <div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">Add Book</h3>
+        <form id="fBok" class="grid">
+          <div class="field"><label>Title</label><input name="title" required></div>
+          <div class="field"><label>Price</label><input name="price" type="number" value="250"></div>
+          <div class="field"><label>Free Read?</label><select name="freeRead"><option value="true">Yes</option><option value="false">No</option></select></div>
+          <div class="field full"><label>Preview Text</label><textarea name="preview"></textarea></div>
+          <div class="full"><button class="btn btn-red">Add Book</button></div>
+        </form>
+      </div>
+      <div class="card"><table id="tBok"></table></div>
+    </div>
+
+    <div class="panel" id="p-members">
+      <div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">Create / Update Member ID &amp; Fee</h3>
+        <form id="fMem" class="grid">
+          <div class="field"><label>Member ID</label><input name="id" required></div>
+          <div class="field"><label>Password</label><input name="password" required></div>
+          <div class="field"><label>Name</label><input name="name" required></div>
+          <div class="field"><label>Wallet (BDT)</label><input name="wallet" type="number" value="0"></div>
+          <div class="field"><label>Fee Status</label><select name="feeStatus"><option>Exempt (Free)</option><option>Paid</option><option>Due</option></select></div>
+          <div class="field"><label>Fee Amount</label><input name="feeAmount" type="number" value="0"></div>
+          <div class="full"><button class="btn btn-red">Save Member</button></div>
+        </form>
+      </div>
+      <div class="card"><table id="tMem"></table></div>
+    </div>
+
+    <div class="panel" id="p-requests"><div class="card"><h3 style="margin-top:0">Joining Requests</h3><table id="tReq"></table></div></div>
+    <div class="panel" id="p-donations"><div class="card"><h3 style="margin-top:0">Donations</h3><table id="tDon"></table></div></div>
+
+    <div class="panel" id="p-json"><div class="card">
+      <h3 style="margin-top:0">Raw JSON Database</h3>
+      <textarea id="jsonBox" style="width:100%;height:340px;font-family:monospace;font-size:11px;padding:12px;background:#0f172a;color:#e2e8f0;border-radius:10px"></textarea>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="btn btn-red" onclick="applyJSON()">Save JSON</button>
+        <button class="btn btn-gold" onclick="downloadJSON()">Export data.json</button>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<script>
+const DB_KEY = "icabprivate_json_db_v3";
+const ADMIN_EMAIL = "icabprivate@gmail.com";
+const ADMIN_PASS = "abc&admin123";
+let db = null;
+
+async function loadDB(){
+  const saved = localStorage.getItem(DB_KEY);
+  if(saved){ db = JSON.parse(saved); }
+  else{
+    try{ const r=await fetch("data.json"); db=await r.json(); }catch(e){ db={"site": {"name": "icabprivate.org", "brandTitle": "ICAB PRIVATE", "brandSub": "Private University Wing", "email": "icabprivate@gmail.com", "formspree": "https://formspree.io/f/YOUR_FORMSPREE_ID", "logo": "", "heroEyebrow": "Knowledge \u00b7 Character \u00b7 Service", "heroTitle": "Taking <em>Bangladesh</em><br>Forward.", "heroSubtitle": "A platform for private university students to learn, connect, contribute and take part in constructive campus life across Bangladesh.", "heroNote": "PRIVATE UNIVERSITY WING \u00b7 ISLAMI CHHATRA ANDOLAN BANGLADESH", "aboutText1": "The Private University Wing of Islami Chhatra Andolan Bangladesh connects students across private universities through educational initiatives, campus engagement, personal development and student-centred activities.", "aboutText2": "This website is the wing's digital hub bringing together leadership information, programmes, learning opportunities, publications and member services."}, "outlooks": [{"tag": "A shared future", "title": "A generation ready to take responsibility.", "text": "Student life is the time to develop knowledge, integrity, leadership and a lasting sense of responsibility towards society.", "quote": "\u201cA better Bangladesh begins with responsible people and meaningful action.\u201d", "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=85"}, {"tag": "Learning together", "title": "Curiosity is the beginning of progress.", "text": "A strong learning culture grows through reading, research, respectful discussion and exchange of ideas across campuses.", "quote": "\u201cLearn deeply. Think clearly. Contribute meaningfully.\u201d", "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85"}, {"tag": "Service in action", "title": "Small acts can shape a stronger society.", "text": "From student welfare to community initiatives, constructive participation connects knowledge with real-world responsibility.", "quote": "\u201cThe future is built by what we do together today.\u201d", "image": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1100&q=85"}], "committee": [{"id": 1, "name": "Committee Member 1", "role": "President", "university": "Private University Wing", "photo": ""}, {"id": 2, "name": "Committee Member 2", "role": "General Secretary", "university": "Private University Wing", "photo": ""}], "alumni": [{"id": 1, "name": "Alumni Member 1", "batch": "2020\u20132024", "university": "Dhaka", "role": "Former Coordinator", "photo": ""}], "events": [{"id": 1, "date": "2026-12-28", "type": "Upcoming", "title": "Winter Study Circle & Orientation", "place": "Dhaka Campus Hub", "detail": "Interactive learning session and welcome programme for new private university students.", "image": ""}, {"id": 2, "date": "2026-07-18", "type": "Past", "title": "Campus Tree-Planting Programme", "place": "DIU Central Field", "detail": "Tree-planting initiative organised for Private University Resistance Day.", "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"}, {"id": 3, "date": "2026-09-04", "type": "Past", "title": "Run-35 Marathon", "place": "Aftabnagar, Dhaka", "detail": "Marathon organised by the Private University Wing for the 35th founding anniversary.", "image": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80"}], "courses": [{"id": 1, "title": "Leadership & Organisation", "duration": "6 Weeks \u00b7 Hybrid", "description": "Foundations of teamwork, communication, planning and constructive campus leadership."}, {"id": 2, "title": "Research & Critical Thinking", "duration": "4 Weeks \u00b7 Online", "description": "Research methods, source evaluation, analytical reading and evidence-based writing."}, {"id": 3, "title": "Career & Digital Skills", "duration": "5 Weeks \u00b7 Online", "description": "Practical CV preparation, professional communication and essential digital literacy."}], "books": [{"id": 1, "title": "Bangladesh Studies Collection", "author": "ICAB Research Desk", "price": 280, "freeRead": true, "style": "", "label": "\u0987\u09a4\u09bf\u09b9\u09be\u09b8 \u0993 \u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6", "preview": "Free preview excerpt: Understanding the historical roots, civic institutions and student contributions shaping Bangladesh."}, {"id": 2, "title": "Knowledge & Thought Series", "author": "Editorial Board", "price": 220, "freeRead": true, "style": "red", "label": "\u099c\u09cd\u099e\u09be\u09a8 \u0993 \u099a\u09bf\u09a8\u09cd\u09a4\u09be", "preview": "Free preview excerpt: Cultivating disciplined reading habits, reflection and ethical reasoning in university life."}, {"id": 3, "title": "Ethics & Leadership", "author": "Wing Publication", "price": 300, "freeRead": false, "style": "gold", "label": "\u09a8\u09c8\u09a4\u09bf\u0995\u09a4\u09be \u0993 \u09a8\u09c7\u09a4\u09c3\u09a4\u09cd\u09ac", "preview": ""}, {"id": 4, "title": "Literature & Culture Shelf", "author": "Curated Anthology", "price": 260, "freeRead": true, "style": "red", "label": "\u09b8\u09be\u09b9\u09bf\u09a4\u09cd\u09af \u0993 \u09b8\u0982\u09b8\u09cd\u0995\u09c3\u09a4\u09bf", "preview": "Free preview excerpt: Selected essays and reflections exploring heritage, youth and culture."}], "members": [{"id": "ICAB-2026-001", "password": "member123", "name": "Demo Member", "university": "UIU", "role": "Executive Member", "wallet": 500, "progress": 60, "feeStatus": "Paid", "feeAmount": 200, "activities": [{"title": "Run-35 Marathon", "date": "2026-09-04"}, {"title": "Study Circle #12", "date": "2026-10-15"}]}], "joinRequests": [], "donations": []}; }
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+  }
+}
+function save(){ localStorage.setItem(DB_KEY, JSON.stringify(db)); render(); }
+function fileToDataURL(file){return new Promise(r=>{if(!file)return r("");const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file);})}
+
+document.getElementById("adminLoginForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(document.getElementById("em").value.trim().toLowerCase()!==ADMIN_EMAIL || document.getElementById("pw").value!==ADMIN_PASS)
+    return alert("Invalid admin credentials.");
+  await loadDB();
+  document.getElementById("loginWrap").style.display="none";
+  document.getElementById("adminApp").style.display="block";
+  render();
+};
+
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  document.getElementById("p-"+b.dataset.t).classList.add("active");
+});
+
+function render(){
+  document.getElementById("sName").value=db.site.name;
+  document.getElementById("sBrand").value=db.site.brandTitle;
+  document.getElementById("sEmail").value=db.site.email;
+  document.getElementById("sFormspree").value=db.site.formspree;
+  document.getElementById("sHeroTitle").value=db.site.heroTitle;
+  document.getElementById("sHeroSub").value=db.site.heroSubtitle;
+  document.getElementById("sAbout1").value=db.site.aboutText1;
+  document.getElementById("sAbout2").value=db.site.aboutText2;
+
+  document.getElementById("tCom").innerHTML="<tr><th>Pic</th><th>Name</th><th>Role</th><th></th></tr>"+db.committee.map((m,i)=>`<tr><td>${m.photo?`<img class="thumb" src="${m.photo}">`:"—"}</td><td>${m.name}</td><td>${m.role}</td><td><button onclick="db.committee.splice(${i},1);save()">Delete</button></td></tr>`).join("");
+  document.getElementById("tAlu").innerHTML="<tr><th>Pic</th><th>Name</th><th>Batch</th><th></th></tr>"+db.alumni.map((a,i)=>`<tr><td>${a.photo?`<img class="thumb" src="${a.photo}">`:"—"}</td><td>${a.name}</td><td>${a.batch}</td><td><button onclick="db.alumni.splice(${i},1);save()">Delete</button></td></tr>`).join("");
+  document.getElementById("tEvt").innerHTML="<tr><th>Date</th><th>Type</th><th>Title</th><th></th></tr>"+db.events.map((e,i)=>`<tr><td>${e.date}</td><td>${e.type}</td><td>${e.title}</td><td><button onclick="db.events.splice(${i},1);save()">Delete</button></td></tr>`).join("");
+  document.getElementById("tCou").innerHTML="<tr><th>Title</th><th>Duration</th><th></th></tr>"+db.courses.map((c,i)=>`<tr><td>${c.title}</td><td>${c.duration}</td><td><button onclick="db.courses.splice(${i},1);save()">Delete</button></td></tr>`).join("");
+  document.getElementById("tBok").innerHTML="<tr><th>Title</th><th>Price</th><th></th></tr>"+db.books.map((b,i)=>`<tr><td>${b.title}</td><td>৳${b.price}</td><td><button onclick="db.books.splice(${i},1);save()">Delete</button></td></tr>`).join("");
+  document.getElementById("tMem").innerHTML="<tr><th>ID</th><th>Name</th><th>Fee</th><th></th></tr>"+db.members.map((m,i)=>`<tr><td>${m.id}</td><td>${m.name}</td><td>${m.feeStatus} (৳${m.feeAmount||0})</td><td><button onclick="db.members.splice(${i},1);save()">Delete</button></td></tr>`).join("");
+  document.getElementById("tReq").innerHTML="<tr><th>Date</th><th>Name</th><th>Phone</th><th>University</th></tr>"+db.joinRequests.map(r=>`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.phone}</td><td>${r.university}</td></tr>`).join("");
+  document.getElementById("tDon").innerHTML="<tr><th>Date</th><th>Donor</th><th>Amount</th><th>Method</th></tr>"+db.donations.map(d=>`<tr><td>${d.date}</td><td>${d.name}</td><td>৳${d.amount}</td><td>${d.method}</td></tr>`).join("");
+  document.getElementById("jsonBox").value=JSON.stringify(db,null,2);
+}
+
+document.getElementById("fSite").onsubmit=async e=>{
+  e.preventDefault();
+  db.site.name=document.getElementById("sName").value;
+  db.site.brandTitle=document.getElementById("sBrand").value;
+  db.site.email=document.getElementById("sEmail").value;
+  db.site.formspree=document.getElementById("sFormspree").value;
+  db.site.heroTitle=document.getElementById("sHeroTitle").value;
+  db.site.heroSubtitle=document.getElementById("sHeroSub").value;
+  db.site.aboutText1=document.getElementById("sAbout1").value;
+  db.site.aboutText2=document.getElementById("sAbout2").value;
+  const f=document.getElementById("sLogoFile").files[0];
+  if(f)db.site.logo=await fileToDataURL(f);
+  save();alert("Site info & logo saved!");
+};
+document.getElementById("fCom").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.currentTarget);db.committee.push({id:Date.now(),name:fd.get("name"),role:fd.get("role"),university:fd.get("university"),photo:await fileToDataURL(document.getElementById("cFile").files[0])});save();e.currentTarget.reset();};
+document.getElementById("fAlu").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.currentTarget);db.alumni.push({id:Date.now(),name:fd.get("name"),batch:fd.get("batch"),role:fd.get("role"),photo:await fileToDataURL(document.getElementById("aFile").files[0])});save();e.currentTarget.reset();};
+document.getElementById("fEvt").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.currentTarget);db.events.push({id:Date.now(),date:fd.get("date"),type:fd.get("type"),title:fd.get("title"),place:fd.get("place"),detail:fd.get("detail")});save();e.currentTarget.reset();};
+document.getElementById("fCou").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.currentTarget);db.courses.push({id:Date.now(),title:fd.get("title"),duration:fd.get("duration"),description:fd.get("description")});save();e.currentTarget.reset();};
+document.getElementById("fBok").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.currentTarget);db.books.push({id:Date.now(),title:fd.get("title"),price:Number(fd.get("price")),freeRead:fd.get("freeRead")==="true",preview:fd.get("preview"),style:"red",label:fd.get("title")});save();e.currentTarget.reset();};
+document.getElementById("fMem").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.currentTarget);db.members.push({id:fd.get("id"),password:fd.get("password"),name:fd.get("name"),wallet:Number(fd.get("wallet")),feeStatus:fd.get("feeStatus"),feeAmount:Number(fd.get("feeAmount")),activities:[]});save();e.currentTarget.reset();};
+
+function applyJSON(){try{db=JSON.parse(document.getElementById("jsonBox").value);save();alert("JSON updated!")}catch(err){alert("Invalid JSON")}}
+function downloadJSON(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.download="data.json";a.click();}
+</script>
+</body>
+</html>
