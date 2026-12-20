@@ -3,35 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>icabprivate.org | Taking Bangladesh Forward</title>
+  <title>icabprivate.org | Private University Wing — Islami Chhatra Andolan Bangladesh</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            ink: '#12132b',
-            indigoCraft: '#23266b',
-            terracotta: '#b84a27',
-            alta: '#c83e2b',
-            marigold: '#e59a1c',
-            parchment: '#f6efe4',
-            clay: '#efe3d0'
+            sanctuary: '#0c2b22',
+            emeraldDeep: '#134234',
+            goldLeaf: '#c9972c',
+            goldBright: '#e3b54b',
+            ivory: '#f7f4ec',
+            sand: '#ebe4d5',
+            charcoal: '#14201c'
           },
           fontFamily: {
-            display: ['"Syne"', '"Hind Siliguri"', 'sans-serif'],
-            sans: ['"Space Grotesk"', '"Hind Siliguri"', 'sans-serif'],
-            bn: ['"Hind Siliguri"', '"Space Grotesk"', 'sans-serif']
+            serif: ['"Cormorant Garamond"', '"Hind Siliguri"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+            bn: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif']
           }
         }
       }
     };
   </script>
   <style>
-    /* Nakshi stitch & geometric alpona background (zero green, JSON-backed data) */
+    /* Preserved background layer */
     .craft-bg {
       background-color: #f6efe4;
       background-image:
@@ -41,145 +41,179 @@
       background-size: 80px 80px, 80px 80px, 96px 96px;
     }
 
-    .poster-card {
-      background: #fffdf9;
-      border: 2px solid #12132b;
-      box-shadow: 6px 6px 0px #b84a27;
+    .arch-card {
+      background: rgba(255, 253, 248, 0.96);
+      border: 1px solid rgba(201, 151, 44, 0.55);
+      border-top: 4px solid #134234;
+      box-shadow: 0 12px 30px -18px rgba(12, 43, 34, 0.35);
     }
 
-    .poster-card-indigo {
-      background: #fffdf9;
-      border: 2px solid #12132b;
-      box-shadow: 6px 6px 0px #23266b;
+    .arch-card-gold {
+      background: rgba(255, 253, 248, 0.96);
+      border: 1px solid rgba(19, 66, 52, 0.35);
+      border-top: 4px solid #c9972c;
+      box-shadow: 0 12px 30px -18px rgba(12, 43, 34, 0.3);
     }
 
-    .kantha-divider {
-      height: 10px;
-      background-image: repeating-linear-gradient(
-        90deg,
-        #12132b 0 12px,
-        transparent 12px 18px,
-        #b84a27 18px 30px,
-        transparent 30px 36px,
-        #e59a1c 36px 48px,
-        transparent 48px 54px
-      );
+    .gold-rule {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #c9972c 20%, #e3b54b 50%, #c9972c 80%, transparent);
     }
 
     body.lang-bn {
-      font-family: 'Hind Siliguri', 'Space Grotesk', sans-serif;
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
     }
   </style>
 </head>
-<body class="craft-bg text-ink antialiased selection:bg-marigold selection:text-ink">
+<body class="craft-bg text-charcoal antialiased selection:bg-goldBright selection:text-sanctuary">
 
-  <!-- Top Campaign Utility Bar (Donate & Join always visible) -->
-  <div class="bg-ink text-parchment border-b-2 border-terracotta sticky top-0 z-50">
+  <!-- Top Utility Bar (Donate & Join always visible) -->
+  <div class="bg-sanctuary text-ivory border-b border-goldLeaf/50 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex items-center gap-3">
-        <span class="font-display font-extrabold tracking-wider text-marigold uppercase">icabprivate.org</span>
-        <button id="langBtn" onclick="toggleLang()" class="px-2.5 py-1 border border-parchment/40 text-parchment hover:bg-parchment hover:text-ink font-bold transition">
+        <span class="font-serif font-bold tracking-wider text-goldBright text-base">icabprivate.org</span>
+        <button id="langBtn" onclick="toggleLang()" class="px-2.5 py-1 rounded border border-goldLeaf/50 text-ivory hover:bg-goldLeaf hover:text-sanctuary font-semibold transition">
           বাংলা
         </button>
       </div>
       <div class="flex items-center gap-2">
-        <a href="#donate" class="px-3 py-1.5 bg-marigold text-ink font-extrabold uppercase tracking-wide hover:bg-amber-400 transition" data-i18n="topDonate">Donate</a>
-        <a href="#join" class="px-3 py-1.5 bg-alta text-white font-extrabold uppercase tracking-wide hover:bg-terracotta transition" data-i18n="topJoin">Join Our Movement</a>
-        <button onclick="openModal('loginModal')" class="px-3 py-1.5 border border-parchment/60 text-parchment hover:border-marigold hover:text-marigold font-bold transition" data-i18n="topLogin">Member Login</button>
+        <a href="#donate" class="px-3 py-1.5 rounded bg-goldBright text-sanctuary font-extrabold uppercase tracking-wide hover:bg-goldLeaf transition" data-i18n="topDonate">Donate</a>
+        <a href="#join" class="px-3 py-1.5 rounded bg-emeraldDeep border border-goldLeaf/60 text-ivory font-extrabold uppercase tracking-wide hover:bg-ivory hover:text-sanctuary transition" data-i18n="topJoin">Join Our Movement</a>
+        <button onclick="openModal('loginModal')" class="px-3 py-1.5 rounded border border-ivory/40 text-ivory hover:border-goldBright hover:text-goldBright font-semibold transition" data-i18n="topLogin">Member Login</button>
       </div>
     </div>
   </div>
 
-  <!-- Campaign Header -->
-  <header class="bg-parchment/95 backdrop-blur border-b-2 border-ink sticky top-12 z-40">
+  <!-- Navigation Header with Custom Emblem Logo -->
+  <header class="bg-ivory/95 backdrop-blur border-b border-goldLeaf/40 sticky top-12 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#home" class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-alta text-white border-2 border-ink flex items-center justify-center font-display font-extrabold text-base shadow-[3px_3px_0_#12132b]">
-          IC
-        </div>
-        <div class="leading-none">
-          <div class="font-display font-extrabold text-sm sm:text-base uppercase tracking-tight text-ink" data-i18n="brandTitle">Private University Wing</div>
-          <div class="text-[11px] font-bold text-terracotta mt-0.5" data-i18n="brandSub">Islami Chhatra Andolan Bangladesh</div>
+        <!-- Vector Organizational Emblem -->
+        <svg class="w-11 h-11 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ICAB Private University Wing Emblem">
+          <circle cx="32" cy="32" r="30" fill="#0c2b22" stroke="#c9972c" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="24" stroke="#e3b54b" stroke-width="1" stroke-dasharray="3 2"/>
+          <path d="M32 13 L37 25 L50 26 L40 34 L43 47 L32 40 L21 47 L24 34 L14 26 L27 25 Z" fill="#e3b54b" fill-opacity="0.2" stroke="#e3b54b" stroke-width="1.5"/>
+          <path d="M22 44 C26 39, 30 39, 32 42 C34 39, 38 39, 42 44 L42 48 C38 44, 34 44, 32 47 C30 44, 26 44, 22 48 Z" fill="#e3b54b"/>
+          <text x="32" y="34" text-anchor="middle" fill="#f7f4ec" font-family="Georgia, serif" font-weight="bold" font-size="11">ICAB</text>
+        </svg>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-lg text-sanctuary" data-i18n="brandTitle">Private University Wing</div>
+          <div class="text-[11px] font-semibold text-emeraldDeep" data-i18n="brandSub">Islami Chhatra Andolan Bangladesh</div>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-5 text-xs font-extrabold uppercase tracking-wider text-ink">
-        <a href="#about" class="hover:text-alta transition" data-i18n="navAbout">Manifesto</a>
-        <a href="#committee" class="hover:text-alta transition" data-i18n="navCommittee">Committee</a>
-        <a href="#alumni" class="hover:text-alta transition" data-i18n="navAlumni">Alumni</a>
-        <a href="#upcoming" class="hover:text-alta transition" data-i18n="navUpcoming">Calendar</a>
-        <a href="#past" class="hover:text-alta transition" data-i18n="navPast">Dispatches</a>
-        <a href="#learn" class="hover:text-alta transition" data-i18n="navLearn">Learn With Us</a>
-        <a href="#library" class="hover:text-alta transition" data-i18n="navLibrary">Library</a>
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-bold uppercase tracking-wider text-charcoal">
+        <a href="#about" class="hover:text-emeraldDeep transition" data-i18n="navAbout">Manifesto</a>
+        <a href="#committee" class="hover:text-emeraldDeep transition" data-i18n="navCommittee">Committee</a>
+        <a href="#alumni" class="hover:text-emeraldDeep transition" data-i18n="navAlumni">Alumni</a>
+        <a href="#upcoming" class="hover:text-emeraldDeep transition" data-i18n="navUpcoming">Calendar</a>
+        <a href="#past" class="hover:text-emeraldDeep transition" data-i18n="navPast">Activities</a>
+        <a href="#learn" class="hover:text-emeraldDeep transition" data-i18n="navLearn">Learn With Us</a>
+        <a href="#library" class="hover:text-emeraldDeep transition" data-i18n="navLibrary">Library</a>
       </nav>
 
-      <button onclick="document.getElementById('mobileNav').classList.toggle('hidden')" class="lg:hidden px-3 py-1.5 border-2 border-ink font-extrabold text-xs uppercase">
+      <button onclick="document.getElementById('mobileNav').classList.toggle('hidden')" class="lg:hidden px-3 py-1.5 rounded border border-sanctuary font-bold text-xs uppercase">
         Menu
       </button>
     </div>
-    <div id="mobileNav" class="hidden lg:hidden bg-parchment border-t-2 border-ink px-4 py-3 space-y-2 text-xs font-extrabold uppercase">
+    <div id="mobileNav" class="hidden lg:hidden bg-ivory border-t border-goldLeaf/40 px-4 py-3 space-y-2 text-xs font-bold uppercase">
       <a href="#about" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navAbout">Manifesto</a>
       <a href="#committee" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navCommittee">Committee</a>
       <a href="#alumni" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navAlumni">Alumni</a>
       <a href="#upcoming" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navUpcoming">Calendar</a>
-      <a href="#past" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navPast">Dispatches</a>
+      <a href="#past" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navPast">Activities</a>
       <a href="#learn" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navLearn">Learn With Us</a>
       <a href="#library" onclick="this.parentElement.classList.add('hidden')" class="block py-1" data-i18n="navLibrary">Library</a>
     </div>
   </header>
 
-  <!-- Hero Campaign Poster Slider -->
-  <section id="home" class="bg-indigoCraft text-parchment border-b-4 border-ink relative overflow-hidden">
+  <!-- Hero Slider -->
+  <section id="home" class="bg-sanctuary text-ivory border-b-2 border-goldLeaf relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div class="inline-flex items-center gap-2 px-3 py-1 bg-marigold text-ink border-2 border-ink font-extrabold text-xs uppercase tracking-widest mb-5 shadow-[3px_3px_0_#12132b]">
-        <span data-i18n="mottoPill">Movement Motto: We Are Taking Bangladesh Forward</span>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emeraldDeep border border-goldLeaf/60 text-goldBright font-bold text-xs uppercase tracking-widest mb-5">
+        <span data-i18n="mottoPill">We Are Taking Bangladesh Forward • Join Our Movement</span>
       </div>
       <div id="heroStage" class="min-h-[340px] flex items-center"></div>
-      <div class="flex items-center justify-between mt-6 pt-4 border-t border-parchment/20">
+      <div class="flex items-center justify-between mt-6 pt-4 border-t border-goldLeaf/25">
         <div id="heroDots" class="flex gap-2"></div>
         <div class="flex gap-2">
-          <button onclick="prevSlide()" class="px-4 py-2 bg-parchment text-ink border-2 border-ink font-extrabold text-sm hover:bg-marigold transition">&#8592;</button>
-          <button onclick="nextSlide()" class="px-4 py-2 bg-parchment text-ink border-2 border-ink font-extrabold text-sm hover:bg-marigold transition">&#8594;</button>
+          <button onclick="prevSlide()" class="px-4 py-2 rounded border border-goldLeaf/60 text-goldBright hover:bg-goldLeaf hover:text-sanctuary font-bold text-sm transition">&#8592;</button>
+          <button onclick="nextSlide()" class="px-4 py-2 rounded border border-goldLeaf/60 text-goldBright hover:bg-goldLeaf hover:text-sanctuary font-bold text-sm transition">&#8594;</button>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="kantha-divider"></div>
+  <div class="gold-rule"></div>
 
-  <!-- Manifesto / About -->
-  <section id="about" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="poster-card p-7 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+  <!-- Manifesto / About + Parent Party Chief Section -->
+  <section id="about" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div class="arch-card rounded-2xl p-7 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-4">
-        <span class="inline-block px-3 py-1 bg-terracotta text-white font-extrabold text-xs uppercase tracking-widest" data-i18n="aboutBadge">Campus Manifesto</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-ink leading-tight" data-i18n="aboutTitle">We Are Taking Bangladesh Forward</h2>
-        <p class="text-slate-800 text-base leading-relaxed" data-i18n="aboutBody1">
-          From lecture halls to public squares, private university students are shaping the conscience of Bangladesh. We organize for justice, academic dignity, civic courage, and moral leadership.
+        <span class="inline-block px-3 py-1 rounded bg-sanctuary text-goldBright font-bold text-xs uppercase tracking-widest" data-i18n="aboutBadge">Ilm, Tarbiyat & Justice</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-sanctuary leading-tight" data-i18n="aboutTitle">We Are Taking Bangladesh Forward</h2>
+        <p class="text-charcoal/85 text-base leading-relaxed" data-i18n="aboutBody1">
+          icabprivate.org is the Private University Wing of Islami Chhatra Andolan Bangladesh (founded 23 August 1991, affiliated with Islami Andolan Bangladesh, founded 13 March 1987). Guided by the motto "Motto of liberation, Islamic governance" (মুক্তির মূলমন্ত্র, ইসলামী শাসনতন্ত্র), we build principled leadership across private universities.
         </p>
-        <p class="text-slate-800 text-base leading-relaxed" data-i18n="aboutBody2">
-          No passive spectatorship: every campus chapter builds study circles, solidarity funds, debate fronts, and student-led libraries.
+        <p class="text-charcoal/85 text-base leading-relaxed" data-i18n="aboutBody2">
+          Headquartered at 55/B (3rd Floor), Purana Paltan, Dhaka-1000, our student wing organizes blood donation drives, university admission help desks, tree plantation campaigns, and structured study circles nationwide.
         </p>
         <div class="pt-2 flex flex-wrap gap-3">
-          <a href="#join" class="px-5 py-3 bg-alta text-white border-2 border-ink font-extrabold uppercase text-xs tracking-wider shadow-[4px_4px_0_#12132b] hover:translate-x-[1px] hover:translate-y-[1px] transition" data-i18n="ctaJoin">Join Our Movement</a>
-          <a href="#donate" class="px-5 py-3 bg-marigold text-ink border-2 border-ink font-extrabold uppercase text-xs tracking-wider shadow-[4px_4px_0_#12132b] hover:translate-x-[1px] hover:translate-y-[1px] transition" data-i18n="ctaFund">Fund the Front</a>
+          <a href="#join" class="px-5 py-3 rounded bg-sanctuary text-goldBright font-bold uppercase text-xs tracking-wider hover:bg-emeraldDeep transition" data-i18n="ctaJoin">Join Our Movement</a>
+          <a href="https://chhatraandolan.org" target="_blank" rel="noopener" class="px-5 py-3 rounded border border-sanctuary text-sanctuary font-bold uppercase text-xs tracking-wider hover:bg-sand transition">chhatraandolan.org &#8599;</a>
         </div>
       </div>
       <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-        <div class="bg-ink text-parchment border-2 border-ink p-5">
-          <div class="font-display text-3xl font-extrabold text-marigold">40+</div>
-          <div class="text-xs uppercase font-bold mt-1" data-i18n="statCampuses">Campus Fronts</div>
+        <div class="rounded-xl bg-sanctuary text-ivory p-5 border border-goldLeaf/50">
+          <div class="font-serif text-4xl font-bold text-goldBright">1987</div>
+          <div class="text-xs uppercase font-semibold mt-1" data-i18n="statParty">IAB Founded</div>
         </div>
-        <div class="bg-alta text-white border-2 border-ink p-5">
-          <div class="font-display text-3xl font-extrabold">120+</div>
-          <div class="text-xs uppercase font-bold mt-1" data-i18n="statRallies">Assemblies & Talks</div>
+        <div class="rounded-xl bg-emeraldDeep text-ivory p-5 border border-goldLeaf/50">
+          <div class="font-serif text-4xl font-bold text-goldBright">1991</div>
+          <div class="text-xs uppercase font-semibold mt-1" data-i18n="statWing">Student Wing Founded</div>
         </div>
-        <div class="bg-clay border-2 border-ink p-5">
-          <div class="font-display text-3xl font-extrabold text-indigoCraft">15+</div>
-          <div class="text-xs uppercase font-bold mt-1" data-i18n="statCircles">Study Circles</div>
+        <div class="rounded-xl bg-sand p-5 border border-emeraldDeep/30">
+          <div class="font-serif text-4xl font-bold text-sanctuary">40+</div>
+          <div class="text-xs uppercase font-semibold mt-1" data-i18n="statCampuses">Private Campuses</div>
         </div>
-        <div class="bg-parchment border-2 border-ink p-5">
-          <div class="font-display text-3xl font-extrabold text-terracotta">500+</div>
-          <div class="text-xs uppercase font-bold mt-1" data-i18n="statBooks">Movement Books</div>
+        <div class="rounded-xl bg-ivory p-5 border border-goldLeaf/50">
+          <div class="font-serif text-4xl font-bold text-emeraldDeep">500+</div>
+          <div class="text-xs uppercase font-semibold mt-1" data-i18n="statBooks">Library Volumes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Parent Organization & Chief (Ameer) Profile -->
+    <div class="arch-card-gold rounded-2xl p-6 sm:p-8 grid md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-3 flex justify-center">
+        <div class="w-40 h-44 rounded-xl bg-sanctuary border-2 border-goldLeaf flex flex-col items-center justify-center text-center p-3 text-ivory shadow-lg">
+          <svg class="w-16 h-16 text-goldBright mb-2" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="22" r="12" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M12 52 C12 40, 52 40, 52 52" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="text-[10px] uppercase tracking-widest text-goldBright font-bold">Ameer</span>
+          <span class="font-serif text-sm font-bold leading-tight mt-0.5">Islami Andolan Bangladesh</span>
+        </div>
+      </div>
+      <div class="md:col-span-9 space-y-2.5">
+        <div class="text-xs font-bold uppercase tracking-widest text-goldLeaf" data-i18n="chiefLabel">Patron & Chief — Islami Andolan Bangladesh</div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sanctuary" data-i18n="chiefName">Mufti Syed Muhammad Rezaul Karim (Pir of Charmonai)</h3>
+        <p class="text-sm text-charcoal/85 leading-relaxed" data-i18n="chiefBio">
+          Serving as Ameer of Islami Andolan Bangladesh since November 25, 2006 (succeeding founder Syed Fazlul Karim), Mufti Syed Muhammad Rezaul Karim also leads the Bangladesh Quran Education Board and serves as co-president of Befaqul Madarisil Arabia Bangladesh. In his student life, he served as Student Welfare Secretary of the Central Committee.
+        </p>
+        <div class="grid sm:grid-cols-3 gap-3 pt-2 text-xs">
+          <div class="p-3 rounded-lg bg-ivory border border-goldLeaf/40">
+            <span class="block font-bold uppercase text-emeraldDeep">IAB Secretary General</span>
+            <span class="font-semibold text-sanctuary">Maulana Gazi Ataur Rahman</span>
+          </div>
+          <div class="p-3 rounded-lg bg-ivory border border-goldLeaf/40">
+            <span class="block font-bold uppercase text-emeraldDeep">ICAB Central President</span>
+            <span class="font-semibold text-sanctuary">Imran Hossain Nur (2027 Session)</span>
+          </div>
+          <div class="p-3 rounded-lg bg-ivory border border-goldLeaf/40">
+            <span class="block font-bold uppercase text-emeraldDeep">ICAB Secretary General</span>
+            <span class="font-semibold text-sanctuary">Ibrahim Khalil (VP: Rajan Sikdar)</span>
+          </div>
         </div>
       </div>
     </div>
@@ -187,46 +221,42 @@
 
   <!-- Present Committee -->
   <section id="committee" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-7 border-b-2 border-ink pb-3">
-      <div>
-        <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta" data-i18n="committeeTag">Active Organizers</span>
-        <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="committeeTitle">Present Committee</h2>
-      </div>
+    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
+      <span class="text-xs font-bold uppercase tracking-widest text-emeraldDeep" data-i18n="committeeTag">Private University Wing</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="committeeTitle">Present Committee</h2>
     </div>
     <div id="committeeGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </section>
 
   <!-- Alumni -->
   <section id="alumni" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-7 border-b-2 border-ink pb-3">
-      <div>
-        <span class="text-xs font-extrabold uppercase tracking-widest text-indigoCraft" data-i18n="alumniTag">Veterans & Mentors</span>
-        <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="alumniTitle">Alumni Vanguard</h2>
-      </div>
+    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
+      <span class="text-xs font-bold uppercase tracking-widest text-goldLeaf" data-i18n="alumniTag">Guidance & Continuity</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="alumniTitle">Distinguished Alumni</h2>
     </div>
     <div id="alumniGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
   <!-- Upcoming Events Calendar -->
   <section id="upcoming" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-b-2 border-ink pb-3 mb-7">
-      <span class="text-xs font-extrabold uppercase tracking-widest text-alta" data-i18n="calTag">Mobilization Schedule</span>
-      <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="calTitle">Upcoming Events Calendar</h2>
+    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
+      <span class="text-xs font-bold uppercase tracking-widest text-emeraldDeep" data-i18n="calTag">Schedule</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="calTitle">Upcoming Events Calendar</h2>
     </div>
     <div class="grid lg:grid-cols-12 gap-7 items-start">
-      <div class="lg:col-span-7 poster-card-indigo p-6">
+      <div class="lg:col-span-7 arch-card-gold rounded-2xl p-6">
         <div class="flex items-center justify-between mb-4">
-          <button onclick="changeMonth(-1)" class="px-3 py-1 border-2 border-ink bg-parchment font-extrabold">&#8592;</button>
-          <h3 id="calLabel" class="font-display text-lg font-extrabold uppercase">December 2026</h3>
-          <button onclick="changeMonth(1)" class="px-3 py-1 border-2 border-ink bg-parchment font-extrabold">&#8594;</button>
+          <button onclick="changeMonth(-1)" class="px-3 py-1 rounded border border-sanctuary bg-ivory font-bold">&#8592;</button>
+          <h3 id="calLabel" class="font-serif text-xl font-bold text-sanctuary">December 2026</h3>
+          <button onclick="changeMonth(1)" class="px-3 py-1 rounded border border-sanctuary bg-ivory font-bold">&#8594;</button>
         </div>
-        <div class="grid grid-cols-7 gap-2 text-center text-xs font-extrabold uppercase text-slate-600 mb-2">
+        <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold uppercase text-charcoal/70 mb-2">
           <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
         </div>
         <div id="calGrid" class="grid grid-cols-7 gap-2 text-sm"></div>
       </div>
-      <div class="lg:col-span-5 poster-card p-6 space-y-4">
-        <h3 class="font-display text-lg font-extrabold uppercase border-b border-ink/20 pb-2" data-i18n="calListTitle">Confirmed Fronts</h3>
+      <div class="lg:col-span-5 arch-card rounded-2xl p-6 space-y-4">
+        <h3 class="font-serif text-xl font-bold text-sanctuary border-b border-goldLeaf/40 pb-2" data-i18n="calListTitle">Scheduled Gatherings</h3>
         <div id="upcomingList" class="space-y-3"></div>
       </div>
     </div>
@@ -234,79 +264,79 @@
 
   <!-- Past Events -->
   <section id="past" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-b-2 border-ink pb-3 mb-7">
-      <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta" data-i18n="pastTag">Field Record</span>
-      <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="pastTitle">Past Campaigns & Dispatches</h2>
+    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
+      <span class="text-xs font-bold uppercase tracking-widest text-emeraldDeep" data-i18n="pastTag">Archive</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="pastTitle">Past Events & Activities</h2>
     </div>
     <div id="pastGrid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
   <!-- Learn With Us -->
   <section id="learn" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-b-2 border-ink pb-3 mb-7">
-      <span class="text-xs font-extrabold uppercase tracking-widest text-indigoCraft" data-i18n="learnTag">Cadre Training</span>
-      <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="learnTitle">Learn With Us</h2>
+    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
+      <span class="text-xs font-bold uppercase tracking-widest text-goldLeaf" data-i18n="learnTag">Courses & Study</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="learnTitle">Learn With Us</h2>
     </div>
     <div id="coursesGrid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
   <!-- Library -->
   <section id="library" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-b-2 border-ink pb-3 mb-7">
-      <span class="text-xs font-extrabold uppercase tracking-widest text-alta" data-i18n="libTag">Print & Free Reader</span>
-      <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="libTitle">Movement Library</h2>
+    <div class="border-b border-goldLeaf/50 pb-3 mb-7">
+      <span class="text-xs font-bold uppercase tracking-widest text-emeraldDeep" data-i18n="libTag">Free Reader & Orders</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="libTitle">Movement Library</h2>
     </div>
     <div id="libraryGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </section>
 
   <!-- Donation Ledger (Optional Identity / Anonymous, NO Download JSON Button) -->
   <section id="donate" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="poster-card p-6 sm:p-10 grid lg:grid-cols-12 gap-8">
+    <div class="arch-card rounded-2xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8">
       <div class="lg:col-span-6 space-y-4">
-        <span class="inline-block px-3 py-1 bg-marigold text-ink border-2 border-ink font-extrabold text-xs uppercase" data-i18n="donBadge">People's Fund</span>
-        <h2 class="font-display text-3xl font-extrabold uppercase text-ink" data-i18n="donTitle">Donate to the Campaign</h2>
-        <p class="text-sm text-slate-700" data-i18n="donSub">Fuel campus drives, student defense, and books. Share your name or record anonymously.</p>
+        <span class="inline-block px-3 py-1 rounded bg-goldBright text-sanctuary font-bold text-xs uppercase" data-i18n="donBadge">Sadaqah & Support</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary" data-i18n="donTitle">Make a Contribution</h2>
+        <p class="text-sm text-charcoal/80" data-i18n="donSub">Support student welfare, admission help desks, and study materials. Share your details or donate anonymously.</p>
         <form onsubmit="submitDonation(event)" class="space-y-3.5">
           <div class="grid sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-extrabold uppercase mb-1" data-i18n="lblAmt">Amount (BDT)</label>
-              <input id="donAmt" type="number" min="10" required placeholder="500" class="w-full px-3.5 py-2.5 border-2 border-ink bg-parchment text-sm font-bold outline-none" />
+              <label class="block text-xs font-bold uppercase mb-1" data-i18n="lblAmt">Amount (BDT)</label>
+              <input id="donAmt" type="number" min="10" required placeholder="500" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-ivory text-sm font-semibold outline-none focus:border-emeraldDeep" />
             </div>
             <div>
-              <label class="block text-xs font-extrabold uppercase mb-1" data-i18n="lblMethod">Channel</label>
-              <select id="donMethod" class="w-full px-3.5 py-2.5 border-2 border-ink bg-parchment text-sm font-bold outline-none">
+              <label class="block text-xs font-bold uppercase mb-1" data-i18n="lblMethod">Method</label>
+              <select id="donMethod" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-ivory text-sm font-semibold outline-none focus:border-emeraldDeep">
                 <option value="bKash">bKash</option>
                 <option value="Nagad">Nagad</option>
                 <option value="Bank">Bank</option>
               </select>
             </div>
           </div>
-          <label class="flex items-center gap-2 cursor-pointer text-sm font-bold">
-            <input id="donAnon" type="checkbox" onchange="toggleAnon()" class="w-4 h-4 accent-alta" />
+          <label class="flex items-center gap-2 cursor-pointer text-sm font-semibold">
+            <input id="donAnon" type="checkbox" onchange="toggleAnon()" class="w-4 h-4 accent-emeraldDeep" />
             <span data-i18n="lblAnon">Donate Anonymously</span>
           </label>
           <div id="donIdentity" class="grid sm:grid-cols-2 gap-3">
-            <input id="donName" type="text" placeholder="Full Name" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
-            <input id="donPhone" type="text" placeholder="Phone / Email" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
+            <input id="donName" type="text" placeholder="Full Name" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
+            <input id="donPhone" type="text" placeholder="Phone / Email" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
           </div>
-          <button type="submit" class="w-full py-3 bg-alta text-white border-2 border-ink font-extrabold uppercase tracking-wider shadow-[4px_4px_0_#12132b] hover:bg-terracotta transition" data-i18n="btnDonate">
+          <button type="submit" class="w-full py-3 rounded-lg bg-sanctuary text-goldBright font-extrabold uppercase tracking-wider hover:bg-emeraldDeep transition" data-i18n="btnDonate">
             Record Contribution
           </button>
-          <p id="donMsg" class="hidden text-xs font-extrabold text-indigoCraft bg-clay border-2 border-ink p-3"></p>
+          <p id="donMsg" class="hidden text-xs font-bold text-sanctuary bg-sand border border-goldLeaf p-3 rounded-lg"></p>
         </form>
       </div>
       <div class="lg:col-span-6">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="font-display text-lg font-extrabold uppercase" data-i18n="ledgerTitle">Contribution Ledger</h3>
-          <span id="donCount" class="text-xs font-extrabold px-2.5 py-1 bg-ink text-marigold">0</span>
+          <h3 class="font-serif text-xl font-bold text-sanctuary" data-i18n="ledgerTitle">Contribution Ledger</h3>
+          <span id="donCount" class="text-xs font-bold px-2.5 py-1 rounded bg-sanctuary text-goldBright">0</span>
         </div>
-        <div class="overflow-x-auto border-2 border-ink bg-white">
+        <div class="overflow-x-auto rounded-xl border border-goldLeaf/50 bg-white">
           <table class="w-full text-left text-sm">
-            <thead class="bg-ink text-parchment text-xs uppercase">
+            <thead class="bg-sanctuary text-ivory text-xs uppercase">
               <tr>
                 <th class="px-3 py-2.5">Donor</th>
                 <th class="px-3 py-2.5">BDT</th>
-                <th class="px-3 py-2.5">Channel</th>
+                <th class="px-3 py-2.5">Method</th>
                 <th class="px-3 py-2.5">Date</th>
               </tr>
             </thead>
@@ -319,104 +349,111 @@
 
   <!-- Join Our Movement (Student-Only 3 Categories, Formspree -> icabprivate@gmail.com) -->
   <section id="join" class="py-14 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="poster-card-indigo p-6 sm:p-10">
-      <span class="inline-block px-3 py-1 bg-alta text-white border-2 border-ink font-extrabold text-xs uppercase" data-i18n="joinTag">Students Only</span>
-      <h2 class="font-display text-3xl font-extrabold uppercase text-ink mt-3" data-i18n="joinTitle">Join Our Movement</h2>
-      <p class="text-sm text-slate-700 mt-1 mb-6" data-i18n="joinSub">Dispatched directly to icabprivate@gmail.com. Choose your student category.</p>
+    <div class="arch-card-gold rounded-2xl p-6 sm:p-10">
+      <span class="inline-block px-3 py-1 rounded bg-sanctuary text-goldBright font-bold text-xs uppercase" data-i18n="joinTag">Students Only</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary mt-3" data-i18n="joinTitle">Join Our Movement</h2>
+      <p class="text-sm text-charcoal/80 mt-1 mb-6" data-i18n="joinSub">Applications go directly to icabprivate@gmail.com. Select your student category.</p>
       <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="space-y-4">
-        <input type="hidden" name="_subject" value="Movement Enrollment - icabprivate.org" />
+        <input type="hidden" name="_subject" value="Student Membership Application - icabprivate.org" />
         <input type="hidden" name="target_inbox" value="icabprivate@gmail.com" />
 
         <div class="grid sm:grid-cols-3 gap-3">
-          <label class="cursor-pointer border-2 border-ink bg-parchment p-3.5 has-[:checked]:bg-marigold transition">
-            <input type="radio" name="category" value="Young Visionary" checked class="accent-ink mr-1.5" />
-            <span class="font-extrabold text-sm block mt-1" data-i18n="cat1">Young Visionary</span>
-            <span class="text-xs text-slate-700" data-i18n="cat1d">Dreaming of university</span>
+          <label class="cursor-pointer rounded-xl border border-sanctuary/30 bg-ivory p-3.5 has-[:checked]:border-emeraldDeep has-[:checked]:bg-sand transition">
+            <input type="radio" name="category" value="Young Visionary" checked class="accent-emeraldDeep mr-1.5" />
+            <span class="font-bold text-sm text-sanctuary block mt-1" data-i18n="cat1">Young Visionary</span>
+            <span class="text-xs text-charcoal/70" data-i18n="cat1d">Dreaming of university</span>
           </label>
-          <label class="cursor-pointer border-2 border-ink bg-parchment p-3.5 has-[:checked]:bg-marigold transition">
-            <input type="radio" name="category" value="Running University Student" class="accent-ink mr-1.5" />
-            <span class="font-extrabold text-sm block mt-1" data-i18n="cat2">University Student</span>
-            <span class="text-xs text-slate-700" data-i18n="cat2d">Currently enrolled</span>
+          <label class="cursor-pointer rounded-xl border border-sanctuary/30 bg-ivory p-3.5 has-[:checked]:border-emeraldDeep has-[:checked]:bg-sand transition">
+            <input type="radio" name="category" value="Running University Student" class="accent-emeraldDeep mr-1.5" />
+            <span class="font-bold text-sm text-sanctuary block mt-1" data-i18n="cat2">University Student</span>
+            <span class="text-xs text-charcoal/70" data-i18n="cat2d">Currently enrolled</span>
           </label>
-          <label class="cursor-pointer border-2 border-ink bg-parchment p-3.5 has-[:checked]:bg-marigold transition">
-            <input type="radio" name="category" value="Alumni Student" class="accent-ink mr-1.5" />
-            <span class="font-extrabold text-sm block mt-1" data-i18n="cat3">Alumni Student</span>
-            <span class="text-xs text-slate-700" data-i18n="cat3d">Graduated, still active</span>
+          <label class="cursor-pointer rounded-xl border border-sanctuary/30 bg-ivory p-3.5 has-[:checked]:border-emeraldDeep has-[:checked]:bg-sand transition">
+            <input type="radio" name="category" value="Alumni Student" class="accent-emeraldDeep mr-1.5" />
+            <span class="font-bold text-sm text-sanctuary block mt-1" data-i18n="cat3">Alumni Student</span>
+            <span class="text-xs text-charcoal/70" data-i18n="cat3d">Graduated, still active</span>
           </label>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3.5">
-          <input type="text" name="full_name" required placeholder="Full Name *" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
-          <input type="email" name="email" required placeholder="Email Address *" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
-          <input type="tel" name="phone" required placeholder="Phone Number *" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
-          <input type="text" name="institution" required placeholder="College / Private University *" class="px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none" />
+          <input type="text" name="full_name" required placeholder="Full Name *" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
+          <input type="email" name="email" required placeholder="Email Address *" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
+          <input type="tel" name="phone" required placeholder="Phone Number *" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
+          <input type="text" name="institution" required placeholder="College / Private University *" class="px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep" />
         </div>
-        <textarea name="pledge" rows="3" placeholder="Your campus issue or pledge (optional)" class="w-full px-3.5 py-2.5 border-2 border-ink bg-white text-sm outline-none"></textarea>
-        <button type="submit" class="w-full py-3.5 bg-indigoCraft text-white border-2 border-ink font-extrabold uppercase tracking-wider shadow-[4px_4px_0_#e59a1c] hover:bg-ink transition" data-i18n="btnJoin">
+        <textarea name="pledge" rows="3" placeholder="Your note or motivation (optional)" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 bg-white text-sm outline-none focus:border-emeraldDeep"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-lg bg-emeraldDeep text-ivory font-extrabold uppercase tracking-wider hover:bg-sanctuary transition" data-i18n="btnJoin">
           Join Our Movement
         </button>
       </form>
     </div>
   </section>
 
-  <div class="kantha-divider"></div>
+  <div class="gold-rule"></div>
 
   <!-- Footer -->
-  <footer class="bg-ink text-parchment py-12">
+  <footer class="bg-sanctuary text-ivory py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-3 gap-8 text-sm">
       <div>
-        <div class="font-display text-xl font-extrabold text-marigold uppercase">icabprivate.org</div>
-        <p class="text-parchment/80 mt-2" data-i18n="footerMotto">We are taking Bangladesh forward. Join our movement.</p>
+        <div class="flex items-center gap-3 mb-2">
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="#134234" stroke="#c9972c" stroke-width="2.5"/>
+            <text x="32" y="36" text-anchor="middle" fill="#e3b54b" font-family="Georgia, serif" font-weight="bold" font-size="13">ICAB</text>
+          </svg>
+          <div class="font-serif text-2xl font-bold text-goldBright">icabprivate.org</div>
+        </div>
+        <p class="text-ivory/80" data-i18n="footerMotto">Private University Wing, Islami Chhatra Andolan Bangladesh. We are taking Bangladesh forward.</p>
       </div>
       <div>
-        <div class="font-extrabold uppercase text-marigold mb-2">Fronts</div>
+        <div class="font-bold uppercase text-goldBright mb-2 text-xs tracking-wider">Links</div>
         <div class="space-y-1">
-          <a href="#committee" class="block hover:text-marigold">Present Committee</a>
-          <a href="#upcoming" class="block hover:text-marigold">Events Calendar</a>
-          <a href="#library" class="block hover:text-marigold">Library</a>
+          <a href="#committee" class="block hover:text-goldBright">Present Committee</a>
+          <a href="#upcoming" class="block hover:text-goldBright">Events Calendar</a>
+          <a href="#library" class="block hover:text-goldBright">Library</a>
+          <a href="https://chhatraandolan.org" target="_blank" rel="noopener" class="block hover:text-goldBright">chhatraandolan.org</a>
         </div>
       </div>
       <div>
-        <div class="font-extrabold uppercase text-marigold mb-2">Dispatch</div>
+        <div class="font-bold uppercase text-goldBright mb-2 text-xs tracking-wider">Central Office</div>
         <p>icabprivate@gmail.com</p>
-        <p class="text-parchment/70 mt-1">Dhaka, Bangladesh</p>
+        <p class="text-ivory/75 mt-1">55/B (3rd Floor), Purana Paltan, Dhaka-1000</p>
       </div>
     </div>
   </footer>
 
   <!-- Member Login Modal (No Sign Up) -->
-  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-ink/80 flex items-center justify-center p-4">
-    <div class="poster-card max-w-md w-full p-6 relative">
-      <button onclick="closeModal('loginModal')" class="absolute top-3 right-4 text-2xl font-extrabold">&times;</button>
-      <h3 class="font-display text-2xl font-extrabold uppercase">Member Login</h3>
-      <p class="text-xs text-slate-600 mt-1">Issued credentials only. Demo: ICAB-2026-001 / icab1234</p>
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-sanctuary/80 flex items-center justify-center p-4">
+    <div class="arch-card rounded-2xl max-w-md w-full p-6 relative">
+      <button onclick="closeModal('loginModal')" class="absolute top-3 right-4 text-2xl font-bold">&times;</button>
+      <h3 class="font-serif text-2xl font-bold text-sanctuary">Member Login</h3>
+      <p class="text-xs text-charcoal/70 mt-1">Issued credentials only. Demo: ICAB-2026-001 / icab1234</p>
       <form onsubmit="loginMember(event)" class="mt-4 space-y-3">
-        <input id="memId" type="text" required placeholder="Member ID" class="w-full px-3.5 py-2.5 border-2 border-ink text-sm outline-none" />
-        <input id="memPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 border-2 border-ink text-sm outline-none" />
-        <p id="memErr" class="hidden text-xs font-extrabold text-alta"></p>
-        <button type="submit" class="w-full py-2.5 bg-alta text-white border-2 border-ink font-extrabold uppercase text-sm">Enter Dashboard</button>
+        <input id="memId" type="text" required placeholder="Member ID" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 text-sm outline-none" />
+        <input id="memPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 text-sm outline-none" />
+        <p id="memErr" class="hidden text-xs font-bold text-red-700"></p>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-sanctuary text-goldBright font-bold uppercase text-sm">Enter Dashboard</button>
       </form>
     </div>
   </div>
 
   <!-- Member Dashboard Modal -->
-  <div id="dashModal" class="hidden fixed inset-0 z-50 bg-ink/85 flex items-center justify-center p-4">
-    <div class="poster-card-indigo max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 relative">
-      <div class="flex items-center justify-between border-b-2 border-ink pb-3 mb-5">
+  <div id="dashModal" class="hidden fixed inset-0 z-50 bg-sanctuary/85 flex items-center justify-center p-4">
+    <div class="arch-card-gold rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 relative">
+      <div class="flex items-center justify-between border-b border-goldLeaf/40 pb-3 mb-5">
         <div>
-          <h3 id="dName" class="font-display text-xl font-extrabold uppercase"></h3>
-          <p id="dRole" class="text-xs text-slate-600"></p>
+          <h3 id="dName" class="font-serif text-2xl font-bold text-sanctuary"></h3>
+          <p id="dRole" class="text-xs text-charcoal/70"></p>
         </div>
-        <button onclick="closeModal('dashModal')" class="px-3 py-1 bg-ink text-parchment font-extrabold text-xs uppercase">Close</button>
+        <button onclick="closeModal('dashModal')" class="px-3 py-1 rounded bg-sanctuary text-goldBright font-bold text-xs uppercase">Close</button>
       </div>
       <div class="grid sm:grid-cols-2 gap-4 mb-5">
-        <div class="bg-ink text-marigold p-4 border-2 border-ink">
-          <div class="text-xs uppercase text-parchment">Wallet</div>
-          <div id="dWallet" class="font-display text-2xl font-extrabold mt-1"></div>
+        <div class="bg-sanctuary text-goldBright p-4 rounded-xl">
+          <div class="text-xs uppercase text-ivory">Wallet</div>
+          <div id="dWallet" class="font-serif text-3xl font-bold mt-1"></div>
         </div>
-        <div class="bg-clay p-4 border-2 border-ink">
-          <div class="text-xs uppercase">Active Fronts</div>
-          <div id="dFronts" class="font-display text-2xl font-extrabold text-indigoCraft mt-1"></div>
+        <div class="bg-sand p-4 rounded-xl border border-goldLeaf/40">
+          <div class="text-xs uppercase">Active Programs</div>
+          <div id="dFronts" class="font-serif text-3xl font-bold text-emeraldDeep mt-1"></div>
         </div>
       </div>
       <div id="dActs" class="space-y-2 text-sm"></div>
@@ -424,32 +461,32 @@
   </div>
 
   <!-- Reader Modal -->
-  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-ink/80 flex items-center justify-center p-4">
-    <div class="poster-card max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 relative">
-      <button onclick="closeModal('readerModal')" class="absolute top-3 right-4 text-2xl font-extrabold">&times;</button>
-      <h3 id="rTitle" class="font-display text-2xl font-extrabold uppercase"></h3>
-      <p id="rAuthor" class="text-xs font-bold text-terracotta mb-4"></p>
-      <div id="rBody" class="whitespace-pre-line text-sm leading-relaxed border-t-2 border-ink pt-4"></div>
+  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-sanctuary/80 flex items-center justify-center p-4">
+    <div class="arch-card rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 relative">
+      <button onclick="closeModal('readerModal')" class="absolute top-3 right-4 text-2xl font-bold">&times;</button>
+      <h3 id="rTitle" class="font-serif text-2xl font-bold text-sanctuary"></h3>
+      <p id="rAuthor" class="text-xs font-semibold text-emeraldDeep mb-4"></p>
+      <div id="rBody" class="whitespace-pre-line text-sm leading-relaxed border-t border-goldLeaf/40 pt-4"></div>
     </div>
   </div>
 
   <!-- Order Modal -->
-  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-ink/80 flex items-center justify-center p-4">
-    <div class="poster-card max-w-md w-full p-6 relative">
-      <button onclick="closeModal('orderModal')" class="absolute top-3 right-4 text-2xl font-extrabold">&times;</button>
-      <h3 class="font-display text-xl font-extrabold uppercase">Order Book</h3>
-      <p id="oBook" class="text-sm font-bold text-indigoCraft mt-1"></p>
+  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-sanctuary/80 flex items-center justify-center p-4">
+    <div class="arch-card rounded-2xl max-w-md w-full p-6 relative">
+      <button onclick="closeModal('orderModal')" class="absolute top-3 right-4 text-2xl font-bold">&times;</button>
+      <h3 class="font-serif text-2xl font-bold text-sanctuary">Order Book</h3>
+      <p id="oBook" class="text-sm font-semibold text-emeraldDeep mt-1"></p>
       <form onsubmit="placeOrder(event)" class="mt-4 space-y-3">
-        <input type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 border-2 border-ink text-sm outline-none" />
-        <input type="tel" required placeholder="Phone Number" class="w-full px-3.5 py-2.5 border-2 border-ink text-sm outline-none" />
-        <input type="text" required placeholder="Campus / Delivery Address" class="w-full px-3.5 py-2.5 border-2 border-ink text-sm outline-none" />
-        <button type="submit" class="w-full py-2.5 bg-marigold text-ink border-2 border-ink font-extrabold uppercase text-sm">Confirm Order</button>
+        <input type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 text-sm outline-none" />
+        <input type="tel" required placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 text-sm outline-none" />
+        <input type="text" required placeholder="Campus / Delivery Address" class="w-full px-3.5 py-2.5 rounded-lg border border-sanctuary/30 text-sm outline-none" />
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-goldBright text-sanctuary font-extrabold uppercase text-sm">Confirm Order</button>
       </form>
-      <p id="oMsg" class="hidden text-xs font-extrabold text-indigoCraft bg-clay border-2 border-ink p-2.5 mt-3">Order logged for campus dispatch.</p>
+      <p id="oMsg" class="hidden text-xs font-bold text-sanctuary bg-sand border border-goldLeaf p-2.5 rounded-lg mt-3">Order logged for campus dispatch.</p>
     </div>
   </div>
 
-  <!-- JSON Background Data (No Download JSON Button) -->
+  <!-- JSON Data Engine (No Download JSON Button) -->
   <script>
     const campaignJSON = {
       i18n: {
@@ -463,44 +500,46 @@
           navCommittee: "Committee",
           navAlumni: "Alumni",
           navUpcoming: "Calendar",
-          navPast: "Dispatches",
+          navPast: "Activities",
           navLearn: "Learn With Us",
           navLibrary: "Library",
-          mottoPill: "Movement Motto: We Are Taking Bangladesh Forward",
-          aboutBadge: "Campus Manifesto",
+          mottoPill: "We Are Taking Bangladesh Forward • Join Our Movement",
+          aboutBadge: "Ilm, Tarbiyat & Justice",
           aboutTitle: "We Are Taking Bangladesh Forward",
-          aboutBody1: "From lecture halls to public squares, private university students are shaping the conscience of Bangladesh. We organize for justice, academic dignity, civic courage, and moral leadership.",
-          aboutBody2: "No passive spectatorship: every campus chapter builds study circles, solidarity funds, debate fronts, and student-led libraries.",
+          aboutBody1: "icabprivate.org is the Private University Wing of Islami Chhatra Andolan Bangladesh (founded 23 August 1991, affiliated with Islami Andolan Bangladesh, founded 13 March 1987). Guided by the motto 'Motto of liberation, Islamic governance' (মুক্তির মূলমন্ত্র, ইসলামী শাসনতন্ত্র), we build principled leadership across private universities.",
+          aboutBody2: "Headquartered at 55/B (3rd Floor), Purana Paltan, Dhaka-1000, our student wing organizes blood donation drives, university admission help desks, tree plantation campaigns, and structured study circles nationwide.",
           ctaJoin: "Join Our Movement",
-          ctaFund: "Fund the Front",
-          statCampuses: "Campus Fronts",
-          statRallies: "Assemblies & Talks",
-          statCircles: "Study Circles",
-          statBooks: "Movement Books",
-          committeeTag: "Active Organizers",
+          statParty: "IAB Founded",
+          statWing: "Student Wing Founded",
+          statCampuses: "Private Campuses",
+          statBooks: "Library Volumes",
+          chiefLabel: "Patron & Chief — Islami Andolan Bangladesh",
+          chiefName: "Mufti Syed Muhammad Rezaul Karim (Pir of Charmonai)",
+          chiefBio: "Serving as Ameer of Islami Andolan Bangladesh since November 25, 2006 (succeeding founder Syed Fazlul Karim), Mufti Syed Muhammad Rezaul Karim also leads the Bangladesh Quran Education Board and serves as co-president of Befaqul Madarisil Arabia Bangladesh. In his student life, he served as Student Welfare Secretary of the Central Committee.",
+          committeeTag: "Private University Wing",
           committeeTitle: "Present Committee",
-          alumniTag: "Veterans & Mentors",
-          alumniTitle: "Alumni Vanguard",
-          calTag: "Mobilization Schedule",
+          alumniTag: "Guidance & Continuity",
+          alumniTitle: "Distinguished Alumni",
+          calTag: "Schedule",
           calTitle: "Upcoming Events Calendar",
-          calListTitle: "Confirmed Fronts",
-          pastTag: "Field Record",
-          pastTitle: "Past Campaigns & Dispatches",
-          learnTag: "Cadre Training",
+          calListTitle: "Scheduled Gatherings",
+          pastTag: "Archive",
+          pastTitle: "Past Events & Activities",
+          learnTag: "Courses & Study",
           learnTitle: "Learn With Us",
-          libTag: "Print & Free Reader",
+          libTag: "Free Reader & Orders",
           libTitle: "Movement Library",
-          donBadge: "People's Fund",
-          donTitle: "Donate to the Campaign",
-          donSub: "Fuel campus drives, student defense, and books. Share your name or record anonymously.",
+          donBadge: "Sadaqah & Support",
+          donTitle: "Make a Contribution",
+          donSub: "Support student welfare, admission help desks, and study materials. Share your details or donate anonymously.",
           lblAmt: "Amount (BDT)",
-          lblMethod: "Channel",
+          lblMethod: "Method",
           lblAnon: "Donate Anonymously",
           btnDonate: "Record Contribution",
           ledgerTitle: "Contribution Ledger",
           joinTag: "Students Only",
           joinTitle: "Join Our Movement",
-          joinSub: "Dispatched directly to icabprivate@gmail.com. Choose your student category.",
+          joinSub: "Applications go directly to icabprivate@gmail.com. Select your student category.",
           cat1: "Young Visionary",
           cat1d: "Dreaming of university",
           cat2: "University Student",
@@ -508,7 +547,7 @@
           cat3: "Alumni Student",
           cat3d: "Graduated, still active",
           btnJoin: "Join Our Movement",
-          footerMotto: "We are taking Bangladesh forward. Join our movement."
+          footerMotto: "Private University Wing, Islami Chhatra Andolan Bangladesh. We are taking Bangladesh forward."
         },
         bn: {
           topDonate: "ডোনেশন",
@@ -516,40 +555,42 @@
           topLogin: "মেম্বার লগইন",
           brandTitle: "প্রাইভেট ইউনিভার্সিটি উইং",
           brandSub: "ইসলামী ছাত্র আন্দোলন বাংলাদেশ",
-          navAbout: "ইশতেহার",
+          navAbout: "লক্ষ্য ও উদ্দেশ্য",
           navCommittee: "কমিটি",
           navAlumni: "অ্যালামনাই",
           navUpcoming: "ক্যালেন্ডার",
-          navPast: "কর্মসূচি",
+          navPast: "কার্যক্রম",
           navLearn: "শিখুন",
           navLibrary: "লাইব্রেরি",
-          mottoPill: "অঙ্গীকার: আমরা বাংলাদেশকে এগিয়ে নিচ্ছি",
-          aboutBadge: "ক্যাম্পাস ইশতেহার",
+          mottoPill: "আমরা বাংলাদেশকে এগিয়ে নিচ্ছি • আমাদের আন্দোলনে যোগ দিন",
+          aboutBadge: "ইলম, তারবিয়াত ও ইনসাফ",
           aboutTitle: "আমরা বাংলাদেশকে এগিয়ে নিচ্ছি",
-          aboutBody1: "ক্লাসরুম থেকে রাজপথ—বেসরকারি বিশ্ববিদ্যালয়ের শিক্ষার্থীরা বাংলাদেশের বিবেক জাগ্রত করছে। ন্যায়বিচার, শিক্ষার মর্যাদা ও নৈতিক নেতৃত্বের পক্ষে আমাদের সংগ্রাম।",
-          aboutBody2: "প্রতিটি ক্যাম্পাসে গড়ে উঠছে পাঠচক্র, সংহতি তহবিল, বিতর্ক মঞ্চ ও শিক্ষার্থী লাইব্রেরি।",
+          aboutBody1: "icabprivate.org হলো ইসলামী ছাত্র আন্দোলন বাংলাদেশের (প্রতিষ্ঠা: ২৩ আগস্ট ১৯৯১) প্রাইভেট ইউনিভার্সিটি উইং, যা ইসলামী আন্দোলন বাংলাদেশের (প্রতিষ্ঠা: ১৩ মার্চ ১৯৮৭) ছাত্রসংগঠন। মূলমন্ত্র: 'মুক্তির মূলমন্ত্র, ইসলামী শাসনতন্ত্র'।",
+          aboutBody2: "কেন্দ্রীয় কার্যালয়: ৫৫/বি (৩য় তলা), পুরানা পল্টন, ঢাকা-১০০০। আমরা রক্তদান কর্মসূচি, ভর্তি সহায়তা ডেস্ক, বৃক্ষরোপণ এবং পাঠচক্রের মাধ্যমে শিক্ষার্থীদের কল্যাণে কাজ করি।",
           ctaJoin: "আন্দোলনে যোগ দিন",
-          ctaFund: "তহবিলে যুক্ত হোন",
-          statCampuses: "ক্যাম্পাস ইউনিট",
-          statRallies: "সমাবেশ ও সভা",
-          statCircles: "পাঠচক্র",
+          statParty: "আইএবি প্রতিষ্ঠা",
+          statWing: "ছাত্রসংগঠন প্রতিষ্ঠা",
+          statCampuses: "ক্যাম্পাস শাখা",
           statBooks: "লাইব্রেরি বই",
-          committeeTag: "দায়িত্বশীল নেতৃত্ব",
+          chiefLabel: "আমীর — ইসলামী আন্দোলন বাংলাদেশ",
+          chiefName: "মুফতি সৈয়দ মুহাম্মদ রেজাউল করীম (পীর সাহেব চরমোনাই)",
+          chiefBio: "২৫ নভেম্বর ২০০৬ থেকে ইসলামী আন্দোলন বাংলাদেশের আমীর হিসেবে দায়িত্ব পালন করছেন। তিনি বাংলাদেশ কুরআন শিক্ষা বোর্ডের সভাপতি এবং ছাত্রজীবনে কেন্দ্রীয় কমিটির ছাত্রকল্যাণ সম্পাদক ছিলেন।",
+          committeeTag: "প্রাইভেট ইউনিভার্সিটি উইং",
           committeeTitle: "বর্তমান কমিটি",
-          alumniTag: "সাবেক ও দিকনির্দেশক",
-          alumniTitle: "অ্যালামনাই ফ্রন্ট",
-          calTag: "কর্মসূচি সময়সূচি",
+          alumniTag: "দিকনির্দেশনা",
+          alumniTitle: "অ্যালামনাই বৃন্দ",
+          calTag: "সময়সূচি",
           calTitle: "আসন্ন ইভেন্ট ক্যালেন্ডার",
           calListTitle: "নির্ধারিত কর্মসূচি",
-          pastTag: "মাঠের ইতিহাস",
-          pastTitle: "বিগত আন্দোলন ও কর্মসূচি",
-          learnTag: "প্রশিক্ষণ ফ্রন্ট",
+          pastTag: "আর্কাইভ",
+          pastTitle: "বিগত ইভেন্ট ও কার্যক্রম",
+          learnTag: "কোর্স ও অধ্যয়ন",
           learnTitle: "আমাদের সাথে শিখুন",
-          libTag: "প্রিন্ট ও ফ্রি রিডার",
+          libTag: "ফ্রি রিডার ও অর্ডার",
           libTitle: "আন্দোলন লাইব্রেরি",
-          donBadge: "গণতহবিল",
-          donTitle: "অভিযানে অনুদান দিন",
-          donSub: "ক্যাম্পাস কর্মসূচি, শিক্ষার্থী সহায়তা ও বইয়ের জন্য অনুদান দিন। চাইলে পরিচয় গোপন রাখুন।",
+          donBadge: "সহযোগিতা ও তহবিল",
+          donTitle: "অনুদান প্রদান করুন",
+          donSub: "শিক্ষার্থী কল্যাণ, ভর্তি সহায়তা ডেস্ক ও পাঠ্যসামগ্রীতে সহযোগিতা করুন। চাইলে পরিচয় গোপন রাখুন।",
           lblAmt: "পরিমাণ (টাকা)",
           lblMethod: "মাধ্যম",
           lblAnon: "গোপনে ডোনেট করুন",
@@ -557,7 +598,7 @@
           ledgerTitle: "অনুদান তালিকা",
           joinTag: "শুধুমাত্র শিক্ষার্থীদের জন্য",
           joinTitle: "আমাদের আন্দোলনে যোগ দিন",
-          joinSub: "আবেদন সরাসরি icabprivate@gmail.com-এ যাবে। আপনার ক্যাটাগরি বেছে নিন।",
+          joinSub: "আবেদন সরাসরি icabprivate@gmail.com-এ যাবে। আপনার ক্যাটাগরি নির্বাচন করুন।",
           cat1: "তরুণ স্বপ্নদ্রষ্টা",
           cat1d: "বিশ্ববিদ্যালয়ে পড়ার স্বপ্ন",
           cat2: "বিশ্ববিদ্যালয় শিক্ষার্থী",
@@ -565,69 +606,69 @@
           cat3: "অ্যালামনাই শিক্ষার্থী",
           cat3d: "স্নাতক, তবুও যুক্ত",
           btnJoin: "আন্দোলনে যোগ দিন",
-          footerMotto: "আমরা বাংলাদেশকে এগিয়ে নিচ্ছি। আমাদের আন্দোলনে যোগ দিন।"
+          footerMotto: "প্রাইভেট ইউনিভার্সিটি উইং, ইসলামী ছাত্র আন্দোলন বাংলাদেশ। আমরা বাংলাদেশকে এগিয়ে নিচ্ছি।"
         }
       },
       slides: [
         {
-          tag: "CAMPUS FRONT • DHAKA",
+          tag: "PRIVATE UNIVERSITY WING • DHAKA",
           en: "We Are Taking Bangladesh Forward.",
           bn: "আমরা বাংলাদেশকে এগিয়ে নিচ্ছি।",
-          subEn: "Student-led conscience, street solidarity, and ethical intellect across private universities.",
-          subBn: "বেসরকারি বিশ্ববিদ্যালয়জুড়ে শিক্ষার্থী বিবেক, সংহতি ও নৈতিক নেতৃত্ব।",
-          img: "https://static.vecteezy.com/system/resources/thumbnails/005/610/758/small/crowd-of-protesters-people-silhouettes-of-people-with-banners-and-with-raised-up-hands-concept-of-revolution-and-political-or-social-protest-flat-style-cartoon-illustration-free-vector.jpg"
+          subEn: "Affiliated with Islami Chhatra Andolan Bangladesh & Islami Andolan Bangladesh.",
+          subBn: "ইসলামী ছাত্র আন্দোলন বাংলাদেশ ও ইসলামী আন্দোলন বাংলাদেশের সাথে সম্পৃক্ত।",
+          img: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=900&q=80"
         },
         {
-          tag: "NAKSHI & ALPONA SPIRIT",
-          en: "Rooted in Bengal Craft, Built for Tomorrow.",
-          bn: "বাংলার কারুশিল্পে শিকড়, আগামীর নির্মাণে অবিচল।",
-          subEn: "Indigenous cultural pride meets modern student organizing.",
-          subBn: "দেশজ সংস্কৃতির গর্ব ও আধুনিক ছাত্রসংগঠনের সমন্বয়।",
-          img: "https://dialogue.earth/content/uploads/2022/11/20220730_Bangladesh-modern-nakshi-kantha-mimics-old-art_NazmunNaherShishir_TheThirdPole.jpg"
+          tag: "TARBIYAT & SCHOLARSHIP",
+          en: "Principled Intellect Meets Civic Responsibility.",
+          bn: "নৈতিক জ্ঞান ও নাগরিক দায়িত্বের সমন্বয়।",
+          subEn: "Study circles, research seminars, and ethical leadership for campus youth.",
+          subBn: "পাঠচক্র, গবেষণা সেমিনার ও নৈতিক নেতৃত্বের প্রশিক্ষণ।",
+          img: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80"
         },
         {
-          tag: "TSC & CAMPUS CULTURE",
-          en: "Tea, Debate, and Fearless Civic Action.",
-          bn: "চায়ের আড্ডা, বিতর্ক ও নির্ভীক নাগরিক সংগ্রাম।",
-          subEn: "Join our movement and turn campus voices into national reform.",
-          subBn: "আমাদের আন্দোলনে যোগ দিন এবং ক্যাম্পাসের কণ্ঠকে জাতীয় সংস্কারে রূপ দিন।",
-          img: "https://www.tbsnews.net/sites/default/files/styles/infograph/public/images/2022/02/12/rickshaw_art.png"
+          tag: "SOLIDARITY & SERVICE",
+          en: "Blood Drives, Admission Help Desks & Relief.",
+          bn: "রক্তদান, ভর্তি সহায়তা ডেস্ক ও সামাজিক সেবা।",
+          subEn: "Join our movement to build a dignified future for Bangladesh.",
+          subBn: "বাংলাদেশের মর্যাদাপূর্ণ আগামীর জন্য আমাদের আন্দোলনে যোগ দিন।",
+          img: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80"
         }
       ],
       committee: [
-        { name: "Tariqul Islam", role: "Convener / President", uni: "NSU Front", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
-        { name: "Mahmudul Hasan", role: "Member Secretary", uni: "UIU Front", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
-        { name: "Nafis Rahman", role: "Mobilization Lead", uni: "BRAC Front", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
-        { name: "Sadia Afrin", role: "Literature & Front", uni: "EWU Front", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" }
+        { name: "Imran Hossain Nur", role: "Central President (2027)", uni: "ICAB Central Committee", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
+        { name: "Rajan Sikdar", role: "Central Vice President", uni: "ICAB Central Committee", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+        { name: "Ibrahim Khalil", role: "Central Secretary General", uni: "ICAB Central Committee", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
+        { name: "Private Univ. Coordinator", role: "Wing Convener", uni: "icabprivate.org", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" }
       ],
       alumni: [
         { name: "Engr. Ashraful Alam", batch: "2019 Cohort", role: "Policy & Tech Advisor", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" },
-        { name: "Dr. Farhana Yasmin", batch: "2018 Cohort", role: "Civic Researcher", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" },
-        { name: "Kamrul Chowdhury", batch: "2020 Cohort", role: "Legal Aid Organizer", img: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=400&q=80" }
+        { name: "Dr. Farhana Yasmin", batch: "2018 Cohort", role: "Social Policy Researcher", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" },
+        { name: "Kamrul Chowdhury", batch: "2020 Cohort", role: "Community Foundation Lead", img: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=400&q=80" }
       ],
       events: [
-        { date: "2026-12-26", title: "March for Academic Justice", venue: "Shahbagh to Central Shaheed Minar" },
-        { date: "2026-12-30", title: "Private Campus Townhall", venue: "Dhanmondi Open Stage" },
-        { date: "2027-01-10", title: "Poster & Debate Assembly", venue: "Farmgate Student Plaza" }
+        { date: "2026-12-26", title: "Annual Campus Leadership Convention", venue: "Dhaka Central Hall" },
+        { date: "2026-12-30", title: "Tarbiyat & Ethics Seminar", venue: "Purana Paltan Auditorium" },
+        { date: "2027-01-10", title: "Student Book Fair & Dialogue", venue: "Dhanmondi Cultural Forum" }
       ],
       past: [
-        { title: "Tuition Fee Solidarity March", date: "Nov 2026", desc: "Joint student delegation across 14 private universities." },
-        { title: "Flood Relief Volunteer Corps", date: "Sep 2026", desc: "Student-run boat and medical relief dispatch." },
-        { title: "Free Speech Symposium", date: "Aug 2026", desc: "Open-mic essays, wall magazines, and legal clinics." }
+        { title: "University Admission Help Desk", date: "Nov 2026", desc: "Student guidance desks supporting incoming applicants across private universities." },
+        { title: "Blood Grouping & Relief Dispatch", date: "Sep 2026", desc: "Blood grouping campaigns and emergency aid for affected communities." },
+        { title: "Tree Plantation Campaign", date: "Aug 2026", desc: "Campus greening initiatives led by student volunteers." }
       ],
       courses: [
-        { title: "Civic Rhetoric & Street Speech", duration: "5 Weeks", level: "Cadre Track", desc: "Clear arguments, crowd communication, and press briefings." },
-        { title: "Constitutional Rights & Campus Law", duration: "6 Weeks", level: "Core Track", desc: "Practical literacy on student rights and governance." },
-        { title: "Investigative Writing & Wall Zines", duration: "4 Weeks", level: "Media Track", desc: "Fact-checking, layout craft, and rapid publishing." }
+        { title: "Foundations of Tarbiyat & Ethics", duration: "6 Weeks", level: "Core Track", desc: "Character formation, accountability, and principled leadership." },
+        { title: "Islamic History & Civilization", duration: "5 Weeks", level: "Study Track", desc: "Classical scholarship, governance, and public service." },
+        { title: "Public Speaking & Policy Briefs", duration: "4 Weeks", level: "Media Track", desc: "Clear articulation, research synthesis, and advocacy." }
       ],
       books: [
-        { id: 1, title: "Letters from the Campus Front", author: "ICAB Press", price: 220, free: true, text: "Dispatch I\n\nA movement begins when students refuse to be mere consumers of noise and choose to become authors of justice." },
-        { id: 2, title: "Nakshi Politics & Ethics", author: "R. Karim", price: 300, free: true, text: "Chapter 1\n\nCraft teaches patience and symmetry; politics demands both courage and accountability." },
-        { id: 3, title: "Student Charters of Bengal", author: "Archive Cell", price: 380, free: false, text: "" },
-        { id: 4, title: "Handbook of Study Circles", author: "Editorial Wing", price: 180, free: true, text: "Opening Note\n\nRead together, question together, and stand together when any student is silenced." }
+        { id: 1, title: "Path of Ilm & Insaaf", author: "ICAB Publications", price: 220, free: true, text: "Chapter I\n\nKnowledge without moral restraint loses direction. Our movement cultivates both intellectual rigor and sincerity of purpose." },
+        { id: 2, title: "Campus Stewardship Manual", author: "Research Cell", price: 300, free: true, text: "Introduction\n\nTrue organization serves students with transparency, patience, and courage in every campus assembly." },
+        { id: 3, title: "Chronicles of Student Movements", author: "Archive Wing", price: 380, free: false, text: "" },
+        { id: 4, title: "Study Circle Companion", author: "Editorial Board", price: 180, free: true, text: "Opening Note\n\nRead together, reflect honestly, and stand for justice without compromise." }
       ],
       members: [
-        { id: "ICAB-2026-001", pass: "icab1234", name: "Rayhan Ahmed", role: "Cadre Member • UIU Front", wallet: "BDT 2,500", fronts: 4, acts: ["Joined Shahbagh Briefing", "Funded Library Print Run", "Completed Rhetoric Track"] }
+        { id: "ICAB-2026-001", pass: "icab1234", name: "Rayhan Ahmed", role: "Verified Member • Private University Wing", wallet: "BDT 2,500", fronts: 4, acts: ["Attended Leadership Convention", "Supported Library Fund", "Completed Tarbiyat Track"] }
       ],
       defaultDonations: [
         { name: "Anonymous", amount: 1500, method: "bKash", date: "2026-12-19" },
@@ -655,21 +696,21 @@
       document.getElementById('heroStage').innerHTML = `
         <div class="grid lg:grid-cols-12 gap-8 items-center w-full">
           <div class="lg:col-span-7 space-y-4">
-            <div class="text-xs font-extrabold tracking-widest text-marigold uppercase">${s.tag}</div>
-            <h1 class="font-display text-4xl sm:text-6xl font-extrabold uppercase leading-[1.03]">${lang === 'en' ? s.en : s.bn}</h1>
-            <p class="text-parchment/85 text-base sm:text-lg max-w-xl">${lang === 'en' ? s.subEn : s.subBn}</p>
+            <div class="text-xs font-bold tracking-widest text-goldBright uppercase">${s.tag}</div>
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight">${lang === 'en' ? s.en : s.bn}</h1>
+            <p class="text-ivory/85 text-base sm:text-lg max-w-xl">${lang === 'en' ? s.subEn : s.subBn}</p>
             <div class="flex flex-wrap gap-3 pt-2">
-              <a href="#join" class="px-6 py-3 bg-alta text-white border-2 border-ink font-extrabold uppercase text-sm shadow-[4px_4px_0_#e59a1c]">${campaignJSON.i18n[lang].topJoin}</a>
-              <a href="#donate" class="px-6 py-3 bg-marigold text-ink border-2 border-ink font-extrabold uppercase text-sm shadow-[4px_4px_0_#12132b]">${campaignJSON.i18n[lang].topDonate}</a>
+              <a href="#join" class="px-6 py-3 rounded-lg bg-goldBright text-sanctuary font-extrabold uppercase text-sm hover:bg-goldLeaf transition">${campaignJSON.i18n[lang].topJoin}</a>
+              <a href="#donate" class="px-6 py-3 rounded-lg bg-emeraldDeep border border-goldLeaf/60 text-ivory font-bold uppercase text-sm hover:bg-ivory hover:text-sanctuary transition">${campaignJSON.i18n[lang].topDonate}</a>
             </div>
           </div>
           <div class="lg:col-span-5">
-            <img src="${s.img}" alt="${s.tag}" class="w-full h-64 sm:h-80 object-cover border-4 border-ink shadow-[8px_8px_0_#e59a1c]" />
+            <img src="${s.img}" alt="${s.tag}" class="w-full h-64 sm:h-80 object-cover rounded-2xl border-2 border-goldLeaf shadow-2xl" />
           </div>
         </div>
       `;
       document.getElementById('heroDots').innerHTML = campaignJSON.slides.map((_, i) =>
-        `<button onclick="slideIdx=${i};renderHero()" class="h-3 ${i===slideIdx?'w-9 bg-marigold':'w-3 bg-parchment/40'} border border-ink transition"></button>`
+        `<button onclick="slideIdx=${i};renderHero()" class="h-2.5 rounded-full ${i===slideIdx?'w-9 bg-goldBright':'w-2.5 bg-ivory/40'} transition"></button>`
       ).join('');
     }
     function nextSlide(){ slideIdx=(slideIdx+1)%campaignJSON.slides.length; renderHero(); }
@@ -678,60 +719,60 @@
 
     function renderSections() {
       document.getElementById('committeeGrid').innerHTML = campaignJSON.committee.map(m => `
-        <div class="poster-card overflow-hidden">
-          <img src="${m.img}" alt="${m.name}" class="w-full h-56 object-cover border-b-2 border-ink" />
+        <div class="arch-card rounded-2xl overflow-hidden">
+          <img src="${m.img}" alt="${m.name}" class="w-full h-56 object-cover" />
           <div class="p-4">
-            <div class="text-[11px] font-extrabold uppercase text-alta">${m.role}</div>
-            <div class="font-display text-lg font-extrabold mt-0.5">${m.name}</div>
-            <div class="text-xs text-slate-600">${m.uni}</div>
+            <div class="text-[11px] font-bold uppercase text-emeraldDeep">${m.role}</div>
+            <div class="font-serif text-xl font-bold text-sanctuary mt-0.5">${m.name}</div>
+            <div class="text-xs text-charcoal/70">${m.uni}</div>
           </div>
         </div>
       `).join('');
 
       document.getElementById('alumniGrid').innerHTML = campaignJSON.alumni.map(a => `
-        <div class="poster-card-indigo p-4 flex items-center gap-4">
-          <img src="${a.img}" alt="${a.name}" class="w-20 h-20 object-cover border-2 border-ink shrink-0" />
+        <div class="arch-card-gold rounded-2xl p-4 flex items-center gap-4">
+          <img src="${a.img}" alt="${a.name}" class="w-20 h-20 rounded-xl object-cover border border-goldLeaf shrink-0" />
           <div>
-            <div class="text-xs font-extrabold uppercase text-terracotta">${a.batch}</div>
-            <div class="font-display text-base font-extrabold">${a.name}</div>
-            <div class="text-xs text-slate-700">${a.role}</div>
+            <div class="text-xs font-bold uppercase text-goldLeaf">${a.batch}</div>
+            <div class="font-serif text-lg font-bold text-sanctuary">${a.name}</div>
+            <div class="text-xs text-charcoal/75">${a.role}</div>
           </div>
         </div>
       `).join('');
 
       document.getElementById('pastGrid').innerHTML = campaignJSON.past.map(p => `
-        <div class="poster-card p-5">
-          <div class="text-xs font-extrabold uppercase text-alta">${p.date}</div>
-          <h3 class="font-display text-lg font-extrabold mt-1">${p.title}</h3>
-          <p class="text-sm text-slate-700 mt-2">${p.desc}</p>
+        <div class="arch-card rounded-2xl p-5">
+          <div class="text-xs font-bold uppercase text-emeraldDeep">${p.date}</div>
+          <h3 class="font-serif text-xl font-bold text-sanctuary mt-1">${p.title}</h3>
+          <p class="text-sm text-charcoal/80 mt-2">${p.desc}</p>
         </div>
       `).join('');
 
       document.getElementById('coursesGrid').innerHTML = campaignJSON.courses.map(c => `
-        <div class="poster-card-indigo p-5 flex flex-col justify-between">
+        <div class="arch-card-gold rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="flex justify-between text-xs font-extrabold uppercase text-indigoCraft mb-2">
+            <div class="flex justify-between text-xs font-bold uppercase text-emeraldDeep mb-2">
               <span>${c.level}</span><span>${c.duration}</span>
             </div>
-            <h3 class="font-display text-lg font-extrabold">${c.title}</h3>
-            <p class="text-sm text-slate-700 mt-2">${c.desc}</p>
+            <h3 class="font-serif text-xl font-bold text-sanctuary">${c.title}</h3>
+            <p class="text-sm text-charcoal/80 mt-2">${c.desc}</p>
           </div>
-          <a href="#join" class="mt-4 inline-block text-center py-2 bg-ink text-marigold font-extrabold text-xs uppercase">Enroll in Track</a>
+          <a href="#join" class="mt-4 inline-block text-center py-2 rounded-lg bg-sanctuary text-goldBright font-bold text-xs uppercase hover:bg-emeraldDeep transition">Enroll in Track</a>
         </div>
       `).join('');
 
       document.getElementById('libraryGrid').innerHTML = campaignJSON.books.map(b => `
-        <div class="poster-card p-4 flex flex-col justify-between">
+        <div class="arch-card rounded-2xl p-4 flex flex-col justify-between">
           <div>
-            <div class="bg-indigoCraft text-parchment border-2 border-ink p-4 mb-3">
-              <div class="text-xs font-extrabold text-marigold">BDT ${b.price}</div>
-              <div class="font-display text-base font-extrabold mt-1">${b.title}</div>
+            <div class="bg-sanctuary text-ivory rounded-xl border border-goldLeaf/60 p-4 mb-3">
+              <div class="text-xs font-bold text-goldBright">BDT ${b.price}</div>
+              <div class="font-serif text-lg font-bold mt-1 leading-snug">${b.title}</div>
             </div>
-            <div class="text-xs font-bold text-slate-600">${b.author}</div>
+            <div class="text-xs font-semibold text-charcoal/70">${b.author}</div>
           </div>
           <div class="flex gap-2 mt-4">
-            ${b.free ? `<button onclick="openReader(${b.id})" class="flex-1 py-2 border-2 border-ink bg-clay font-extrabold text-xs uppercase">Read Free</button>` : ''}
-            <button onclick="openOrder(${b.id})" class="flex-1 py-2 border-2 border-ink bg-marigold font-extrabold text-xs uppercase">Order</button>
+            ${b.free ? `<button onclick="openReader(${b.id})" class="flex-1 py-2 rounded-lg border border-sanctuary bg-sand font-bold text-xs uppercase">Read Free</button>` : ''}
+            <button onclick="openOrder(${b.id})" class="flex-1 py-2 rounded-lg bg-goldBright text-sanctuary font-extrabold text-xs uppercase">Order</button>
           </div>
         </div>
       `).join('');
@@ -747,14 +788,14 @@
       for (let d = 1; d <= total; d++) {
         const iso = `${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
         const hit = campaignJSON.events.some(e => e.date === iso);
-        out += `<div class="h-10 flex items-center justify-center border font-bold ${hit ? 'bg-alta text-white border-ink font-extrabold' : 'bg-white border-slate-200'}">${d}</div>`;
+        out += `<div class="h-10 flex items-center justify-center rounded-lg border font-semibold ${hit ? 'bg-sanctuary text-goldBright border-goldLeaf font-bold' : 'bg-white border-slate-200'}">${d}</div>`;
       }
       document.getElementById('calGrid').innerHTML = out;
       document.getElementById('upcomingList').innerHTML = campaignJSON.events.map(e => `
-        <div class="p-3.5 bg-parchment border-2 border-ink">
-          <div class="text-xs font-extrabold text-alta">${e.date}</div>
-          <div class="font-display font-extrabold text-sm">${e.title}</div>
-          <div class="text-xs text-slate-600">${e.venue}</div>
+        <div class="p-3.5 rounded-xl bg-ivory border border-goldLeaf/50">
+          <div class="text-xs font-bold text-emeraldDeep">${e.date}</div>
+          <div class="font-serif font-bold text-base text-sanctuary">${e.title}</div>
+          <div class="text-xs text-charcoal/70">${e.venue}</div>
         </div>
       `).join('');
     }
@@ -764,10 +805,10 @@
       document.getElementById('donCount').textContent = `${donations.length} entries`;
       document.getElementById('donBody').innerHTML = donations.map(d => `
         <tr>
-          <td class="px-3 py-2.5 font-bold">${d.name}</td>
-          <td class="px-3 py-2.5 font-extrabold text-alta">${d.amount}</td>
+          <td class="px-3 py-2.5 font-semibold">${d.name}</td>
+          <td class="px-3 py-2.5 font-bold text-emeraldDeep">${d.amount}</td>
           <td class="px-3 py-2.5">${d.method}</td>
-          <td class="px-3 py-2.5 text-xs text-slate-500">${d.date}</td>
+          <td class="px-3 py-2.5 text-xs text-charcoal/60">${d.date}</td>
         </tr>
       `).join('');
     }
@@ -783,7 +824,7 @@
       renderDonations();
       e.target.reset(); toggleAnon();
       const m = document.getElementById('donMsg');
-      m.textContent = "Contribution logged in the campaign ledger.";
+      m.textContent = "Contribution logged in the ledger.";
       m.classList.remove('hidden');
     }
 
@@ -798,7 +839,7 @@
       document.getElementById('dRole').textContent = m.role;
       document.getElementById('dWallet').textContent = m.wallet;
       document.getElementById('dFronts').textContent = m.fronts;
-      document.getElementById('dActs').innerHTML = m.acts.map(a => `<div class="p-3 bg-parchment border-2 border-ink font-semibold">${a}</div>`).join('');
+      document.getElementById('dActs').innerHTML = m.acts.map(a => `<div class="p-3 rounded-lg bg-ivory border border-goldLeaf/40 font-medium">${a}</div>`).join('');
       openModal('dashModal');
     }
     function openReader(id){
